@@ -1,0 +1,560 @@
+% Tema 11: Tipos de evaluación de usabilidad: clasificación y
+% elección del método
+
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+% Paquetes
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs, tabulary, tabularx, array, enumitem, ragged2e, caption}
+\usepackage{float}
+
+% Colores
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0F2C59}
+
+% Datos
+\newcommand{\autor}{Juan David Gutiérrez Lucero}
+\newcommand{\githuburl}{https://github.com/Jaodeivid}
+\newcommand{\fecha}{2026}
+
+% Enlaces
+\usepackage[colorlinks=true, urlcolor=ink, linkcolor=ink, citecolor=ink,
+  pdftitle={Tipos de evaluación de usabilidad: clasificación y elección
+    del método},
+  pdfauthor={\autor}]{hyperref}
+\urlstyle{same}
+
+% Formato
+\linespread{1.08}
+\AtBeginDocument{\color{ink}\RaggedRight\arrayrulecolor{accent}}
+\setkomafont{section}{\color{accent}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{accent}\sffamily\bfseries\large}
+
+% Tablas
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+% Columnas
+\newcolumntype{F}{>{\bfseries}l}
+\newcolumntype{E}{>{\raggedright\arraybackslash}L}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\captionsetup{font={small,sf}, labelfont=bf, labelsep=period,
+  justification=raggedright, singlelinecheck=false, skip=6pt, position=above}
+
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{topsep=3pt}
+\setlist[enumerate]{topsep=3pt}
+
+\begin{document}
+
+% Encabezado
+\begin{flushleft}
+  {\sffamily\bfseries\LARGE Tipos de evaluación de usabilidad:
+    clasificación y elección del método\par}
+  \vspace{3pt}
+  {\sffamily\large Criterios de selección y evaluación heurística basada en
+    métricas\par}
+  \vspace{8pt}
+  {\small\textbf{\autor} \quad\textperiodcentered\quad \fecha
+    \quad\textperiodcentered\quad
+    \href{\githuburl}{\nolinkurl{github.com/Jaodeivid}}\par}
+  \vspace{2pt}
+  {\small\itshape Síntesis académica de la materia de IHC (UMSS)\par}
+  \vspace{4pt}
+  {\color{accent}\rule{\linewidth}{0.4pt}}
+\end{flushleft}
+
+\section*{Resumen}
+
+Este documento sintetiza cómo se clasifican las evaluaciones de usabilidad en
+Interacción Humano-Computadora (IHC) y cómo elegir una según el contexto de
+uso. Distingue los métodos de inspección de los métodos de prueba con
+usuarios, describe las variantes de la evaluación heurística y desarrolla paso
+a paso la variante basada en métricas, que produce un índice global de
+usabilidad. Se basa en el material de cátedra de IHC de la Universidad Mayor
+de San Simón (UMSS) \cite{flores} y en la bibliografía citada al final. El
+caso de la sección~\ref{sec:caso} es un ejemplo hipotético con las cifras de
+un ejercicio de clase sobre la aplicación Mi Tren Cochabamba.
+
+\section{Contexto y problema}
+
+Evaluar la usabilidad no sirve para aprobar una interfaz, sino para detectar
+fricciones reales: puntos donde el usuario se traba o se frustra, antes de que
+abandone el sistema \cite{flores}. La norma ISO 9241-11, de la Organización
+Internacional de Normalización (ISO), define la usabilidad como el grado en
+que un sistema, producto o servicio permite a usuarios específicos lograr
+objetivos específicos con eficacia, eficiencia y satisfacción en un contexto
+de uso determinado \cite{iso2018}. De esa definición se sigue algo práctico:
+el contexto de uso condiciona qué se evalúa y también cómo.
+
+No existe un método único. La elección depende de la etapa del proyecto
+(boceto, prototipo o producto terminado), del tiempo, del presupuesto y del
+acceso a usuarios reales. Un método ajeno al contexto produce datos que no
+sirven: una prueba de laboratorio no revela cómo se lee una pantalla bajo el
+sol de una estación abierta.
+
+Los enfoques se agrupan en dos: la inspección por expertos y las pruebas
+empíricas con usuarios reales, que combinan datos numéricos con observaciones
+de comportamiento. El problema es doble: cómo clasificar las evaluaciones para
+elegir una con criterio, y cómo medir con una de ellas, la evaluación
+heurística basada en métricas, de modo que el resultado se pueda comparar y
+justificar.
+
+\section{Clasificación y método paso a paso}
+
+\subsection{Cuatro criterios de clasificación}
+
+Las evaluaciones se clasifican con cuatro criterios independientes; cada uno
+responde a una pregunta distinta (Tabla~\ref{tab:clasificacion}). Una prueba
+con usuarios queda ubicada en los cuatro a la vez.
+
+\begin{table}[H]
+\small
+\caption{Criterios de clasificación de las evaluaciones}\label{tab:clasificacion}
+\begin{tabularx}{\linewidth}{@{}F l Y@{}}
+\toprule
+Criterio & Categoría & Descripción \\
+\midrule
+Quién evalúa & Inspección & Especialistas revisan la interfaz en busca de fallos de diseño según principios o reglas establecidas, sin usuarios. \\
+ & Prueba & Usuarios representativos realizan tareas reales mientras se observa y se mide su interacción. \\
+\midrule
+Acompañamiento & Moderada & Un facilitador guía la sesión en tiempo real, asigna tareas y hace preguntas de seguimiento; permite profundizar en el porqué de cada error. \\
+ & No moderada & El usuario hace las tareas por su cuenta con herramientas digitales, como Maze o UXtweak, que graban pantalla y clics; es más rápida y económica. \\
+\midrule
+Espacio físico & Presencial & Evaluador y usuario comparten espacio, en laboratorio o en el entorno real de uso; permite observar lenguaje corporal y contexto físico. \\
+ & Remota & Se realiza a distancia, por videollamada o plataformas web; alcanza usuarios en distintas ubicaciones geográficas. \\
+\midrule
+Tipo de resultado & Cualitativa & Busca comprender experiencias, emociones y causas de los problemas, por ejemplo por qué el usuario dudó antes de tocar un botón; se obtiene con observación directa y entrevistas. \\
+ & Cuantitativa & Mide métricas numéricas y compara resultados: tiempo por tarea, tasa de éxito, porcentaje de errores; se obtiene con analíticas, cuestionarios como la System Usability Scale (SUS) \cite{brooke1996} o pruebas A/B. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Dos distinciones suelen confundirse. La moderación indica si hay un
+facilitador que guía la sesión; el espacio físico, dónde está el usuario. Por
+eso una prueba por videollamada con facilitador es moderada y remota a la vez.
+Además, la inspección se distingue de la prueba por quién participa, no por el
+tipo de dato: una inspección también puede producir números, como se verá en
+la sección~\ref{sec:pasos45}.
+
+\subsection{Métodos de inspección y de prueba}
+
+Los métodos de inspección examinan el diseño mediante un recorrido por el
+sistema para identificar errores y problemas de diseño. Exigen especialistas
+en usabilidad, porque se basan más en el análisis que en la experiencia
+directa de uso. El material de cátedra nombra cuatro: evaluación heurística,
+recorrido cognitivo, análisis de acciones y revisión de guías y reglas, y
+desarrolla solo la primera.
+
+Los métodos de prueba son empíricos y se aplican con usuarios representativos
+del sistema. El material de cátedra nombra siete: pruebas en papel, pensar en
+voz alta, test de guerrilla, interacción constructiva, experimentos formales,
+técnicas de interrogación y ordenamiento de tarjetas. Tampoco los desarrolla.
+Las definiciones siguientes corresponden al uso habitual de cuatro de ellos;
+el procedimiento de las pruebas con usuarios se describe en \cite{rubin2008}.
+
+\begin{itemize}
+  \item \textbf{Pruebas en papel:} se prueban prototipos dibujados en papel,
+    antes de programar.
+  \item \textbf{Pensar en voz alta} (\textit{think aloud}): el usuario
+    verbaliza lo que piensa mientras usa el sistema.
+  \item \textbf{Test de guerrilla:} pruebas rápidas e informales con personas
+    en lugares públicos.
+  \item \textbf{Ordenamiento de tarjetas} (\textit{card sorting}): los
+    usuarios agrupan y nombran contenidos para organizar la información.
+\end{itemize}
+
+\subsection{Variantes de la evaluación heurística}
+
+La evaluación heurística reúne a un grupo de tres a cinco especialistas, que
+revisa una interfaz y la compara con principios de diseño establecidos, las
+diez heurísticas de Nielsen \cite{nielsen1994}, para explicar cada problema
+observado. Aporta además formación continua: los evaluadores aprenden al
+comparar sus informes con los de otros. Las heurísticas se numeran de H1 a
+H10:
+
+\begin{itemize}
+  \item H1, visibilidad del estado del sistema.
+  \item H2, relación entre el sistema y el mundo real.
+  \item H3, control y libertad del usuario.
+  \item H4, consistencia y estándares.
+  \item H5, prevención de errores.
+  \item H6, reconocimiento en lugar de recuerdo.
+  \item H7, flexibilidad y eficiencia de uso.
+  \item H8, estética y diseño minimalista.
+  \item H9, ayuda para reconocer, diagnosticar y recuperarse de errores.
+  \item H10, ayuda y documentación.
+\end{itemize}
+
+El material de cátedra presenta cinco variantes \cite{flores}
+(Tabla~\ref{tab:variantes}).
+
+\begin{table}[H]
+\small
+\caption{Variantes de la evaluación heurística}\label{tab:variantes}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Variante & Cómo funciona & Resultado \\
+\midrule
+Cualitativa (clásica) & De tres a cinco evaluadores inspeccionan libremente y por separado, sin métricas, y asocian cada hallazgo a una heurística. & Lista descriptiva de problemas, con severidad de Nielsen (0 a 4) y recomendaciones. \\
+Basada en métricas & Asigna puntajes numéricos al cumplimiento de cada heurística. & Índice global de usabilidad; permite comparar diseños. \\
+Por escenarios o flujos & La inspección se acota a dos o tres escenarios reales de uso, y se aplican las diez heurísticas en cada transición. & Diagnóstico enfocado en las fricciones de las tareas críticas. \\
+Con listas de verificación & El evaluador responde «Sí», «No» o «No aplica» a preguntas concretas agrupadas por heurística, como las listas de Pierotti o Xerox. & Evita que un evaluador novato omita detalles obvios; no siempre calcula un índice ponderado. \\
+Asistida por inteligencia artificial & Herramientas automáticas detectan violaciones objetivas, como bajo contraste, áreas táctiles pequeñas o falta de etiquetas; el experto interpreta los hallazgos de flujo y lenguaje. & Ahorra tiempo en errores superficiales y deja al especialista los problemas cognitivos. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+La escala de severidad de Nielsen va de 0, «no es un problema», a 4,
+«catástrofe de usabilidad», y califica la gravedad de un problema ya hallado
+\cite{nielsen1993}. No debe confundirse con la escala de criticidad de 1 a 5
+de la sección siguiente, que da peso a una heurística antes de evaluar.
+
+\subsection{Pasos 1 a 3: criterios, calificación y pesos}
+
+La variante basada en métricas es la que la materia aplica en su trabajo
+práctico. Convierte la inspección en una medición y tiene cinco pasos.
+
+\textbf{Paso 1. Selección de heurísticas y criterios.} Se parte de las diez
+heurísticas de Nielsen y cada una se desglosa en criterios o preguntas de
+verificación. Para H1, por ejemplo: «¿Existe retroalimentación visual al
+enviar un formulario?» y «¿Se muestra el progreso en procesos de varios
+pasos?».
+
+\textbf{Paso 2. Inspección individual.} De tres a cinco especialistas
+recorren la interfaz por separado, para evitar sesgos entre ellos, y evalúan
+cada pantalla o flujo crítico frente a los criterios. En lugar de anotar solo
+comentarios, califican cada criterio con una escala fija: 1 si cumple
+totalmente, 0,5 si cumple parcialmente (con fallas menores) y 0 si no cumple.
+Así los resultados de distintos evaluadores son comparables.
+
+\textbf{Paso 3. Consolidación y pesos.} Los evaluadores se reúnen y hacen tres
+cosas:
+
+\begin{itemize}
+  \item \textbf{Puesta en común:} cada uno expone sus hallazgos y puntajes. Los
+    problemas que dos o más detectaron sobre el mismo elemento se unifican en
+    un solo registro, para no inflar la lista de errores.
+  \item \textbf{Consenso:} se revisan las discrepancias, por ejemplo un 1
+    frente a un 0,5, con la evidencia en pantalla, hasta acordar una
+    calificación única o un promedio.
+  \item \textbf{Pesos:} se asigna a cada heurística un nivel de criticidad
+    según el sistema evaluado (Tabla~\ref{tab:criticidad}).
+\end{itemize}
+
+\begin{table}[H]
+\small
+\caption{Niveles de criticidad para ponderar heurísticas}\label{tab:criticidad}
+\begin{tabularx}{\linewidth}{@{}F l Y Y@{}}
+\toprule
+Nivel & Categoría & Impacto si la heurística falla & Criterio práctico \\
+\midrule
+1 & Cosmético & Leve incomodidad visual o estética; no retrasa ni dificulta la tarea. & El usuario cumple su objetivo sin esfuerzo extra. \\
+2 & Bajo & Pequeña fricción o duda momentánea, que el usuario resuelve por intuición. & Demora de pocos segundos en tareas secundarias. \\
+3 & Moderado & Dificulta el avance fluido y exige esfuerzo mental adicional. & El usuario debe detenerse a pensar, releer instrucciones o dar pasos extra. \\
+4 & Crítico & Errores operativos frecuentes y pérdida de tiempo valioso en el flujo principal. & Equivocaciones recuperables pero costosas, como repetir un formulario o retrasar una atención. \\
+5 & Muy crítico & Impide completar la tarea o produce consecuencias graves e irreversibles. & El fallo invalida el propósito del sistema, como una dosis médica errónea o perder el tren. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El peso de cada heurística es su parte del total de criticidad:
+
+\[
+  P_i = \frac{c_i}{\sum_j c_j} \times 100
+\]
+
+donde $c_i$ es la criticidad de la heurística $i$ y $P_i$ su peso, en \%. En
+un ejemplo hipotético bancario con tres heurísticas, H5 con criticidad 5, H1
+con 3 y H8 con 2 (suma 10), los pesos son 50, 30 y 20\,\%.
+
+\subsection{Pasos 4 y 5: índice, diagnóstico y priorización}\label{sec:pasos45}
+
+\textbf{Paso 4. Cálculo de métricas.} Para cada heurística se suman los
+puntajes consensuados de sus criterios y se divide entre el número de
+criterios aplicables:
+
+\[
+  C_i = \frac{S_i}{n_i} \times 100
+\]
+
+donde $S_i$ es la suma de puntajes de la heurística $i$, $n_i$ su número de
+criterios aplicables y $C_i$ su cumplimiento, en \%. Con tres criterios
+puntuados 1, 0,5 y 0, $S_i = 1{,}5$ y el cumplimiento es 50\,\%. El índice
+global suma los aportes ponderados de todas las heurísticas, y sus pesos deben
+sumar exactamente 100\,\%:
+
+\[
+  I = \sum_i C_i \times \frac{P_i}{100}
+\]
+
+En el ejemplo bancario, con cumplimientos de 50, 75 y 100\,\% para H5, H1 y
+H8, los aportes son 25,00, 22,50 y 20,00, y el índice resulta 67,50\,\%. El
+índice se expresa de 0 a 100\,\% o, si se prefiere, de 0 a 10.
+
+\textbf{Paso 5. Diagnóstico, priorización y recomendaciones.} El índice se
+interpreta con rangos (Tabla~\ref{tab:diagnostico}).
+
+\begin{table}[H]
+\small
+\caption{Diagnóstico según el índice global}\label{tab:diagnostico}
+\begin{tabularx}{\linewidth}{@{}F l Y@{}}
+\toprule
+Índice & Calificación & Significado \\
+\midrule
+De 85 a 100\,\% & Excelente & Altamente usable; listo para lanzar. \\
+De 70 a 84\,\% & Bueno & Aprobado con observaciones menores; conviene corregir fricciones puntuales. \\
+De 51 a 69\,\% & Regular & Usabilidad insuficiente; requiere rediseño antes de pasar a usuarios reales. \\
+De 0 a 50\,\% & Deficiente & Usabilidad inaceptable; fallo grave en los flujos principales. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los rangos están escritos con enteros y dejan huecos para índices con
+decimales, como 84,5\,\%. Conviene fijar la convención de redondeo antes de
+evaluar.
+
+No todos los criterios con 0 o 0,5 tienen la misma urgencia. El material de
+cátedra propone una regla de doble impacto: primero la heurística de mayor
+peso y, dentro de ella, el criterio de menor puntaje (0 antes que 0,5). La
+regla no dice qué hacer cuando ambos criterios chocan, por ejemplo una
+heurística de peso alto con fallas parciales frente a otra de peso menor con
+un 0. Para compararlas se puede estimar cuánto subiría el índice si un
+criterio llegara a 1:
+
+\[
+  G = \frac{1 - s}{n_i} \times P_i
+\]
+
+donde $s$ es el puntaje actual del criterio y $G$ la ganancia, en puntos
+porcentuales del índice. El material de cátedra hace esta misma cuenta en su
+tabla de recomendaciones: con los pesos del ejemplo bancario obtiene +16,7,
++8,3 y +7,5, aunque rotula los dos primeros valores como mejora «en H5» y el
+tercero «en H1». Aquí se interpretan como efecto sobre el índice global, que
+es lo que reproducen las cifras.
+
+Cada hallazgo priorizado lleva evidencia gráfica: una captura del prototipo
+con un recuadro o una flecha roja sobre el componente que falló («antes») y un
+boceto o una especificación del rediseño («después»), con tamaños en píxeles
+(px), textos, colores de contraste o flujos nuevos. La recomendación debe
+decir qué cambiar, dónde y cómo debe quedar; se descartan frases vagas como
+«mejorar los botones».
+
+\section{Caso ilustrativo}\label{sec:caso}
+
+El material de cátedra aplica el método a la aplicación móvil Mi Tren
+Cochabamba, en el flujo de compra rápida de boletos en estación
+\cite{flores}. Se trata de un ejemplo hipotético sobre un prototipo: las
+cifras son supuestos didácticos, no mediciones. El pasajero tiene prisa, solo
+el pulgar libre, luz solar directa en una estación abierta, ruido en el andén
+y pago con código de respuesta rápida (QR).
+
+\textbf{Pasos 1 y 3: heurísticas y criticidad.} Se seleccionan cuatro
+heurísticas según las restricciones del pasajero:
+
+\begin{itemize}
+  \item \textbf{H7, criticidad 5:} si la compra es lenta o pide registro, el
+    pasajero pierde el tren.
+  \item \textbf{H5, criticidad 4:} si toca mal por caminar rápido, pierde
+    dinero con una ruta o una cantidad errónea.
+  \item \textbf{H1, criticidad 3:} si el QR no confirma el pago con rapidez,
+    hay congestión y ansiedad frente al torniquete.
+  \item \textbf{H8, criticidad 2:} el ruido visual o el bajo contraste
+    dificultan la lectura bajo el sol, pero el flujo aún se puede completar.
+\end{itemize}
+
+\textbf{Paso 2: hallazgos y puntajes del prototipo.}
+
+\begin{itemize}
+  \item \textbf{H7:} acceso directo a «Ruta frecuente» (1); botón «Comprar»
+    al alcance del pulgar, pero selector de línea en la esquina superior
+    (0,5); compra como invitado, sin registro (1).
+  \item \textbf{H5:} bloqueo de estaciones ajenas a la línea elegida (1);
+    resumen con monto, pero destino abreviado (0,5); botones $+$ y $-$ de
+    cantidad pequeños y juntos, cuando las áreas táctiles deben medir al menos
+    48~px y estar separadas (0).
+  \item \textbf{H1:} barra de tres pasos (Ruta, Pago, Boleto QR) (1); la
+    confirmación del pago QR no es automática y exige tocar «Verificar pago»
+    (0,5).
+  \item \textbf{H8:} alto contraste, con fondo blanco (\#FFFFFF) y tipografía
+    negra (1); sin anuncios durante el pago (1).
+\end{itemize}
+
+\textbf{Paso 4: índice global.} La Tabla~\ref{tab:indice} calcula el índice
+con los pesos del ejemplo.
+
+\begin{table}[H]
+\small
+\caption{Índice global del caso (cumplimiento, peso y aporte en \%)}
+\label{tab:indice}
+\begin{tabularx}{\linewidth}{@{}Y r r r r r@{}}
+\toprule
+Heurística & Criticidad & Subtotal & Cumplimiento & Peso & Aporte \\
+\midrule
+H7 Flexibilidad y eficiencia de uso & 5 & 2,5/3 & 83,3 & 35 & 29,16 \\
+H5 Prevención de errores & 4 & 1,5/3 & 50,0 & 30 & 15,00 \\
+H1 Visibilidad del estado del sistema & 3 & 1,5/2 & 75,0 & 20 & 15,00 \\
+H8 Estética y diseño minimalista & 2 & 2,0/2 & 100,0 & 15 & 15,00 \\
+\midrule
+\textbf{Índice global} & \textbf{14} & & & \textbf{100} & \textbf{74,16} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Con la fórmula del peso, las criticidades darían 35,7, 28,6, 21,4 y 14,3\,\%.
+El ejemplo usa 35, 30, 20 y 15\,\%, que parecen redondeos para sumar
+100\,\%; el material de cátedra no lo explica. Con los pesos exactos el índice
+sería 74,4\,\%, en el mismo rango. Los aportes usan el cumplimiento redondeado
+a un decimal, como en el ejemplo.
+
+\textbf{Paso 5: diagnóstico y plan.} Con 74,16\,\% el prototipo queda en
+«bueno». Destaca por su diseño limpio bajo el sol (100\,\% en H8) y sus
+atajos (83,3\,\% en H7); su punto débil es la prevención de errores
+(50\,\%), la heurística de segundo mayor peso. Las acciones previas a la
+prueba en estación, con su ganancia estimada sobre el índice, son:
+
+\begin{enumerate}
+  \item \textbf{Prioridad alta (H5):} separar y ampliar los botones $+$ y $-$,
+    por ejemplo circulares de 48$\times$48~px con 16~px entre sí (+10,0), y
+    mostrar el nombre completo de la estación destino (+5,0).
+  \item \textbf{Prioridad media (H7):} bajar el selector de línea a la mitad
+    inferior de la pantalla, para operarlo con una sola mano (+5,8).
+  \item \textbf{Prioridad media (H1):} detectar el pago QR de forma
+    automática, con webhook o consulta periódica (\textit{polling}) cada
+    2~s y un indicador «Esperando pago…», para que el boleto aparezca sin
+    tocar «Verificar pago» (+5,0).
+\end{enumerate}
+
+El orden es el del material de cátedra. La ganancia respalda poner primero los
+botones: suman 10,0 puntos, frente a un máximo de 5,8 en las demás acciones.
+Las otras tres están entre 5,0 y 5,8, así que el orden entre ellas es un
+criterio del equipo. Las ganancias suponen que cada criterio llega a 1 y se
+calcularon con los puntajes del ejemplo. El material de cátedra no incluye
+capturas ni bocetos; en un informe real cada hallazgo los llevaría.
+
+\textbf{Elección del tipo de evaluación.} Para probar el prototipo en la
+estación, el tipo de evaluación se deduce del contexto: entorno físico, perfil
+del usuario y riesgo de la tarea. Aquí el usuario va en movimiento, con un
+objeto en una mano, bajo reflejo solar, con prisa y con señal móvil variable.
+De eso resulta:
+
+\begin{itemize}
+  \item \textbf{Presencial y en el entorno real (\textit{in situ}, test de
+    guerrilla):} una prueba remota o de laboratorio con aire acondicionado no
+    reproduce el reflejo del sol ni la dificultad de usar el pulgar mientras
+    se camina con bolsas.
+  \item \textbf{Moderada:} el evaluador puede cronometrar sin interrumpir y
+    registrar el lenguaje corporal, como fruncir el ceño por el brillo o
+    cambiar de mano, sin pedir formularios largos a quien tiene prisa.
+  \item \textbf{Cuantitativa:} el atributo crítico es la eficiencia, y se
+    necesitan los segundos exactos para generar el QR y la cantidad de toques
+    erróneos antes de que parta el tren. La observación de la sesión aporta la
+    parte cualitativa.
+\end{itemize}
+
+No convendría una prueba remota no moderada: no permite controlar si el
+usuario la hace cómodamente sentado en su casa, lo que falsearía los
+resultados de visibilidad y rapidez.
+
+\section{Criterios y buenas prácticas}
+
+Elegir una evaluación implica resolver tensiones entre costo, profundidad y
+realismo (Tabla~\ref{tab:criterios}).
+
+\begin{table}[H]
+\small
+\caption{Decisiones de evaluación y sus compromisos}\label{tab:criterios}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Decisión & Primera opción & Segunda opción \\
+\midrule
+Inspección o prueba
+  & La inspección suele ser más rápida y no exige reclutar usuarios, pero se basa en el análisis y no muestra el uso real.
+  & La prueba muestra el comportamiento real, pero exige participantes y más tiempo. \\
+Moderada o no moderada
+  & La moderada permite profundizar en el porqué de cada error.
+  & La no moderada es más rápida y económica, pero no controla las condiciones en que el usuario la realiza. \\
+Presencial o remota
+  & La presencial permite observar lenguaje corporal y contexto físico.
+  & La remota amplía el alcance geográfico. \\
+Cualitativa o cuantitativa
+  & La cualitativa explica causas y emociones.
+  & La cuantitativa mide y compara. \\
+Variante heurística
+  & La clásica explica cada problema, pero no permite comparar.
+  & La basada en métricas compara diseños, a cambio de definir criterios y pesos antes de evaluar. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Si el entorno es una variable crítica, como el sol o el movimiento, conviene
+la prueba presencial en el lugar de uso. En el caso se combinan datos
+cualitativos y cuantitativos. Las variantes por escenarios y con listas de
+verificación acotan el esfuerzo o guían a evaluadores novatos.
+
+Una limitación a tener en cuenta es que el índice global es tan objetivo como
+sus criterios y sus pesos. La criticidad la asigna el grupo, y unos pesos
+redondeados o unos criterios mal formulados cambian el resultado, como muestra
+la diferencia entre 74,16 y 74,4\,\% en el caso. Además, el índice no
+reemplaza la prueba con usuarios: un 100\,\% en H8 no garantiza que la
+pantalla se lea bajo el sol hasta probarla en la estación.
+
+Errores comunes que conviene evitar:
+
+\begin{itemize}
+  \item Evaluar para aprobar la interfaz, en lugar de detectar fricciones.
+  \item Elegir el método por costumbre o comodidad, sin partir del entorno, el
+    perfil del usuario y el riesgo de la tarea.
+  \item Confundir la severidad de Nielsen (0 a 4) con la criticidad (1 a 5), o
+    la puesta en común (elimina duplicados) con el consenso (resuelve
+    discrepancias de puntaje).
+  \item Dejar que los evaluadores se influyan entre sí antes de la inspección
+    individual.
+  \item Calcular el índice con pesos que no suman 100\,\% o mezclar datos de
+    ejemplos distintos.
+  \item Redactar recomendaciones vagas, sin decir qué cambiar, dónde y cómo.
+\end{itemize}
+
+% Bibliografía
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small
+
+\bibitem{flores}
+Flores Villarroel, C. J. (2026). \textit{Interacción Humano-Computadora}
+[Material de cátedra]. Universidad Mayor de San Simón.
+
+\bibitem{brooke1996}
+Brooke, J. (1996). SUS: A quick and dirty usability scale. En P. W. Jordan,
+B. Thomas, B. A. Weerdmeester y I. L. McClelland (Eds.), \textit{Usability
+Evaluation in Industry} (pp. 189--194). Taylor \& Francis.
+
+\bibitem{iso2018}
+International Organization for Standardization. (2018). \textit{ISO 9241-11:
+Ergonomics of Human-System Interaction, Part 11: Usability: Definitions and
+Concepts}. ISO.
+
+\bibitem{nielsen1993}
+Nielsen, J. (1993). \textit{Usability Engineering}. Academic Press.
+
+\bibitem{nielsen1994}
+Nielsen, J. (1994). Heuristic evaluation. En J. Nielsen y R. L. Mack (Eds.),
+\textit{Usability Inspection Methods} (pp. 25--62). John Wiley \& Sons.
+
+\bibitem{rubin2008}
+Rubin, J. y Chisnell, D. (2008). \textit{Handbook of Usability Testing: How
+to Plan, Design, and Conduct Effective Tests} (2.ª ed.). Wiley.
+
+\end{thebibliography}
+
+\end{document}
