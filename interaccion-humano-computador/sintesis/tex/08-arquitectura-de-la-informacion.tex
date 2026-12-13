@@ -1,0 +1,419 @@
+% Tema 8: Arquitectura de la información
+
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+% Paquetes
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs, tabulary, array, enumitem, ragged2e, caption}
+\usepackage{float}
+
+% Colores
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0F2C59}
+
+% Datos
+\newcommand{\autor}{Juan David Gutiérrez Lucero}
+\newcommand{\githuburl}{https://github.com/Jaodeivid}
+\newcommand{\fecha}{2026}
+
+% Enlaces
+\usepackage[colorlinks=true, urlcolor=ink, linkcolor=ink, citecolor=ink,
+  pdftitle={Arquitectura de la información},
+  pdfauthor={\autor}]{hyperref}
+\urlstyle{same}
+
+% Formato
+\linespread{1.08}
+\AtBeginDocument{\color{ink}\RaggedRight\arrayrulecolor{accent}}
+\setkomafont{section}{\color{accent}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{accent}\sffamily\bfseries\large}
+
+% Tablas
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+% Columnas
+\newcolumntype{F}{>{\bfseries}l}
+\newcolumntype{E}{>{\raggedright\arraybackslash}L}
+
+\captionsetup{font={small,sf}, labelfont=bf, labelsep=period,
+  justification=raggedright, singlelinecheck=false, skip=6pt, position=above}
+
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{16pt plus 2pt minus 4pt}
+
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{topsep=3pt}
+\setlist[enumerate]{topsep=3pt}
+
+\begin{document}
+
+% Encabezado
+\begin{flushleft}
+  {\sffamily\bfseries\LARGE Arquitectura de la información\par}
+  \vspace{3pt}
+  {\sffamily\large Fundamentos y criterios de diseño de estructuras para
+    encontrar y entender contenidos\par}
+  \vspace{8pt}
+  {\small\textbf{\autor} \quad\textperiodcentered\quad \fecha
+    \quad\textperiodcentered\quad
+    \href{\githuburl}{\nolinkurl{github.com/Jaodeivid}}\par}
+  \vspace{2pt}
+  {\small\itshape Síntesis académica de la materia de IHC (UMSS)\par}
+  \vspace{4pt}
+  {\color{accent}\rule{\linewidth}{0.4pt}}
+\end{flushleft}
+
+
+\section*{Resumen}
+
+Este documento sintetiza cómo organizar, etiquetar, recorrer y buscar el
+contenido de un sitio o una aplicación. Se basa en el material de cátedra de
+Interacción Humano-Computadora (IHC) de la Universidad Mayor de San Simón
+(UMSS) \cite{flores}, complementado con material sobre navegación
+\cite{gaucin}, un estudio publicado de ordenación de tarjetas \cite{hassan2004}
+y la bibliografía citada al final. El caso de la sección~\ref{sec:caso} es un
+ejemplo hipotético de elaboración propia.
+
+
+\section{Contexto y problema}
+
+Un sitio puede funcionar bien y verse bien, y aun así el usuario no encontrar
+lo que busca. La usabilidad depende de la interfaz visible y también de la
+estructura que hay detrás: cómo se agrupan los contenidos, qué nombre reciben
+y cómo se llega a ellos.
+
+La expresión \emph{arquitectura de la información} (AI) es anterior a la web:
+Richard Saul Wurman la difundió desde los años setenta \cite{wurman1996}. La
+disciplina cobró fuerza cuando la World Wide Web, propuesta por Tim
+Berners-Lee en 1989, multiplicó el volumen de contenidos y el número de
+personas que los consultaban. El material de cátedra señala tres causas
+\cite{flores}:
+
+\begin{itemize}
+  \item \textbf{Límites del diseño visual:} había páginas atractivas y
+    funcionales en las que los usuarios se perdían.
+  \item \textbf{Crecimiento de las plataformas:} clasificar diez productos es
+    sencillo; clasificar un catálogo masivo exige un método.
+  \item \textbf{Múltiples dispositivos:} el mismo contenido debe conservar su
+    lógica en un teléfono, una tableta o un monitor.
+\end{itemize}
+
+El problema pesa más en sistemas con muchos datos o trámites complejos, como
+plataformas educativas, sistemas médicos, comercios, banca, gobierno digital y
+sistemas de gestión empresarial. También en aplicaciones para varios idiomas o
+regiones, donde la estructura debe adaptarse a cada cultura.
+
+
+\section{Fundamentos técnicos}\label{sec:fundamentos}
+
+\subsection{Definición y alcance}
+
+La AI organiza espacios de información para que las personas satisfagan sus
+necesidades de información \cite{flores}. En la web implica estructurar,
+clasificar y rotular los contenidos \cite{toub2000}. No debe confundirse con
+otras dos labores cercanas (Tabla~\ref{tab:alcance}). La arquitectura de
+software es la organización de un sistema en componentes, sus relaciones, su
+entorno y los principios que guían su evolución \cite{ieee1471}.
+
+\begin{table}[H]
+\small
+\caption{Alcance de tres labores de diseño}\label{tab:alcance}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Labor & Qué organiza & Qué busca \\
+\midrule
+Arquitectura de la información
+  & Contenidos, categorías, rótulos y recorridos.
+  & Que la información se encuentre y se entienda. \\
+Arquitectura de software
+  & Componentes, datos y servicios.
+  & Un sistema estable, seguro y capaz de crecer. \\
+Diseño visual
+  & Color, tipografía, formas y composición.
+  & Una interfaz clara y coherente. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+La meta del arquitecto de la información es reducir la frustración y la carga
+cognitiva, es decir, el esfuerzo mental que exige usar un sistema
+\cite{flores}. Se apoya en disciplinas como el periodismo, el diseño gráfico y
+el marketing digital, y persigue cinco objetivos: estructuras que
+respondan al modelo mental del usuario (la forma en que este agrupa y nombra
+las cosas), contenidos que se puedan encontrar, una organización que admita
+crecer, una navegación que ubique y un lenguaje uniforme.
+
+\subsection{Sistema de organización}
+
+La AI se apoya en cuatro sistemas: organización, etiquetado, navegación y
+búsqueda. El primero combina \emph{esquemas}, que definen el criterio de
+agrupación, y \emph{estructuras}, que definen cómo se conectan las partes
+\cite{perezmontoro2010b}. Los esquemas pueden ser exactos o ambiguos
+(Tabla~\ref{tab:esquemas}).
+
+\begin{table}[H]
+\small
+\caption{Esquemas de organización}\label{tab:esquemas}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Aspecto & Exactos & Ambiguos \\
+\midrule
+Grupos
+  & Definidos y mutuamente excluyentes.
+  & Pueden solaparse y requieren criterio. \\
+Sirven para
+  & Buscar algo que ya se conoce.
+  & Explorar cuando no se sabe qué buscar. \\
+Criterios
+  & Alfabético, cronológico y geográfico.
+  & Tema, tarea, audiencia, metáfora o híbrido. \\
+Ejemplo
+  & Sucursales ordenadas por ciudad.
+  & Trámites agrupados por lo que se quiere hacer. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Las estructuras más habituales son cinco y pueden combinarse
+\cite{perezmontoro2010b, rosenfeld2015}:
+
+\begin{itemize}
+  \item \textbf{Jerárquica:} un árbol que va de lo general a lo específico.
+  \item \textbf{Basada en registros:} elementos con los mismos atributos, que
+    permiten filtrar y ordenar, como un catálogo.
+  \item \textbf{Hipertextual o en red:} contenidos unidos por enlaces según
+    sus relaciones.
+  \item \textbf{Secuencial:} pasos en un orden fijado, como una inscripción.
+  \item \textbf{En tabla o matriz:} el contenido se cruza por dos o más
+    dimensiones que el usuario elige.
+\end{itemize}
+
+En las jerarquías hay que equilibrar anchura y profundidad. Un menú muy ancho
+satura y deja poco contenido en cada sección; una estructura muy profunda
+desorienta y obliga a recordar el camino \cite{flores}. Las tareas deben
+agruparse según la lógica del usuario, con fácil acceso a los niveles
+inferiores.
+
+\subsection{Etiquetado y navegación}
+
+El etiquetado fija los nombres de categorías, opciones y enlaces. Una etiqueta
+representa contenido que no está a la vista, por lo que debe usar el
+vocabulario del usuario y mantenerse igual en todo el sitio. Si la etiqueta es
+un ícono, conviene acompañarlo con texto \cite{flores}.
+
+La navegación permite moverse, volver y saber dónde se está
+\cite{gonzales2003}. Sus tipos se complementan
+(Tabla~\ref{tab:navegacion}) \cite{gaucin}.
+
+\begin{table}[H]
+\small
+\caption{Tipos de navegación}\label{tab:navegacion}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Tipo & Función & Ejemplo \\
+\midrule
+Global
+  & Acceso a las secciones principales desde cualquier página.
+  & Menú superior fijo. \\
+Jerárquica
+  & Muestra el nivel superior y las subsecciones.
+  & Rutas de migas y submenús. \\
+Local
+  & Recorre un conjunto limitado de páginas o subsitio.
+  & Menú lateral de una sección. \\
+Contextual (\emph{ad hoc})
+  & Enlaza contenidos relacionados.
+  & Enlaces dentro del texto. \\
+Directa
+  & Lleva sin pasos intermedios a información concreta.
+  & Accesos rápidos. \\
+Lineal & Avanza y retrocede en un orden previsto. & Asistente por pasos. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+En páginas con textos extensos conviene ofrecer controles para subir o bajar
+e indicar en qué punto está el lector \cite{flores}.
+
+\subsection{Búsqueda y relación entre los sistemas}
+
+El sistema de búsqueda incluye la interfaz de consulta y la presentación de
+resultados. Dos decisiones son críticas: cuánta información mostrar de cada
+resultado y cuántos resultados ofrecer a la vez \cite{perezmontoro2010a}.
+
+Los cuatro sistemas dependen entre sí. La estructura elegida condiciona la
+navegación, y el lenguaje de las etiquetas influye en las palabras con las que
+el usuario busca. Una buena búsqueda ayuda, pero no corrige categorías mal
+planteadas ni rótulos confusos.
+
+\subsection{Validación con ordenación de tarjetas}
+
+La ordenación de tarjetas (\emph{card sorting}) consiste en pedir a usuarios
+que agrupen tarjetas con contenidos del sitio. En la modalidad abierta crean
+los grupos, lo que sirve para descubrir una clasificación. En la cerrada los
+grupos ya están definidos, lo que sirve para comprobarla \cite{hassan2004,
+rosenfeld2015}.
+
+Hassan y sus coautores aplicaron la modalidad abierta a un aula virtual, con
+60 participantes y 12 tarjetas \cite{hassan2004}. Para el análisis contaron
+cuántas veces se agrupaba cada par de tarjetas y aplicaron análisis de
+conglomerados y escalamiento multidimensional. Obtuvieron tres grupos claros:
+materiales de estudio, comunicación y uno con actividades, progreso y
+autoevaluación. La tarjeta «Búsquedas» no encajó en ninguno y quedó sola. Los
+autores destacan que las actividades se asociaran con la evaluación, lo que
+muestra que el criterio del usuario puede diferir del que supone quien diseña.
+
+
+\section{Caso ilustrativo}\label{sec:caso}
+
+Este caso es hipotético y no incluye datos medidos. Supóngase un portal
+universitario cuyo menú reproduce las
+oficinas de la institución. Para ver sus notas, el estudiante debe saber qué
+dirección las publica. El rediseño seguiría estos pasos:
+
+\begin{enumerate}
+  \item \textbf{Inventariar} contenidos y trámites, y retirar duplicados.
+  \item \textbf{Identificar tareas} frecuentes, como ver notas, inscribirse o
+    pagar, mediante entrevistas y registros de consultas.
+  \item \textbf{Ordenar tarjetas} en modalidad abierta con estudiantes de
+    distintas carreras y años.
+  \item \textbf{Proponer la estructura} y revisar sus rótulos.
+  \item \textbf{Probar el árbol:} pedir que ubiquen tareas en el menú sin
+    diseño visual y registrar dónde se desvían.
+\end{enumerate}
+
+Una propuesta inicial, sujeta a lo que muestren los pasos anteriores, tendría
+cuatro secciones y un máximo de tres niveles:
+
+\begin{itemize}
+  \item \textbf{Mis estudios:} notas, horario y avance de la carrera.
+  \item \textbf{Inscripciones:} materias, fechas y comprobantes.
+  \item \textbf{Pagos:} deudas, historial y recibos.
+  \item \textbf{Ayuda:} guías, contactos y preguntas frecuentes.
+\end{itemize}
+
+Cada sistema aporta una decisión concreta:
+
+\begin{itemize}
+  \item \textbf{Organización:} esquema por tarea; jerarquía para el menú y
+    secuencia para la inscripción.
+  \item \textbf{Etiquetado:} «Mis notas» en lugar del nombre de la oficina,
+    con el mismo término en menú, títulos y resultados.
+  \item \textbf{Navegación:} menú global con las cuatro secciones, rutas de
+    migas y, desde una materia, enlaces a su horario y sus notas.
+  \item \textbf{Búsqueda:} sinónimos como «calificaciones» y «notas», y
+    resultados que indiquen título y sección.
+\end{itemize}
+
+El diseño se daría por válido solo si los estudiantes completan las tareas en
+las pruebas; el ejemplo no anticipa ese resultado.
+
+
+\section{Criterios y buenas prácticas}
+
+Las decisiones de arquitectura suelen enfrentar necesidades opuestas
+(Tabla~\ref{tab:criterios}).
+
+\begin{table}[H]
+\small
+\caption{Tensiones de diseño y criterio de decisión}\label{tab:criterios}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Tensión & Riesgo & Criterio \\
+\midrule
+Anchura y profundidad
+  & Menús saturados o rutas demasiado largas.
+  & Comparar alternativas con pruebas de árbol. \\
+Tarea y audiencia
+  & El usuario no sabe a qué perfil pertenece.
+  & Usar audiencias solo si son claras y excluyentes. \\
+Uniformidad y flexibilidad
+  & Contenidos nuevos forzados en categorías viejas.
+  & Definir reglas para clasificar y revisarlas. \\
+Pocos clics y claridad
+  & Acortar la ruta mezclando contenidos distintos.
+  & Priorizar que cada paso sea evidente. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Una limitación a tener en cuenta es que la ordenación de tarjetas muestra cómo
+se agrupan unos rótulos, pero no prueba que el sitio permita completar las
+tareas. Además, sus resultados dependen de las tarjetas elegidas y de quiénes
+participan.
+
+El número de clics importa menos que la seguridad con que se elige cada uno
+\cite{krug2014}. Errores comunes que conviene evitar:
+
+\begin{itemize}
+  \item Copiar el organigrama de la institución en el menú.
+  \item Usar siglas internas o íconos sin texto.
+  \item Llamar de formas distintas a un mismo contenido.
+  \item Omitir la indicación de la sección actual.
+  \item Confiar en el buscador para compensar una mala estructura.
+  \item Validar las categorías solo con el equipo que las diseñó.
+\end{itemize}
+
+% Bibliografía
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt}
+\small
+
+\bibitem{flores}
+Flores Villarroel, C. J. (2026). \textit{Arquitectura de la información}
+[Material de cátedra]. Universidad Mayor de San Simón.
+
+\bibitem{gaucin}
+Gaucin Tiscareño, A. M. (s.~f.). \textit{Sistemas de navegación}
+[Presentación de clase]. Instituto Tecnológico Superior Zacatecas Occidente.
+
+\bibitem{gonzales2003}
+Gonzales, C. (2003). \textit{Arquitectura de la información: diseño e
+implementación}. Lima, Perú.
+
+\bibitem{hassan2004}
+Hassan Montero, Y., Martín Fernández, F. J., Hassan Montero, D. y Martín
+Rodríguez, O. (2004). Arquitectura de la información en los entornos virtuales
+de aprendizaje: aplicación de la técnica card sorting y análisis cuantitativo
+de los resultados. \textit{El Profesional de la Información}, 13(2), 93--99.
+
+\bibitem{ieee1471}
+Institute of Electrical and Electronics Engineers. (2000). \textit{IEEE Std
+1471-2000: Recommended Practice for Architectural Description of
+Software-Intensive Systems}. IEEE.
+
+\bibitem{krug2014}
+Krug, S. (2014). \textit{Don't Make Me Think, Revisited: A Common Sense
+Approach to Web Usability} (3.ª ed.). New Riders.
+
+\bibitem{perezmontoro2010a}
+Pérez-Montoro, M. (2010a). Arquitectura de la información en entornos web.
+\textit{El Profesional de la Información}, 19(4), 333--337.
+\url{https://doi.org/10.3145/epi.2010.jul.01}
+
+\bibitem{perezmontoro2010b}
+Pérez-Montoro, M. (2010b). \textit{Arquitectura de la información en entornos
+web}. Trea.
+
+\bibitem{rosenfeld2015}
+Rosenfeld, L., Morville, P. y Arango, J. (2015). \textit{Information
+Architecture: For the Web and Beyond} (4.ª ed.). O'Reilly Media.
+
+\bibitem{toub2000}
+Toub, S. (2000). \textit{Evaluating Information Architecture}. Argus
+Associates.
+
+\bibitem{wurman1996}
+Wurman, R. S. (1996). \textit{Information Architects}. Graphis Press.
+
+\end{thebibliography}
+
+\end{document}
