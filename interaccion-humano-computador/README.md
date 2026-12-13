@@ -72,8 +72,9 @@ compilar nada:** los PDFs ya están en `sintesis/pdf/`.
 Si quieres ver o modificar el código fuente:
 
 1. Descarga el `.tex` del tema que te interese.
-2. En Overleaf, crea un proyecto con *New Project → Upload Project*
-   (o arrastra el archivo a un proyecto vacío).
+2. En Overleaf (requiere una cuenta, que puede ser gratuita), crea un
+   proyecto con *New Project → Upload Project* (o arrastra el archivo
+   a un proyecto vacío).
 3. Compila con el compilador por defecto (pdfLaTeX). Si algún número
    de tabla o cita aparece como `??`, compila una segunda vez.
 
