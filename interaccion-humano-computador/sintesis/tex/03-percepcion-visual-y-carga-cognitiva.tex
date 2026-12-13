@@ -1,0 +1,393 @@
+% Tema 3: Percepción visual y carga cognitiva
+
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+% Paquetes
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs, tabularx, array, enumitem, multicol, ragged2e, caption}
+\usepackage{float}
+
+% Colores
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0F2C59}
+
+% Datos
+\newcommand{\autor}{Juan David Gutiérrez Lucero}
+\newcommand{\githuburl}{https://github.com/Jaodeivid}
+\newcommand{\fecha}{2026}
+
+% Enlaces
+\usepackage[colorlinks=true, urlcolor=ink, linkcolor=ink, citecolor=ink,
+  pdftitle={Percepción visual y carga cognitiva},
+  pdfauthor={\autor}]{hyperref}
+\urlstyle{same}
+
+% Formato
+\linespread{1.08}
+\AtBeginDocument{\color{ink}\RaggedRight\arrayrulecolor{accent}}
+\setkomafont{section}{\color{accent}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{accent}\sffamily\bfseries\large}
+
+% Tablas
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+% Columnas
+\newcolumntype{P}{>{\bfseries\raggedright\arraybackslash}p{3.2cm}}
+\newcolumntype{A}{>{\hsize=.85\hsize\raggedright\arraybackslash}X}
+\newcolumntype{B}{>{\hsize=1.15\hsize\raggedright\arraybackslash}X}
+\newcolumntype{L}{>{\bfseries}l}
+\newcolumntype{E}{>{\raggedright\arraybackslash}X}
+
+\captionsetup{font={small,sf}, labelfont=bf, labelsep=period,
+  justification=raggedright, singlelinecheck=false, skip=6pt, position=above}
+
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{16pt plus 2pt minus 4pt}
+\setlength{\columnsep}{1cm}
+
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{topsep=3pt}
+\setlist[enumerate]{topsep=3pt}
+
+\begin{document}
+
+% Encabezado
+\begin{flushleft}
+  {\sffamily\bfseries\LARGE Percepción visual y carga cognitiva\par}
+  \vspace{3pt}
+  {\sffamily\large Fundamentos neurobiológicos y criterios de diseño de
+  interfaces\par}
+  \vspace{8pt}
+  {\small\textbf{\autor} \quad\textperiodcentered\quad \fecha
+    \quad\textperiodcentered\quad
+    \href{\githuburl}{\nolinkurl{github.com/Jaodeivid}}\par}
+  \vspace{2pt}
+  {\small\itshape Síntesis académica de la materia de IHC (UMSS)\par}
+  \vspace{4pt}
+  {\color{accent}\rule{\linewidth}{0.4pt}}
+\end{flushleft}
+
+
+\section*{Resumen}
+
+Este documento sintetiza cómo percibe el usuario una interfaz, desde que la luz
+entra al ojo hasta que el cerebro decide, y qué consecuencias tiene para el
+diseño en Interacción Humano-Computadora (IHC). Se parte de dos restricciones
+del sistema visual, la zona reducida de visión nítida y la sensibilidad de la
+periferia al movimiento, y de ellas se derivan criterios para evitar la carga
+cognitiva innecesaria. Se basa en el material de cátedra de IHC de la
+Universidad Mayor de San Simón (UMSS) \cite{flores} y en la bibliografía citada
+al final. El caso de la sección~\ref{sec:caso} es un ejemplo hipotético de
+elaboración propia.
+
+
+\section{Contexto y problema}
+
+La percepción visual es el proceso mediante el cual el cerebro interpreta la
+información que captan los ojos, desde la detección de la luz hasta la
+interpretación final de la imagen. Cada píxel, color, animación y espaciado de
+una interfaz llega al usuario como luz, y esa luz la procesan un ojo y un
+cerebro con límites propios. Si el diseño los ignora, el costo lo paga el
+usuario: lee más despacio, se fatiga, se equivoca o abandona el sistema.
+
+El material de cátedra lo plantea con una analogía de hardware. El cerebro
+sería el procesador y el nervio óptico, el bus de datos, y la interfaz debería
+optimizarse para no saturarlos, igual que se optimiza el código para no
+saturar la unidad central de procesamiento (CPU) ni la memoria. La analogía
+recuerda que el canal tiene capacidad limitada, pero no es un modelo literal:
+el cerebro no procesa la imagen como lo haría una CPU. En este documento se
+usa solo como ayuda para recordar.
+
+La carga cognitiva es el esfuerzo mental total que exige una tarea. El diseño
+controla sobre todo la carga extraña, la que no viene de la tarea sino de cómo
+se presenta \cite{sweller1998}. Aquí interesa su parte visual: la que imponen
+el contraste, el desorden y el movimiento.
+
+El documento sigue el recorrido de la señal (ojo, lóbulo occipital y decisión),
+explica las dos restricciones del sistema visual y muestra cómo, combinadas,
+producen carga cognitiva y errores.
+
+
+\section{Fundamentos técnicos}\label{sec:fundamentos}
+
+\subsection{Del ojo al cerebro: recorrido de la luz}
+
+La luz entra por la pupila y el cristalino la enfoca sobre la retina. No llega
+de inmediato a las células sensibles: antes atraviesa el interior del ojo y
+las capas internas de la retina, hasta la capa más profunda, donde están los
+fotorreceptores. El recorrido completo es:
+
+\begin{multicols}{2}
+\begin{enumerate}
+  \item La luz entra por la pupila.
+  \item El cristalino la enfoca.
+  \item Los fotorreceptores (conos y bastones) la convierten en señales
+    eléctricas.
+  \item Las células bipolares, intermedias, filtran la información.
+  \item Las células ganglionares la reciben; sus axones se agrupan en el disco
+    óptico.
+  \item Esos axones forman el nervio óptico, que lleva la señal al cerebro.
+  \item La señal llega a la corteza visual del lóbulo occipital, tras una
+    escala en el tálamo \cite{kandel2021}.
+\end{enumerate}
+\end{multicols}
+
+Esto explica por qué lo que emite la pantalla importa más allá de la lectura.
+El uso nocturno de dispositivos que emiten luz puede retrasar el sueño
+\cite{chang2015}, y de ahí que muchas aplicaciones ofrezcan modos nocturnos.
+
+\subsection{Conos y bastones}
+
+La retina tiene dos tipos de fotorreceptores con funciones complementarias
+(Tabla~\ref{tab:fotorreceptores}).
+
+\begin{table}[H]
+\small
+\caption{Conos y bastones}\label{tab:fotorreceptores}
+\begin{tabularx}{\linewidth}{@{}L E E@{}}
+\toprule
+Característica & Conos & Bastones \\
+\midrule
+Función
+  & Visión en color y de detalle fino, como el texto o un rostro.
+  & Visión con poca luz; ayudan a detectar movimiento y objetos. \\
+Iluminación
+  & Funcionan con luz adecuada.
+  & Funcionan con poca luz, como en la penumbra. \\
+Sensibilidad & Menor. & Mucho mayor. \\
+Ubicación
+  & Abundan en la mácula y se agrupan en la fóvea.
+  & Abundan en la periferia de la retina y no se concentran en la fóvea. \\
+Color
+  & Tres tipos, sensibles sobre todo al rojo, al verde y al azul.
+  & No distinguen colores. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La consecuencia de diseño es que el detalle, como el texto, se lee con la
+visión central, y los cambios en los bordes de la pantalla se detectan con la
+visión periférica. Las dos restricciones de la
+subsección~\ref{sub:restricciones} salen de esa
+división.
+
+\subsection{Lóbulo occipital y decisión}
+
+El lóbulo occipital, en la parte posterior de la cabeza, no recibe imágenes
+terminadas. Recibe señales eléctricas y las organiza por etapas, de lo simple
+a lo complejo: contornos, color y movimiento. El material lo compara con un
+programa de diseño asistido por computadora (CAD): recibe puntos sueltos,
+dibuja los contornos, los rellena de color, calcula si algo se mueve y entrega
+un plano final.
+
+La comparación es útil pero simplifica, porque el resultado pasa por varias
+regiones del cerebro y no por una sola. Entre ellas, la corteza prefrontal
+interviene cuando el usuario decide, regula sus emociones o controla sus
+impulsos. El recorrido resumido es: ojo, nervio óptico, lóbulo occipital
+(decodifica) y corteza prefrontal (decide).
+
+\subsection{Dos restricciones del sistema visual}\label{sub:restricciones}
+
+Si el diseñador no tiene en cuenta cómo funciona la retina, la interfaz
+obliga al cerebro a un esfuerzo que no aporta nada a la tarea. Dos
+restricciones lo explican:
+
+\begin{itemize}
+  \item \textbf{Cuello de botella foveal.} La fóvea, la zona de mayor
+    resolución, cubre solo entre el 1\,\% y el 2\,\% del campo visual
+    \cite{flores}. El usuario no capta una pantalla completa de un vistazo: el
+    ojo salta de un punto a otro con movimientos rápidos (sacadas) y solo ve
+    con nitidez donde se detiene \cite{johnson2020}.
+  \item \textbf{Prioridad del canal periférico.} La visión periférica es muy
+    sensible al movimiento. Un elemento que aparece de golpe en el borde de
+    la pantalla tiende a captar la atención aunque el usuario no quiera
+    \cite{yantis1984}; el movimiento tiene un efecto parecido. El material lo
+    describe como una interrupción de alta prioridad que envían los bastones de
+    la periferia.
+\end{itemize}
+
+Si el diseño ignora ambas restricciones, aumenta la carga cognitiva visual.
+
+\subsection{Procesamiento descendente y ascendente}
+
+Dos modos de procesamiento explican cómo esas restricciones se convierten en
+esfuerzo (Tabla~\ref{tab:procesamiento}).
+
+\begin{table}[H]
+\small
+\caption{Procesamiento descendente y ascendente}\label{tab:procesamiento}
+\begin{tabularx}{\linewidth}{@{}L E E@{}}
+\toprule
+Procesamiento & Qué lo dirige y cuándo aparece & Costo para el usuario \\
+\midrule
+Descendente (\textit{top-down})
+  & Las metas, las expectativas y la memoria: el usuario decide dónde mirar.
+    Aumenta con bajo contraste o desorden central, porque debe buscar patrones
+    a mano.
+  & Consume memoria de trabajo y concentración. \\
+Ascendente (\textit{bottom-up})
+  & El estímulo externo: decide por el usuario. Aparece cuando algo parpadea o
+    se mueve en la periferia.
+  & Exige frenar la interrupción para volver a la tarea. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los dos modos se combinan en tres etapas. Primero, un centro difícil de leer
+exige un esfuerzo descendente intenso que ocupa la memoria de trabajo.
+Segundo, un elemento en movimiento en la periferia activa el procesamiento
+ascendente y compite por la atención. Tercero, el usuario termina desviando la
+mirada hacia el distractor con una sacada involuntaria. Al volver al centro,
+lo que retenía puede haberse perdido, porque la memoria de trabajo mantiene
+cerca de cuatro elementos y por poco tiempo \cite{cowan2001}. Debe empezar de
+nuevo.
+
+Si la situación se mantiene, el efecto se acumula. El uso prolongado de
+pantallas se asocia con fatiga visual digital, con síntomas como ojos secos o
+irritados, visión borrosa y dolor de cabeza \cite{sheppard2018}. En software,
+el riesgo mayor es el error: pulsar el botón equivocado o ingresar mal un dato
+de configuración.
+
+
+\section{Caso ilustrativo}\label{sec:caso}
+
+Este caso es hipotético y no incluye datos medidos. Supóngase un panel interno
+de seguimiento de pedidos. Muestra
+en el centro una tabla densa con texto gris claro sobre fondo blanco, en la
+esquina superior derecha un banner de avisos con animación continua y, debajo,
+un carrusel de noticias que cambia solo. El operador compara cifras de la
+tabla con un total ubicado en otra zona de la pantalla y corrige datos de
+configuración. Cada problema se asocia con una restricción y una decisión:
+
+\begin{itemize}
+  \item \textbf{Texto gris claro:} obliga a una búsqueda descendente intensa.
+    Decisión: texto oscuro con una relación de contraste mínima de 4,5:1 para
+    texto normal (nivel AA de las Web Content Accessibility Guidelines,
+    WCAG) \cite{wcag22}.
+  \item \textbf{Tabla densa en una sola vista:} cuello de botella foveal.
+    Decisión: mostrar primero las columnas esenciales, dividir en secciones y
+    dejar el resto a demanda.
+  \item \textbf{Banner animado y carrusel automático:} compiten por la
+    atención desde la periferia. Decisión: reemplazarlos por avisos estáticos
+    en un área fija y, si algo debe moverse, permitir pausarlo \cite{wcag22}.
+  \item \textbf{Total lejos de las cifras que se comparan:} carga la memoria de
+    trabajo. Decisión: ubicarlos juntos.
+\end{itemize}
+
+El ejemplo no afirma cuánto bajarían los errores. Eso solo lo puede establecer
+una prueba con usuarios reales.
+
+
+\section{Criterios y buenas prácticas}
+
+Cada criterio responde a un límite descrito en la sección~\ref{sec:fundamentos}
+(Tabla~\ref{tab:criterios}).
+
+\begin{table}[H]
+\small
+\caption{Problemas visuales y criterio de decisión}\label{tab:criterios}
+\begin{tabularx}{\linewidth}{@{}P A B@{}}
+\toprule
+Problema & Límite que afecta & Criterio de decisión \\
+\midrule
+Bajo contraste o desorden central
+  & Procesamiento descendente y memoria de trabajo.
+  & Buen contraste y jerarquía clara, con el contenido principal limpio y
+    agrupado. \\
+Pantalla saturada
+  & Cuello de botella foveal.
+  & Dividir en secciones y guiar el recorrido del ojo. \\
+Movimiento en la periferia
+  & Canal periférico.
+  & Evitar banners animados, anuncios parpadeantes y carruseles automáticos
+    junto al contenido principal. \\
+Datos que recordar entre zonas
+  & Memoria de trabajo limitada.
+  & Ubicar juntos los datos que se comparan; no exigir recordarlos. \\
+Fatiga por uso prolongado
+  & Carga visual sostenida.
+  & Tamaño de letra adecuado, contraste suficiente, pausas visuales y modo
+    oscuro como opción. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Una limitación a tener en cuenta es que el material mezcla hechos y analogías.
+La comparación con la CPU, el bus de datos o un programa CAD es didáctica y no
+describe literalmente el cerebro. Cifras como el 1\,\% al 2\,\% del campo
+visual o la capacidad de la memoria de trabajo son aproximaciones que varían
+entre personas y contextos. Además, el movimiento no es siempre un defecto: una
+alerta crítica debe captar la atención. El criterio es reservarlo para eso y
+no usarlo como adorno. La decisión final se valida con usuarios reales.
+
+Errores comunes que conviene evitar:
+
+\begin{itemize}
+  \item Diseñar como si el usuario viera toda la pantalla de una vez.
+  \item Colocar anuncios animados o carruseles automáticos junto al contenido
+    de trabajo.
+  \item Usar texto de bajo contraste por estética.
+  \item Obligar a recordar datos de una zona de la pantalla a otra.
+  \item Animar elementos para decorar y no para señalar lo importante.
+  \item Evaluar la interfaz solo por su apariencia, sin observar a usuarios en
+    tareas reales.
+\end{itemize}
+
+% Bibliografía
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt}
+\small
+
+\bibitem{chang2015}
+Chang, A.-M., Aeschbach, D., Duffy, J. F., y Czeisler, C. A. (2015). Evening
+use of light-emitting eReaders negatively affects sleep, circadian timing, and
+next-morning alertness. \textit{Proceedings of the National Academy of
+Sciences, 112}(4), 1232--1237.
+
+\bibitem{cowan2001}
+Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration
+of mental storage capacity. \textit{Behavioral and Brain Sciences, 24}(1),
+87--114.
+
+\bibitem{flores}
+Flores Villarroel, C. J. (2026). \textit{Percepción visual, neurobiología de la
+visión y la carga cognitiva} [Material de cátedra]. Universidad Mayor de San
+Simón, Facultad de Ciencias y Tecnología.
+
+\bibitem{johnson2020}
+Johnson, J. (2020). \textit{Designing with the Mind in Mind: Simple Guide to
+Understanding User Interface Design Guidelines} (3.ª ed.). Morgan Kaufmann.
+
+\bibitem{kandel2021}
+Kandel, E. R., Koester, J. D., Mack, S. H., y Siegelbaum, S. A. (2021).
+\textit{Principles of Neural Science} (6.ª ed.). McGraw-Hill.
+
+\bibitem{sheppard2018}
+Sheppard, A. L., y Wolffsohn, J. S. (2018). Digital eye strain: Prevalence,
+measurement and amelioration. \textit{BMJ Open Ophthalmology, 3}(1), e000146.
+
+\bibitem{sweller1998}
+Sweller, J., van Merriënboer, J. J. G., y Paas, F. G. W. C. (1998). Cognitive
+architecture and instructional design. \textit{Educational Psychology
+Review, 10}(3), 251--296.
+
+\bibitem{wcag22}
+World Wide Web Consortium (W3C). (2023). \textit{Web Content Accessibility
+Guidelines (WCAG) 2.2}. \url{https://www.w3.org/TR/WCAG22/}
+
+\bibitem{yantis1984}
+Yantis, S., y Jonides, J. (1984). Abrupt visual onsets and selective
+attention: Evidence from visual search. \textit{Journal of Experimental
+Psychology: Human Perception and Performance, 10}(5), 601--621.
+
+\end{thebibliography}
+
+\end{document}
