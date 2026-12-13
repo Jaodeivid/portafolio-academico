@@ -1,4 +1,4 @@
-# Interacción Humano-Computador (IHC)
+# Interacción Humano-Computadora (IHC)
 
 Síntesis académicas de la materia de IHC de la Universidad Mayor de
 San Simón (UMSS), elaboradas por **Juan David Gutiérrez Lucero**.
@@ -53,7 +53,7 @@ hasta lo técnico (usabilidad, evaluación) y el proceso de diseño
 ## Estructura
 
 ```
-interaccion-humano-computador/
+interaccion-humano-computadora/
 ├── README.md
 └── sintesis/
     ├── pdf/    # documentos listos para leer
@@ -85,7 +85,7 @@ También se pueden compilar en local con una distribución de LaTeX
 
 - Son síntesis de estudio basadas en el material de cátedra de la
   UMSS, no material oficial de la materia.
-- Los casos ilustrativos incluidos en los documentos son hipotéticos
+- Los casos hipotéticos se indican como tales en cada documento.
   y así se indica en cada uno.
 
 ## Autor
