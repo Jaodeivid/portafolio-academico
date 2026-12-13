@@ -1,0 +1,376 @@
+% Tema 4: Sistema visual y color en interfaces
+
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+% Paquetes
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs, tabularx, array, enumitem, multicol, ragged2e, caption}
+\usepackage{float}
+
+% Colores
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0F2C59}
+
+% Datos
+\newcommand{\autor}{Juan David Gutiérrez Lucero}
+\newcommand{\githuburl}{https://github.com/Jaodeivid}
+\newcommand{\fecha}{2026}
+
+% Enlaces
+\usepackage[colorlinks=true, urlcolor=ink, linkcolor=ink, citecolor=ink,
+  pdftitle={Sistema visual y color en interfaces},
+  pdfauthor={\autor}]{hyperref}
+\urlstyle{same}
+
+% Formato
+\linespread{1.08}
+\AtBeginDocument{\color{ink}\RaggedRight\arrayrulecolor{accent}}
+\setkomafont{section}{\color{accent}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{accent}\sffamily\bfseries\large}
+
+% Tablas
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+% Columnas
+\newcolumntype{P}{>{\bfseries\raggedright\arraybackslash}p{3.2cm}}
+\newcolumntype{A}{>{\hsize=.85\hsize\raggedright\arraybackslash}X}
+\newcolumntype{B}{>{\hsize=1.15\hsize\raggedright\arraybackslash}X}
+\newcolumntype{L}{>{\bfseries}l}
+\newcolumntype{E}{>{\raggedright\arraybackslash}X}
+
+\captionsetup{font={small,sf}, labelfont=bf, labelsep=period,
+  justification=raggedright, singlelinecheck=false, skip=6pt, position=above}
+
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{16pt plus 2pt minus 4pt}
+\setlength{\columnsep}{1cm}
+
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{topsep=3pt}
+\setlist[enumerate]{topsep=3pt}
+
+\begin{document}
+
+% Encabezado
+\begin{flushleft}
+  {\sffamily\bfseries\LARGE Sistema visual y color en interfaces\par}
+  \vspace{3pt}
+  {\sffamily\large Atención, percepción del color y criterios de diseño\par}
+  \vspace{8pt}
+  {\small\textbf{\autor} \quad\textperiodcentered\quad \fecha
+    \quad\textperiodcentered\quad
+    \href{\githuburl}{\nolinkurl{github.com/Jaodeivid}}\par}
+  \vspace{2pt}
+  {\small\itshape Síntesis académica de la materia de IHC (UMSS)\par}
+  \vspace{4pt}
+  {\color{accent}\rule{\linewidth}{0.4pt}}
+\end{flushleft}
+
+
+\section*{Resumen}
+
+Este documento sintetiza cómo el sistema visual selecciona lo que el usuario ve
+en una interfaz y cómo el color influye en esa selección y en la
+interpretación del mensaje. Cubre la diferencia entre sensación y percepción,
+el movimiento del ojo, los factores que atraen la atención, los atributos del
+color y la forma de armar una paleta. Para cada concepto se indica qué decisión
+de diseño implica en Interacción Humano-Computadora (IHC). Se basa en el
+material de cátedra de IHC de la Universidad Mayor de San Simón (UMSS)
+\cite{flores} y en la bibliografía citada al final. El caso de la
+sección~\ref{sec:caso} es un ejemplo hipotético de elaboración propia.
+
+
+\section{Contexto y problema}
+
+El ojo funciona de forma muy parecida en todas las personas, pero lo que cada
+una ve no es idéntico. La percepción visual es la capacidad de interpretar la
+información del entorno a partir de la luz visible que llega al ojo, y esa
+interpretación depende en parte de la experiencia, las expectativas y el
+estado de quien mira. Dos usuarios pueden ver la misma pantalla y entender
+cosas distintas.
+
+La distinción de partida es entre sensación y percepción. La sensación es lo
+que detectan los sentidos, por ejemplo el frío en la mano. La percepción es
+la forma en que el cerebro organiza, interpreta y analiza esas sensaciones,
+por lo que no depende solo de los sentidos.
+
+Para el diseño de interfaces esto plantea dos problemas. El primero es la
+atención: el usuario no mira toda la pantalla, y el diseñador decide, con
+tamaño, posición y color, qué se ve primero. El segundo es el color, que
+comunica sin palabras, pero con un significado que cambia con la cultura y con
+la persona, y que algunos usuarios no distinguen bien.
+
+El documento recorre cómo se mueve el ojo, qué atrae la atención, cómo se
+describe el color y cómo se traduce todo en criterios de diseño.
+
+
+\section{Fundamentos técnicos}\label{sec:fundamentos}
+
+\subsection{Movimiento ocular: sacadas y fijaciones}
+
+El ojo no recorre la pantalla de forma continua. Alterna saltos rápidos,
+llamados sacadas, con pausas relativas, llamadas fijaciones
+\cite{jacob1995}. Las dos tienen funciones distintas
+(Tabla~\ref{tab:ocular}).
+
+\begin{table}[H]
+\small
+\caption{Sacadas y fijaciones}\label{tab:ocular}
+\begin{tabularx}{\linewidth}{@{}L E E@{}}
+\toprule
+Concepto & Qué es & Consecuencia para el diseño \\
+\midrule
+Fijación
+  & El ojo se mantiene casi quieto sobre un punto; suele durar entre 200 y
+    300~ms. Allí se procesan colores, formas y texturas.
+  & Lo importante debe poder captarse en pocas fijaciones. \\
+Sacada
+  & Salto rápido entre dos puntos de fijación; durante el salto la visión se
+    suprime casi por completo.
+  & Durante el salto se capta muy poca información nueva. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Por eso el material de cátedra \cite{flores} compara la visión con una cámara
+que toma instantáneas continuas, cuya resolución depende del punto de fijación.
+Dónde se fija la
+vista también influye en las decisiones, por ejemplo al leer o al conducir.
+La duración de 200 a 300~ms es un valor típico y varía según la tarea.
+
+\subsection{Atención visual y factores que la orientan}
+
+La atención funciona como un filtro: selecciona la información relevante y
+restringe qué se analiza en cada momento, lo que evita la sobrecarga cognitiva.
+Atención y percepción están ligadas: solemos atender lo que nos interesa y se
+percibe mejor lo que se atiende.
+
+En los primeros instantes, la información llega como características básicas:
+color, movimiento, orientación y tamaño \cite{wolfe2004}. De ahí sale una
+regla práctica: un elemento más grande que el resto, de otro color, con otra
+orientación o en movimiento, mientras lo demás está quieto, tiene más
+probabilidad de captar la atención. Los factores que la orientan vienen del
+entorno o de la persona (Tabla~\ref{tab:atencion}).
+
+\begin{table}[H]
+\small
+\caption{Factores que orientan la atención}\label{tab:atencion}
+\begin{tabularx}{\linewidth}{@{}L E E@{}}
+\toprule
+Tipo & Factores & Ejemplo en una interfaz \\
+\midrule
+Externos
+  & Tamaño, color, contraste, intensidad, cambio, distractores, posición.
+  & Un botón naranja sobre una página gris y blanca destaca de inmediato. \\
+Internos
+  & Intereses, expectativas, fatiga, estrés, edad y conocimiento previo.
+  & Quien ya usó muchas aplicaciones encuentra el menú de ajustes más rápido.
+    \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En cuanto a la posición, el material de cátedra \cite{flores} indica que se
+atiende más a la zona
+superior que a la inferior, a la central que a la lateral y a la que tiene
+fondo de color. Son tendencias, no reglas fijas.
+
+\subsection{Fases de la percepción}
+
+El proceso de percepción tiene tres fases: selección, organización e
+interpretación. La selección depende
+de la naturaleza del estímulo (tamaño, color, luz, forma, movimiento,
+intensidad, detalles y contraste) y de aspectos internos de la persona
+(expectativas, intereses, motivaciones y deseos). En la organización, el
+cerebro agrupa los estímulos seleccionados en formas con sentido. En la
+interpretación, les da significado según la experiencia y el contexto.
+
+\subsection{Atributos del color}
+
+El color es la sensación que resulta de cómo la luz se refleja en las
+superficies y la captan los ojos. Se describe con tres atributos
+(Tabla~\ref{tab:atributos}).
+
+\begin{table}[H]
+\small
+\caption{Atributos del color}\label{tab:atributos}
+\begin{tabularx}{\linewidth}{@{}L E E@{}}
+\toprule
+Atributo & Qué describe & Efecto relevante en interfaces \\
+\midrule
+Matiz o tono
+  & El tipo de color: rojo, verde, azul, violeta.
+  & Los tonos azules y verdes tienden a verse más lejanos y los rojos y
+    naranjas, más cercanos. \\
+Brillo o luminosidad
+  & La cantidad de luz que emite una fuente o refleja un objeto.
+  & Rodear colores claros con oscuros los hace parecer adelantados y da
+    profundidad. \\
+Saturación
+  & La intensidad del color: vívido o apagado.
+  & Un color totalmente saturado no tiene blanco; al añadirlo, la saturación
+    baja. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Además de estas propiedades, el contexto cambia cómo se ve un color: la
+iluminación, los colores vecinos y la experiencia previa. Una camisa que en la
+tienda parecía azul oscuro puede verse negra en la calle. En pantallas, los
+colores se definen en RGB (rojo, verde y azul) y al imprimir se usa CMYK
+(cian, magenta, amarillo y negro), así que un mismo azul vivo puede salir más
+apagado en papel. El color real que se ve también varía con el monitor.
+
+\subsection{Color, significado y accesibilidad}
+
+El color comunica sin palabras: puede fijar un estado de ánimo, enfatizar una
+alerta o dirigir la mirada. Su significado, sin embargo, es variable. El rojo
+se asocia con pasión, urgencia o peligro en muchos contextos, pero en China se
+asocia con buena suerte y prosperidad. Las asociaciones de cada color
+(el verde con salud o calma, el azul con confianza, el negro con seriedad) son
+tendencias culturales, no efectos garantizados; varían con la edad, la cultura
+y la preferencia de cada persona.
+
+Una parte de los usuarios no distingue bien ciertos colores. El daltonismo
+suele deberse a la ausencia o alteración de los pigmentos de los conos y
+afecta sobre todo al rojo y al verde, y en casos poco comunes al azul o a
+todos los colores. Por eso el color no debe ser el único canal de información.
+Trello, por ejemplo, ofrece un modo en el que las etiquetas se distinguen
+también por patrones y no solo por color. Las pautas de accesibilidad
+establecen además una relación de contraste mínima entre texto y fondo
+\cite{wcag22}.
+
+
+\section{Caso ilustrativo}\label{sec:caso}
+
+Este caso es hipotético y no incluye datos medidos. Supóngase una aplicación de
+seguimiento de entregas. En una
+pantalla hay siete colores distintos, texto amarillo brillante sobre fondo
+blanco, un gráfico de barras en el que «entregado» es verde y «retrasado» es
+rojo sin etiquetas, y un botón de guardar rojo en una pantalla y verde en
+otra. Cada problema se asocia con un principio y una decisión:
+
+\begin{itemize}
+  \item \textbf{Siete colores en una ventana:} se supera la recomendación de
+    Shneiderman de no pasar de cuatro o cinco por ventana
+    \cite{shneiderman1998}. Decisión: definir una paleta de tres roles
+    (dominante, secundario y acento) y limitarla.
+  \item \textbf{Amarillo sobre blanco:} contraste de luminosidad insuficiente.
+    Decisión: texto oscuro sobre fondo claro, con una relación de contraste de
+    al menos 4,5:1 para texto normal (nivel AA de las Web Content
+    Accessibility Guidelines, WCAG) \cite{wcag22}.
+  \item \textbf{Verde y rojo sin etiquetas:} una persona con daltonismo
+    rojo-verde no distingue las categorías. Decisión: añadir etiquetas,
+    íconos o patrones además del color.
+  \item \textbf{Guardar en rojo y en verde:} el color cambia de significado
+    entre pantallas. Decisión: un código de colores consistente, con el rojo
+    reservado para errores y acciones destructivas.
+\end{itemize}
+
+El ejemplo no afirma cuánto mejoraría ninguna métrica. Eso solo lo puede
+establecer una prueba con usuarios reales, incluidos usuarios con daltonismo.
+
+
+\section{Criterios y buenas prácticas}
+
+Cada criterio responde a un concepto de la sección~\ref{sec:fundamentos}
+(Tabla~\ref{tab:criterios}).
+
+\begin{table}[H]
+\small
+\caption{Criterios de diseño para el color}\label{tab:criterios}
+\begin{tabularx}{\linewidth}{@{}P A B@{}}
+\toprule
+Decisión & Fundamento & Criterio \\
+\midrule
+Cuántos colores usar
+  & Sobrecarga cognitiva y atención.
+  & Pocos: dos o tres en un diseño simple y no más de cuatro o cinco por
+    ventana \cite{shneiderman1998}. \\
+Cómo repartirlos
+  & Un solo acento destaca lo que importa.
+  & Heurística 60-30-10: dominante, secundario y acento, con el acento en lo
+    que se quiere que el usuario toque. \\
+Mostrar estados
+  & Cambio de color como señal.
+  & Verde para éxito, amarillo o naranja para advertencia, rojo para error y
+    gris para opciones desactivadas, siempre con el mismo sentido. \\
+Elegir la gama
+  & Asociaciones culturales.
+  & Cálidos para energía o urgencia; fríos para calma y seguridad. Ajustar al
+    público y a la marca. \\
+Legibilidad del texto
+  & Contraste de luminosidad.
+  & Texto oscuro sobre fondo claro y relación de contraste suficiente
+    \cite{wcag22}. \\
+Usuarios con daltonismo
+  & El color no debe ser el único canal.
+  & Añadir etiquetas, íconos o patrones, y comprobar que el diseño se entienda
+    sin color. \\
+Medio de salida
+  & RGB frente a CMYK.
+  & Probar la paleta en pantalla y en impresión si se va a imprimir. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Una limitación a tener en cuenta es que el significado del color y los efectos
+sobre la atención son tendencias, no leyes. Dependen de la cultura, la edad y
+el contexto, y algunas afirmaciones habituales son generalizaciones, como que
+ciertos
+colores abren el apetito o que el azul tranquiliza. Reglas como el 60-30-10 o
+los límites de colores por ventana son heurísticas útiles, no normas.
+Tampoco existe una paleta que agrade a todos; la apreciación del diseñador
+puede diferir de la del usuario final. La decisión final se valida con
+usuarios reales.
+
+Errores comunes que conviene evitar:
+
+\begin{itemize}
+  \item Usar muchos colores o colores muy brillantes, que cansan la vista.
+  \item Cambiar el significado de un color entre pantallas.
+  \item Transmitir información solo con color, sin forma, patrón ni texto.
+  \item Poner texto de bajo contraste, como amarillo sobre blanco.
+  \item Dar por hecho que un color significa lo mismo en todas las culturas.
+  \item Elegir la paleta por gusto personal sin considerar al público ni el
+    objetivo de la aplicación.
+\end{itemize}
+
+% Bibliografía
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt}
+\small
+
+\bibitem{flores}
+Flores Villarroel, C. J. (2026). \textit{Sistema visual y el color} [Material
+de cátedra]. Universidad Mayor de San Simón, Facultad de Ciencias y Tecnología.
+
+\bibitem{jacob1995}
+Jacob, R. J. K. (1995). Eye tracking in advanced interface design. En
+W. Barfield y T. A. Furness (Eds.), \textit{Virtual Environments and Advanced
+Interface Design} (pp. 258--288). Oxford University Press.
+
+\bibitem{shneiderman1998}
+Shneiderman, B. (1998). \textit{Designing the User Interface: Strategies for
+Effective Human-Computer Interaction} (3.ª ed.). Addison-Wesley.
+
+\bibitem{wcag22}
+World Wide Web Consortium (W3C). (2023). \textit{Web Content Accessibility
+Guidelines (WCAG) 2.2}. \url{https://www.w3.org/TR/WCAG22/}
+
+\bibitem{wolfe2004}
+Wolfe, J. M., y Horowitz, T. S. (2004). What attributes guide the deployment
+of visual attention and how do they do it? \textit{Nature Reviews
+Neuroscience, 5}(6), 495--501.
+
+\end{thebibliography}
+
+\end{document}
