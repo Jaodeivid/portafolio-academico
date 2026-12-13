@@ -1,0 +1,487 @@
+% Tema 6: Experiencia de usuario y usabilidad
+
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+% Paquetes
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs, tabularx, array, enumitem, multicol, ragged2e, caption}
+\usepackage{float}
+
+% Colores
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0F2C59}
+
+% Datos
+\newcommand{\autor}{Juan David Gutiérrez Lucero}
+\newcommand{\githuburl}{https://github.com/Jaodeivid}
+\newcommand{\fecha}{2026}
+
+% Enlaces
+\usepackage[colorlinks=true, urlcolor=ink, linkcolor=ink, citecolor=ink,
+  pdftitle={Experiencia de usuario y usabilidad},
+  pdfauthor={\autor}]{hyperref}
+\urlstyle{same}
+
+% Formato
+\linespread{1.08}
+\AtBeginDocument{\color{ink}\RaggedRight\arrayrulecolor{accent}}
+\setkomafont{section}{\color{accent}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{accent}\sffamily\bfseries\large}
+
+% Tablas
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+% Columnas (los pesos de cada tabla suman el número de columnas X)
+\newcolumntype{F}{>{\bfseries}l}
+\newcolumntype{B}[1]{>{\hsize=#1\hsize\bfseries\raggedright\arraybackslash}X}
+\newcolumntype{Z}[1]{>{\hsize=#1\hsize\raggedright\arraybackslash}X}
+
+\captionsetup{font={small,sf}, labelfont=bf, labelsep=period,
+  justification=raggedright, singlelinecheck=false, skip=6pt, position=above}
+
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{16pt plus 2pt minus 4pt}
+\setlength{\columnsep}{1cm}
+
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{topsep=3pt}
+\setlist[enumerate]{topsep=3pt}
+
+\begin{document}
+
+% Encabezado
+\begin{flushleft}
+  {\sffamily\bfseries\LARGE Experiencia de usuario y usabilidad\par}
+  \vspace{3pt}
+  {\sffamily\large Fundamentos y criterios de diseño de sistemas
+  interactivos\par}
+  \vspace{8pt}
+  {\small\textbf{\autor} \quad\textperiodcentered\quad \fecha
+    \quad\textperiodcentered\quad
+    \href{\githuburl}{\nolinkurl{github.com/Jaodeivid}}\par}
+  \vspace{2pt}
+  {\small\itshape Síntesis académica de la materia de IHC (UMSS)\par}
+  \vspace{4pt}
+  {\color{accent}\rule{\linewidth}{0.4pt}}
+\end{flushleft}
+
+
+\section*{Resumen}
+
+Este documento sintetiza qué es la experiencia de usuario (UX, por
+\textit{User Experience}) y por qué una interfaz bien diseñada resulta fácil
+de usar: sus cuatro componentes (utilidad, usabilidad, deseabilidad y
+accesibilidad), los tres pilares de la usabilidad y el papel de los modelos
+mentales y de la memoria. Para cada concepto se indica qué decisión de diseño
+implica en Interacción Humano-Computadora (IHC). Se basa en el material de
+cátedra de IHC de la Universidad Mayor de San Simón (UMSS) \cite{material} y en
+la bibliografía citada al final. El caso de la sección~\ref{sec:caso} es un
+ejemplo hipotético de elaboración propia.
+
+
+\section{Contexto y problema}
+
+Navegamos sitios y aplicaciones casi sin pensar, y rara vez notamos cuánto
+diseño hay detrás. El material de cátedra atribuye esa facilidad a dos causas:
+la
+estandarización de la interfaz (todo lo que el usuario ve y toca: botones,
+menús, textos e imágenes) y el conocimiento del comportamiento digital de las
+personas. La disciplina que las reúne es el diseño de UX, junto con la
+usabilidad web. Su meta es una interfaz intuitiva, es decir, que se entienda
+sin manual \cite{material}. El material enumera cuatro factores de esa
+sencillez:
+
+\begin{itemize}
+  \item \textbf{Patrones universales:} el carrito, el botón de enviar o el
+    menú de tres líneas funcionan igual en casi todos los sitios y resultan
+    familiares.
+  \item \textbf{Diseño centrado en el usuario:} se investiga cómo interactúan
+    las personas y se muestra siempre qué ocurre, por ejemplo con un mensaje
+    de compra exitosa.
+  \item \textbf{Minimalismo:} se muestra solo lo necesario.
+  \item \textbf{Adaptabilidad:} el contenido se ajusta al tamaño de pantalla
+    del móvil, la tableta o el computador.
+\end{itemize}
+
+Para el diseño, el problema es que la facilidad pasa inadvertida cuando existe
+y solo se nota cuando falta. Un producto puede funcionar bien en lo técnico y
+aun así fracasar: no resuelve una necesidad, exige demasiado esfuerzo, no
+agrada o deja fuera a parte de sus usuarios. Si además contradice lo que el
+usuario espera o le exige recordar demasiado, tiende a abandonarse
+\cite{material}.
+
+El documento va de lo general a lo específico: qué es la UX y de qué se
+compone, el criterio de diseño de cada componente y, al final, su relación
+con los modelos mentales y la memoria.
+
+
+\section{Fundamentos técnicos}\label{sec:fundamentos}
+
+\subsection{La experiencia de usuario y sus componentes}
+
+El diseño de UX consiste en diseñar cómo interactúa una persona con un
+producto o servicio para que su uso sea fácil, intuitivo, eficiente y
+agradable. No se limita a la apariencia: busca resolver los problemas reales
+del usuario durante todo su recorrido \cite{material}. El material propone
+cuatro componentes que un producto debe cumplir para que la experiencia sea
+exitosa (Tabla~\ref{tab:componentes}).
+
+\begin{table}[!htbp]
+\small
+\caption{Componentes de la experiencia de usuario}\label{tab:componentes}
+\begin{tabularx}{\linewidth}{@{}F Z{1.4} Z{.6}@{}}
+\toprule
+Componente & Qué exige & Pregunta de diseño \\
+\midrule
+Utilidad
+  & Resolver un problema real del usuario y aportar valor.
+  & ¿Sirve para algo real? \\
+Usabilidad & Ser fácil de usar y no requerir manual. & ¿Es fácil de usar? \\
+Deseabilidad
+  & Que la estética, la marca y la identidad generen una emoción positiva.
+  & ¿Cómo hace sentir al usuario? \\
+Accesibilidad
+  & Poder ser usado por cualquier persona, con discapacidades visuales, motoras
+    o cognitivas incluidas.
+  & ¿Pueden usarlo todos? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los componentes son independientes. Un producto puede ser fácil de usar y a la
+vez inútil, como la taza con Wi-Fi de la sección~\ref{sub:utilidad}, o ser
+útil pero difícil de usar. Del mismo modo, lo atractivo se percibe como más
+fácil, pero no lo es por ese motivo.
+
+La UX tampoco equivale a la interfaz de usuario (UI, por \textit{User
+Interface}). La UX es la estructura, la lógica y el funcionamiento del
+producto; la UI es su superficie visual: colores, tipografías, botones e
+imágenes \cite{material}. Una pregunta de UX es si resulta fácil comprar un
+boleto de avión; una de UI, si el botón de compra se ve y es coherente con la
+marca. Una buena UX necesita ambas.
+
+\subsection{Utilidad y deseabilidad}\label{sub:utilidad}
+
+Un producto debe crearse porque alivia un problema o cubre una necesidad
+real, no porque la tecnología lo permita \cite{material}. El material
+contrasta un problema real, perder tiempo en la fila de una cafetería antes
+de entrar a trabajar, con uno imaginario: una taza con Wi-Fi que informa la
+temperatura exacta del líquido. Al usuario no le importa la aplicación;
+quiere su café caliente.
+
+Además de resolver un problema, el producto debe aportar valor: que el
+beneficio para el usuario sea mayor que el esfuerzo (dinero, tiempo o
+energía) que invierte en usarlo. El material distingue tres fuentes de valor:
+ahorro (dinero, pasos o minutos), bienestar (seguridad, conexión o
+entretenimiento) y productividad (lograr un resultado complejo de forma
+simple). Uber combina las dos primeras: conseguir un taxi de noche en la calle
+es lento y peligroso, y la aplicación permite pedir un auto en dos clics, ver
+la tarifa antes de subir y saber quién conduce \cite{material}.
+
+La deseabilidad es el componente emocional: responde a cómo hace sentir el
+producto al usuario. El material señala dos efectos de la estética. El
+primero es que los productos visualmente atractivos se perciben como más
+fáciles de usar, aunque funcionen igual que una versión poco atractiva; esa
+relación entre estética percibida y facilidad percibida está documentada
+\cite{tractinsky2000}. El segundo es la rapidez del juicio: las valoraciones
+del atractivo de una página web se forman en unos 50 milisegundos y coinciden
+con las emitidas tras observarla más tiempo \cite{lindgaard2006}. El material
+añade que con una interfaz atractiva se toleran mejor los fallos menores. Es
+plausible, pero aquí se toma como hipótesis.
+
+Estos efectos describen percepción, no desempeño: una interfaz atractiva puede
+ocultar problemas de usabilidad. Airbnb ilustra el componente: usa fotografías
+aspiracionales de alta calidad, colores cálidos y tipografías amigables que
+evocan la emoción de viajar \cite{material}.
+
+\subsection{Usabilidad}
+
+La usabilidad es la medida en que un producto permite alcanzar objetivos de
+forma rápida, eficiente y sin frustraciones. La norma ISO 9241-11
+(\textit{International Organization for Standardization}) la define como el
+grado en que usuarios concretos logran objetivos concretos con eficacia,
+eficiencia y satisfacción en un contexto de uso determinado
+\cite{iso9241}. En la práctica implica una curva de aprendizaje baja, es
+decir, que aprender a usar el producto cueste poco tiempo y esfuerzo, hasta
+que el usuario descifre la interfaz casi sin pensar \cite{material}.
+
+El material la organiza en tres pilares, que coinciden con heurísticas de uso
+ampliamente difundidas \cite{nielsen1994} (Tabla~\ref{tab:pilares}).
+
+\begin{table}[!htbp]
+\small
+\caption{Pilares de la usabilidad}\label{tab:pilares}
+\begin{tabularx}{\linewidth}{@{}B{.8} Z{.8} Z{1.4}@{}}
+\toprule
+Pilar & Qué exige & Ejemplo \\
+\midrule
+Visibilidad del estado del sistema
+  & El usuario debe saber siempre qué está pasando.
+  & Una barra de progreso o un círculo giratorio al descargar; sin ellos surge
+    la duda de si el sistema se bloqueó. \\
+Consistencia
+  & Lo idéntico debe verse y actuar igual.
+  & El botón «Aceptar» no puede ser verde y redondeado en una pantalla y azul y
+    cuadrado en la siguiente. \\
+Prevención y tolerancia al error
+  & Evitar el error y permitir recuperarse de él.
+  & Prevención: desactivar «Enviar» hasta completar el formulario. Tolerancia:
+    ofrecer «Deshacer» (Ctrl+Z) tras un borrado accidental. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La consistencia crea un patrón que el cerebro aprende una sola vez. La
+prevención y la tolerancia son medidas distintas: la primera impide que el
+error ocurra y la segunda actúa cuando ya ocurrió. Cuando los tres pilares se
+cumplen, la tecnología compleja se vuelve una herramienta invisible: el
+usuario piensa en la tarea y no en los botones que presiona \cite{material}.
+
+\subsection{Accesibilidad}
+
+La accesibilidad consiste en diseñar productos digitales que todas las
+personas puedan usar en igualdad de condiciones, sin importar sus capacidades
+físicas, sensoriales o cognitivas, ni el contexto o el dispositivo desde el
+que accedan. El material la presenta como un derecho y no como un favor a un
+grupo minoritario \cite{material}. No debe confundirse con la adaptabilidad:
+esta ajusta el contenido al tamaño de pantalla; la accesibilidad atiende las
+capacidades de la persona. Se complementan, pero no son lo mismo.
+
+El material agrupa las barreras en tres tipos (Tabla~\ref{tab:accesibilidad}).
+
+\begin{table}[!htbp]
+\small
+\caption{Barreras de accesibilidad y apoyos}\label{tab:accesibilidad}
+\begin{tabularx}{\linewidth}{@{}F Z{.9} Z{1.1}@{}}
+\toprule
+Tipo & Qué incluye & Cómo navegan o qué necesitan \\
+\midrule
+Visual
+  & Ceguera total, baja visión y daltonismo.
+  & Quienes no ven usan lectores de pantalla, programas que leen en voz alta el
+    contenido de la página. \\
+Motora
+  & Temblores severos, parálisis y amputaciones.
+  & Quienes no pueden usar un mouse navegan con el teclado (tecla Tab), con
+    comandos de voz o con interruptores especiales. \\
+Cognitiva
+  & Dislexia, autismo, trastorno por déficit de atención e hiperactividad
+    (TDAH) y demencia.
+  & Interfaces limpias, textos simples, sin animaciones que distraigan y con
+    flujos lógicos predecibles. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Estos tres grupos no agotan el tema: los subtítulos de la lista siguiente
+atienden la discapacidad auditiva. Para cumplir estándares internacionales
+como las \textit{Web Content Accessibility Guidelines} (WCAG), el material
+propone cuatro prácticas:
+
+\begin{itemize}
+  \item \textbf{Contraste de color adecuado:} el texto debe resaltar sobre el
+    fondo. WCAG 2.2 fija un mínimo de 4,5:1 para texto normal (nivel AA)
+    \cite{wcag22}.
+  \item \textbf{Texto alternativo (\textit{alt text}):} cada imagen importante
+    lleva una descripción escrita en el código para que los lectores de
+    pantalla la lean.
+  \item \textbf{No depender solo del color:} ante un error de formulario, el
+    borde rojo no basta; se añade un ícono y un texto como «El correo no es
+    válido», porque una persona con daltonismo puede no percibir el rojo.
+  \item \textbf{Subtítulos y transcripciones:} todo video o audio los
+    necesita para personas con discapacidad auditiva; también sirven a quien
+    no puede usar el audio en ese momento.
+\end{itemize}
+
+\subsection{Modelos mentales y memoria}
+
+Un modelo mental es la idea que una persona tiene sobre cómo funciona algo
+antes de usarlo, formada por su experiencia con otras aplicaciones, otros
+sitios web o el mundo físico. Si el diseño la contradice o satura la memoria,
+el producto genera frustración y tiende a abandonarse \cite{material}.
+
+La ley de Jakob establece que los usuarios pasan la mayor parte del tiempo en
+otros sitios y, por tanto, esperan que el nuestro funcione igual
+\cite{yablonski2020}. Un carrito de compras arriba a la derecha, como en la
+mayoría de los sitios, no exige aprendizaje; abajo a la izquierda rompe el
+modelo mental y causa confusión \cite{material}. Las metáforas del mundo
+físico aprovechan el mismo principio: el carrito o el ícono de disquete, que
+por convención significa «guardar», imitan objetos reales para que su función
+se entienda de inmediato.
+
+El cerebro tiene recursos limitados, así que el diseño debe controlar la
+\textbf{carga cognitiva}: el esfuerzo mental que exige una tarea. La memoria
+de trabajo retiene poca información y solo durante segundos. La ley de Miller
+sitúa su capacidad en torno a
+$7 \pm 2$ elementos \cite{miller1956}; estudios posteriores la estiman más
+baja, cerca de cuatro \cite{cowan2001}. Por eso conviene agrupar un menú largo
+en categorías pequeñas. El rango de 5 a 7 elementos que sugiere el material es
+una orientación y no un límite exacto.
+
+Reconocer es más fácil que recordar. Recordar exige buscar en la memoria a
+largo plazo; reconocer solo exige identificar algo que está a la vista
+\cite{nielsen1994}. Por eso el historial de «Productos vistos recientemente»
+permite al usuario reconocer una foto en lugar de memorizar el nombre del
+artículo.
+
+Si el diseño ignora estos principios, el usuario percibe el sistema como
+difícil, comete más errores y siente estrés y fatiga mental. El material
+llama a esto «disonancia cognitiva», pero en psicología ese término designa
+otro fenómeno (el malestar ante creencias contradictorias), por lo que aquí se
+habla de fatiga mental. El ideal es la \textbf{fricción} cero: que nada
+estorbe ni frene al usuario cuando intenta lograr su objetivo.
+
+
+\section{Caso ilustrativo}\label{sec:caso}
+
+Este caso es hipotético y no incluye datos medidos. Supóngase el formulario de
+registro de una tienda en línea. El
+usuario escribe su contraseña y presiona «Crear cuenta»; la página se
+recarga, los campos quedan vacíos y aparece en rojo el mensaje «La contraseña
+debe tener una mayúscula, un número y un símbolo». Nada lo advirtió antes.
+Además, el botón está activo desde el inicio y un error en el correo se marca
+solo con un borde rojo. Cada problema se asocia con un concepto y una
+decisión:
+
+\begin{itemize}
+  \item \textbf{Regla de la contraseña que aparece al enviar:} falta
+    visibilidad del estado y prevención del error. Decisión: mostrar la lista
+    de requisitos mientras se escribe y marcar cuáles se cumplen.
+  \item \textbf{Formulario que se borra al fallar:} falta tolerancia al error.
+    Decisión: conservar lo escrito y señalar solo el campo con problema.
+  \item \textbf{Botón activo desde el inicio:} permite enviar datos
+    incompletos. Decisión: mantenerlo desactivado hasta completar el
+    formulario, con un texto que indique qué falta.
+  \item \textbf{Error indicado solo con color:} depende de percibir el rojo.
+    Decisión: añadir un ícono y un texto como «El correo no es válido».
+\end{itemize}
+
+El ejemplo no afirma cuánto bajarían los errores o los abandonos con estos
+cambios. Eso solo lo puede establecer una prueba con usuarios reales.
+
+\clearpage
+
+
+\section{Criterios y buenas prácticas}
+
+Cada criterio responde a un concepto de la sección~\ref{sec:fundamentos}
+(Tabla~\ref{tab:criterios}).
+
+\begin{table}[H]
+\small
+\caption{Criterios de diseño derivados de la UX y la
+usabilidad}\label{tab:criterios}
+\begin{tabularx}{\linewidth}{@{}B{.9} Z{.85} Z{1.25}@{}}
+\toprule
+Decisión & Fundamento & Criterio \\
+\midrule
+Partir de una necesidad
+  & Utilidad.
+  & Definir el problema del usuario antes de elegir la tecnología; comprobar
+    que el beneficio supera al esfuerzo. \\
+Mostrar el estado
+  & Visibilidad del estado.
+  & Dar una respuesta visible a cada acción: progreso, confirmación o error. \\
+Mantener la coherencia
+  & Consistencia y patrones.
+  & Mismo aspecto para la misma función; respetar las convenciones conocidas.
+    \\
+Evitar y corregir errores
+  & Prevención y tolerancia.
+  & Validar mientras se escribe; ofrecer «Deshacer» y conservar lo escrito. \\
+Cuidar la primera impresión
+  & Deseabilidad.
+  & Estética coherente con la marca, sin sustituir a la usabilidad. \\
+Diseñar para todos
+  & Accesibilidad.
+  & Contraste mínimo de 4,5:1 \cite{wcag22}, texto alternativo, uso con teclado
+    y subtítulos; no depender solo del color. \\
+Respetar el modelo mental
+  & Ley de Jakob.
+  & Ubicar los elementos donde el usuario los espera; usar metáforas conocidas.
+    \\
+Reducir la carga
+  & Memoria de trabajo.
+  & Agrupar las opciones y mostrar en lugar de pedir que se recuerde. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Una limitación a tener en cuenta es que el material es una presentación de
+clase y varias de sus afirmaciones no traen fuente; aquí se contrastaron con
+las referencias citadas cuando fue posible. Las leyes de UX, como las de Jakob
+y Miller, son reglas empíricas y no leyes exactas, y su alcance depende del
+contexto. Los efectos de la estética describen cómo se percibe un producto y
+no cuánto se rinde con él. Las decisiones del caso tendrían que validarse con
+usuarios reales.
+
+Errores comunes que conviene evitar:
+
+\begin{itemize}
+  \item Reducir la UX a la apariencia visual y confundirla con la UI.
+  \item Crear un producto porque la tecnología lo permite, sin una necesidad
+    comprobada.
+  \item Dejar al usuario sin respuesta después de una acción.
+  \item Validar solo al enviar el formulario y borrar lo escrito al fallar.
+  \item Señalar los errores solo con color.
+  \item Romper convenciones conocidas sin una razón clara.
+\end{itemize}
+
+% Bibliografía
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt}
+\small
+
+\bibitem{cowan2001}
+Cowan, N. (2001). The magical number 4 in short-term memory: A
+reconsideration of mental storage capacity. \textit{Behavioral and Brain
+Sciences, 24}(1), 87--114.
+
+\bibitem{material}
+Flores Villarroel, C. J. (2026). \textit{Experiencia de usuario (UX) y
+usabilidad} [Material de cátedra]. Universidad Mayor de San Simón, Facultad de
+Ciencias y Tecnología.
+
+\bibitem{iso9241}
+International Organization for Standardization. (2018). \textit{ISO
+9241-11:2018. Ergonomics of human-system interaction. Part 11: Usability:
+Definitions and concepts}. ISO.
+
+\bibitem{lindgaard2006}
+Lindgaard, G., Fernandes, G., Dudek, C., y Brown, J. (2006). Attention web
+designers: You have 50 milliseconds to make a good first impression!
+\textit{Behaviour \& Information Technology, 25}(2), 115--126.
+
+\bibitem{miller1956}
+Miller, G. A. (1956). The magical number seven, plus or minus two: Some limits
+on our capacity for processing information. \textit{Psychological Review,
+63}(2), 81--97.
+
+\bibitem{nielsen1994}
+Nielsen, J. (1994). \textit{10 usability heuristics for user interface
+design}. Nielsen Norman Group.
+\url{https://www.nngroup.com/articles/ten-usability-heuristics/}
+
+\bibitem{tractinsky2000}
+Tractinsky, N., Katz, A. S., y Ikar, D. (2000). What is beautiful is usable.
+\textit{Interacting with Computers, 13}(2), 127--145.
+
+\bibitem{wcag22}
+World Wide Web Consortium (W3C). (2023). \textit{Web Content Accessibility
+Guidelines (WCAG) 2.2}. \url{https://www.w3.org/TR/WCAG22/}
+
+\bibitem{yablonski2020}
+Yablonski, J. (2020). \textit{Laws of UX: Using Psychology to Design Better
+Products \& Services}. O'Reilly Media.
+
+\end{thebibliography}
+
+\end{document}
