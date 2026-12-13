@@ -1,0 +1,628 @@
+% Tema 12: Design Thinking: fases y evaluación heurística
+
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+% Paquetes
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs, tabulary, tabularx, array, enumitem, ragged2e, caption}
+\usepackage{float}
+
+% Colores
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0F2C59}
+
+% Datos
+\newcommand{\autor}{Juan David Gutiérrez Lucero}
+\newcommand{\githuburl}{https://github.com/Jaodeivid}
+\newcommand{\fecha}{2026}
+
+% Enlaces
+\usepackage[colorlinks=true, urlcolor=ink, linkcolor=ink, citecolor=ink,
+  pdftitle={Design Thinking: fases y evaluación heurística},
+  pdfauthor={\autor}]{hyperref}
+\urlstyle{same}
+
+% Formato
+\linespread{1.08}
+\AtBeginDocument{\color{ink}\RaggedRight\arrayrulecolor{accent}}
+\setkomafont{section}{\color{accent}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{accent}\sffamily\bfseries\large}
+
+% Tablas
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+% Columnas
+\newcolumntype{F}{>{\bfseries}l}
+\newcolumntype{E}{>{\raggedright\arraybackslash}L}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\captionsetup{font={small,sf}, labelfont=bf, labelsep=period,
+  justification=raggedright, singlelinecheck=false, skip=6pt, position=above}
+
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{topsep=3pt}
+\setlist[enumerate]{topsep=3pt}
+
+\begin{document}
+
+% Encabezado
+\begin{flushleft}
+  {\sffamily\bfseries\LARGE Design Thinking: fases y evaluación
+    heurística\par}
+  \vspace{3pt}
+  {\sffamily\large Del conocimiento del usuario a una solución evaluada\par}
+  \vspace{8pt}
+  {\small\textbf{\autor} \quad\textperiodcentered\quad \fecha
+    \quad\textperiodcentered\quad
+    \href{\githuburl}{\nolinkurl{github.com/Jaodeivid}}\par}
+  \vspace{2pt}
+  {\small\itshape Síntesis académica de la materia de IHC (UMSS)\par}
+  \vspace{4pt}
+  {\color{accent}\rule{\linewidth}{0.4pt}}
+\end{flushleft}
+
+\section*{Resumen}
+
+Este documento sintetiza en qué consiste Design Thinking (DT) y cómo se
+aplica, fase por fase, al diseño de productos de software en el campo de la
+Interacción Humano-Computadora (IHC). Para cada fase se indican su propósito,
+sus actividades, sus entregables y el criterio para avanzar. Se basa en el
+material de cátedra de IHC de la Universidad Mayor de San Simón (UMSS)
+\cite{flores} y en la bibliografía citada al final. El caso de la
+sección~\ref{sec:caso} es un ejemplo hipotético sobre un sistema de registro
+médico.
+
+\section{En qué consiste Design Thinking}
+
+\subsection{Definición}
+
+DT es una metodología centrada en las personas que sirve para resolver
+problemas complejos y pone al usuario en el centro del proceso de diseño
+\cite{flores}. En lugar de partir de la tecnología, parte de lo que las
+personas necesitan y de la situación en la que actúan.
+
+\subsection{El problema que le dio origen}
+
+Muchos sistemas de software deficientes se construyeron al pie de la letra: se
+siguieron especificaciones técnicas sin cuestionarlas y no se consideraron las
+necesidades reales del usuario. El resultado fue que nadie los usaba
+\cite{flores}.
+
+\subsection{Del pensamiento lineal al centrado en el usuario}
+
+El desarrollo tradicional suele seguir una lógica lineal de entrada, proceso y
+salida. En un inicio de sesión, el usuario escribe su nombre y contraseña, el
+sistema los valida y concede o deniega el acceso. Este modelo supone un mundo
+perfecto y predecible, y por ello presenta limitaciones:
+
+\begin{itemize}
+  \item No considera las variables humanas ni las características de cada
+    usuario.
+  \item Ignora el comportamiento y los valores de las personas.
+  \item Pasa por alto las condiciones reales en que se usa el sistema.
+  \item Da un peso excesivo a lo técnico. El producto puede ser impecable en
+    ese aspecto y, a la vez, tan complejo de usar que se abandona.
+\end{itemize}
+
+\subsection{Las tres lentes}
+
+Cada problema se analiza desde tres perspectivas simultáneas
+(Tabla~\ref{tab:lentes}).
+
+\begin{table}[H]
+\small
+\caption{Las tres lentes de Design Thinking}\label{tab:lentes}
+\begin{tabularx}{\linewidth}{@{}F Y Y@{}}
+\toprule
+Lente & Pregunta & Qué evalúa \\
+\midrule
+Deseabilidad & ¿Qué necesita el usuario? & El deseo y la necesidad real; es el punto de partida. \\
+Factibilidad & ¿Se puede construir? & La posibilidad de hacerlo con los recursos disponibles. \\
+Viabilidad & ¿Se puede sostener? & La sostenibilidad financiera a lo largo del tiempo. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Un proceso en cinco fases}
+
+Las fases se recorren en orden, pero el proceso es iterativo: lo aprendido en
+una puede obligar a volver a una anterior (Tabla~\ref{tab:fases}).
+
+\begin{table}[H]
+\small
+\caption{Fases de Design Thinking}\label{tab:fases}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Fase & Propósito & Resultado principal \\
+\midrule
+1. Empatizar & Entender a fondo al usuario y su contexto. & Hallazgos de investigación. \\
+2. Definir & Identificar el problema central. & Punto de vista y preguntas guía. \\
+3. Idear & Generar y seleccionar soluciones. & Concepto ganador. \\
+4. Prototipar & Materializar la solución a bajo costo. & Prototipo interactivo. \\
+5. Evaluar & Detectar errores y mejorar la solución. & Informe y prototipo mejorado. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+\section{Las cinco fases}
+
+\subsection{Fase 1: Empatizar}
+
+\textbf{En qué consiste.} En conocer a las personas para las que se diseña y
+descubrir sus necesidades reales, no las superficiales, antes de escribir
+código.
+
+\textbf{Cómo se aplica.}
+
+\begin{enumerate}
+  \item \textbf{Planificar la investigación:} definir qué se necesita saber y
+    a quiénes se estudiará.
+  \item \textbf{Seleccionar participantes:} reunir personas representativas de
+    cada perfil, pedir su consentimiento y proteger su identidad con nombres
+    ficticios.
+  \item \textbf{Preparar los instrumentos:} redactar un guion con preguntas
+    abiertas que no sugieran la respuesta.
+  \item \textbf{Investigar en campo:} observar, entrevistar y encuestar, con
+    datos cualitativos y cuantitativos.
+  \item \textbf{Registrar:} anotar lo que cada persona hace, dice y expresa
+    con su cuerpo, y completar las notas al terminar.
+  \item \textbf{Elaborar la ficha técnica:} reunir datos demográficos (edad,
+    ocupación, ubicación, idioma) y técnicos (dispositivos, conexión,
+    competencia digital).
+\end{enumerate}
+
+\textbf{Entregables.} Guion, ficha técnica y notas de campo.
+
+\textbf{Criterio para avanzar.} Las nuevas entrevistas repiten patrones ya
+observados.
+
+\subsection{Fase 2: Definir}
+
+\textbf{En qué consiste.} En ordenar la información recolectada para
+identificar el problema central, es decir, el verdadero dolor
+(\textit{pain point}) del usuario \cite{flores}.
+
+\textbf{Cómo se aplica.}
+
+\begin{enumerate}
+  \item \textbf{Transcribir:} pasar a formato digital las tareas, las citas y
+    las observaciones.
+  \item \textbf{Agrupar por afinidad:} separar tareas, contexto y dolores en
+    notas de distinto color hasta detectar patrones.
+  \item \textbf{Buscar la causa:} aplicar los cinco porqués.
+  \item \textbf{Redactar el \textit{insight}:} expresar el hallazgo central
+    como un deseo en conflicto, sin mencionar tecnología.
+  \item \textbf{Representar al usuario:} construir el mapa de empatía y la
+    \textit{user persona}, un personaje ficticio basado en los patrones.
+  \item \textbf{Formular el punto de vista o \textit{Point of View} (POV):}
+    unir usuario, necesidad y motivo.
+  \item \textbf{Plantear preguntas \textit{How Might We} (HMW):} reformular el
+    problema como «¿Cómo podríamos\ldots?».
+\end{enumerate}
+
+\textbf{Entregables.} Mapa de afinidad, \textit{insight}, mapa de empatía,
+\textit{user persona}, POV y preguntas HMW.
+
+\textbf{Criterio para avanzar.} El equipo coincide en el problema, y este se
+apoya en evidencia y no incluye una solución.
+
+\subsection{Fase 3: Idear}
+
+\textbf{En qué consiste.} En generar la mayor cantidad y variedad de
+soluciones posibles sin juzgarlas y luego elegir la más conveniente.
+
+\textbf{Cómo se aplica.}
+
+\begin{enumerate}
+  \item \textbf{Elegir la pregunta guía:} seleccionar una o dos preguntas HMW
+    según su impacto, su alcance y la motivación del equipo.
+  \item \textbf{Generar ideas:} usar la lluvia de ideas, SCAMPER (sustituir,
+    combinar, adaptar, modificar, poner en otros usos, eliminar y reordenar) o
+    la peor idea posible.
+  \item \textbf{Construir en grupo:} escribir primero en silencio y después
+    exponer y ampliar las ideas de otros.
+  \item \textbf{Priorizar:} ubicar las ideas en la matriz de la
+    Tabla~\ref{tab:matriz}, según su impacto y su viabilidad técnica y
+    económica.
+  \item \textbf{Documentar el concepto:} indicar nombre, en qué consiste y por
+    qué es diferente.
+\end{enumerate}
+
+\begin{table}[H]
+\small
+\caption{Matriz de priorización de ideas}\label{tab:matriz}
+\begin{tabularx}{\linewidth}{@{}F Y Y@{}}
+\toprule
+ & Viabilidad alta & Viabilidad baja \\
+\midrule
+Impacto alto & Victorias rápidas: implementar primero. & Proyectos clave: planificar a mediano o largo plazo. \\
+Impacto bajo & Tareas de relleno: hacer solo si sobran recursos. & Descartar. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Entregables.} Banco de ideas, matriz y ficha del concepto ganador.
+
+\textbf{Criterio para avanzar.} El concepto elegido responde a la pregunta
+guía y puede construirse.
+
+\subsection{Fase 4: Prototipar}
+
+\textbf{En qué consiste.} En convertir la idea en algo tangible con lo que una
+persona pueda interactuar, para fallar pronto y a bajo costo.
+
+\textbf{Cómo se aplica.}
+
+\begin{enumerate}
+  \item \textbf{Bocetar:} explorar alternativas en papel, por ejemplo con los
+    «ocho locos» (ocho bocetos rápidos por persona).
+  \item \textbf{Consolidar:} fusionar los bocetos en un inventario de
+    pantallas y dibujar el flujo, incluidas las decisiones y los errores.
+  \item \textbf{Ordenar la información:} definir la Arquitectura de la
+    Información (AI) en cuatro sistemas: organización, navegación, etiquetado
+    y búsqueda.
+  \item \textbf{Construir la media fidelidad:} diseñar en escala de grises y
+    mantener un solo término para cada concepto.
+  \item \textbf{Construir la alta fidelidad:} aplicar el diseño visual y las
+    interacciones (Tabla~\ref{tab:alta}).
+\end{enumerate}
+
+\begin{table}[H]
+\small
+\caption{Aspectos de un prototipo de alta fidelidad}\label{tab:alta}
+\begin{tabulary}{\linewidth}{@{}F E@{}}
+\toprule
+Aspecto & Qué se define \\
+\midrule
+Interacción & Estados de los componentes, respuestas inmediatas y pantallas vacías, de carga y de error. \\
+Psicología cognitiva & Botones principales fáciles de alcanzar (ley de Fitts), pocas opciones (ley de Hick) y agrupación clara (principios de la Gestalt). \\
+Color & Proporción 60-30-10 y colores con significado constante. \\
+Accesibilidad & Contraste mínimo de 4,5:1 en texto normal y de 3:1 en texto grande y elementos gráficos \cite{w3c2018}. \\
+Texto & Jerarquía tipográfica, datos realistas y mensajes que indiquen cómo actuar. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+\textbf{Entregables.} Flujograma, prototipos y lista de etiquetas.
+
+\textbf{Criterio para avanzar.} Las tareas principales se pueden recorrer de
+principio a fin, también cuando algo falla.
+
+\subsection{Fase 5: Evaluar}
+
+\textbf{En qué consiste.} En comprobar el prototipo para descubrir qué falla y
+mejorarlo. Combina la inspección por especialistas con la prueba con usuarios.
+
+\textbf{Paso 1. Planificar.} Se definen los objetivos, las tareas críticas, los
+participantes y, antes de observar, la meta de cada métrica. La eficacia, la
+eficiencia y la satisfacción son las tres dimensiones de la usabilidad
+\cite{iso2018} (Tabla~\ref{tab:metricas}).
+
+\begin{table}[H]
+\small
+\caption{Métricas de una prueba de usabilidad}\label{tab:metricas}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Dimensión & Métrica & Cómo se obtiene \\
+\midrule
+Eficacia & Tasa de éxito y errores. & Observación de cada tarea. \\
+Eficiencia & Tiempo y número de pasos. & Cronómetro y registro de pantalla. \\
+Satisfacción & Puntaje de 0 a 100. & Cuestionario System Usability Scale (SUS) \cite{brooke1996}. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+\textbf{Paso 2. Inspeccionar con heurísticas.} De tres a cinco especialistas
+revisan la interfaz por separado a partir de las diez heurísticas de Nielsen
+\cite{nielsen1994}. Este documento usa una variante basada en métricas, que
+cuantifica la inspección con puntajes y pesos y no forma parte de la propuesta
+original de Nielsen. En esta variante:
+
+\begin{itemize}
+  \item Cada heurística se divide en criterios, puntuados con 1 (cumple), 0,5
+    (cumple parcialmente) o 0 (no cumple).
+  \item Se consensuan los puntajes y se asigna a cada heurística una
+    criticidad de 1 (menor) a 5 (impide la tarea o
+    causa un daño grave).
+  \item Se calculan el cumplimiento $C_i$, el peso $P_i$ y el índice $I$.
+\end{itemize}
+
+\[
+  C_i = \frac{S_i}{n_i} \times 100, \qquad
+  P_i = \frac{c_i}{\sum_j c_j} \times 100, \qquad
+  I = \sum_i C_i \times \frac{P_i}{100}
+\]
+
+Aquí $S_i$ es la suma de puntajes de la heurística $i$, $n_i$ su número de
+criterios y $c_i$ su criticidad. Un índice de 85 a 100\,\% es excelente; de 70
+a menos de 85\,\%, bueno; de más de 50 a menos de 70\,\%, regular, y hasta
+50\,\%, deficiente. Con un resultado regular o deficiente conviene rediseñar
+antes de convocar usuarios.
+
+La criticidad (1 a 5) se asigna a cada \textit{heurística} y pondera el índice
+global. No debe confundirse con la gravedad (0 a 4) del Paso 4, que se asigna
+a cada \textit{problema} observado en la prueba con usuarios.
+
+\textbf{Paso 3. Probar con usuarios.} La preparación y la conducción de las
+sesiones pueden seguir estas acciones \cite{rubin2008}:
+
+\begin{itemize}
+  \item Reclutar personas del perfil definido; cinco por perfil pueden servir
+    como punto de partida.
+  \item Preparar un guion con consentimiento, escenarios y tareas, y ensayarlo
+    en una sesión piloto.
+  \item Explicar que se evalúa el producto y no a la persona.
+  \item Pedir que piense en voz alta y observar sin ayudar ni sugerir.
+  \item Registrar las métricas y cerrar con el cuestionario y preguntas
+    abiertas.
+\end{itemize}
+
+\textbf{Paso 4. Analizar y priorizar.} Se agrupan los problemas repetidos y se
+califica su gravedad de 0 (no es un problema) a 4 (catástrofe)
+\cite{nielsen1993}. Se atienden primero los más graves y frecuentes. Cada
+hallazgo incluye la evidencia, la causa probable y una recomendación concreta.
+
+\textbf{Paso 5. Iterar y cerrar.} Se corrige y se vuelve a probar. Un fallo de
+interfaz devuelve a prototipar; una solución que no ayuda, a idear; un problema
+mal planteado, a definir.
+
+\textbf{Entregables.} Plan y guion, resultados, informe de hallazgos y
+prototipo mejorado.
+
+\textbf{Criterio de cierre.} Se alcanzan las metas fijadas y no quedan
+problemas graves sin resolver.
+
+\section{Caso ilustrativo}\label{sec:caso}
+
+Este ejemplo hipotético aplica las cinco fases a un sistema de registro médico.
+Las decisiones de diseño, los puntajes y las metas son supuestos, no
+mediciones.
+
+\subsection{El problema}
+
+Médicos del Seguro Social Universitario (SSU) atienden en consultorios
+saturados y con redes inestables \cite{flores}. Mientras el paciente habla,
+deben llenar formularios extensos; si la conexión falla, pueden perder lo
+escrito y terminan el registro en su tiempo libre. El reto es registrar la
+consulta sin perder datos ni la atención sobre el paciente.
+
+\subsection{Del problema a la solución}
+
+La Tabla~\ref{tab:recorrido} muestra qué se decide en cada una de las primeras
+cuatro fases y por qué.
+
+\begin{table}[H]
+\small
+\caption{Decisiones del caso en las primeras cuatro fases}\label{tab:recorrido}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Fase & Qué se decide & Por qué \\
+\midrule
+Empatizar & Observar consultas y entrevistar a médicos en su lugar de trabajo. & Las interrupciones y las fallas de red se entienden mejor donde ocurren. \\
+Definir & Plantear: «¿Cómo podríamos lograr que el médico siga atendiendo aunque falle la red?». & La pérdida de datos interrumpe la consulta y alarga la jornada. \\
+Idear & Elegir un registro que guarde un borrador en el equipo y lo envíe después. & Responde a la pregunta sin depender de una red continua. \\
+Prototipar & Construir las pantallas de una consulta completa, incluido el corte de conexión. & El caso de falla es el que más importa comprobar. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+El flujo del prototipo tiene cinco momentos:
+
+\begin{enumerate}
+  \item El médico inicia sesión y busca al paciente.
+  \item Abre la historia clínica, con los datos estables ya cargados.
+  \item Registra la consulta y la receta mientras se guarda un borrador.
+  \item Pulsa «Guardar consulta».
+  \item Si no hay conexión, recibe un aviso con la opción «Reintentar».
+\end{enumerate}
+
+\subsection{Evaluación heurística del prototipo}
+
+Tres especialistas inspeccionan por separado y luego consensuan los puntajes.
+Se seleccionan las cinco heurísticas más ligadas al problema, con dos
+criterios cada una (Tabla~\ref{tab:hallazgos}). Cada criterio se redacta como
+una afirmación que se cumple (1), se cumple en parte (0,5) o no se cumple (0).
+
+\begin{table}[H]
+\small
+\caption{Criterios y puntajes consensuados}\label{tab:hallazgos}
+\begin{tabularx}{\linewidth}{@{}F Y r@{}}
+\toprule
+Heurística & Criterio evaluado & Puntaje \\
+\midrule
+H1 Estado del sistema & El estado de la conexión está visible. & 1 \\
+ & El aviso de guardado distingue si fue en el equipo o en el servidor. & 0,5 \\
+\midrule
+H3 Control y libertad & Existen las opciones para cancelar y volver. & 1 \\
+ & Se puede deshacer después de guardar. & 0 \\
+\midrule
+H5 Prevención de errores & El borrador se guarda automáticamente. & 1 \\
+ & La dosis se ingresa con un control que evita valores inválidos (por ejemplo, un selector con unidades). & 0 \\
+\midrule
+H7 Eficiencia de uso & Los datos estables, como el tipo de sangre, se precargan. & 1 \\
+ & El atajo de búsqueda es visible para el usuario. & 0,5 \\
+\midrule
+H9 Recuperación de errores & El aviso sin conexión ofrece «Reintentar». & 1 \\
+ & El error de campos vacíos señala cuál campo falta. & 0,5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+No todas las fallas pesan igual. La criticidad se asigna según el daño que
+causaría cada una (Tabla~\ref{tab:criticidad}).
+
+\begin{table}[H]
+\small
+\caption{Criticidad asignada a cada heurística}\label{tab:criticidad}
+\begin{tabularx}{\linewidth}{@{}F c Y@{}}
+\toprule
+Heurística & Criticidad & Razón \\
+\midrule
+H1 Estado del sistema & 5 & Si el médico no sabe dónde quedó la consulta, puede perderla o duplicarla. \\
+H3 Control y libertad & 3 & Un registro equivocado cuesta tiempo y esfuerzo corregirlo. \\
+H5 Prevención de errores & 5 & Una dosis errónea puede dañar al paciente. \\
+H7 Eficiencia de uso & 4 & La lentitud compite con la atención al paciente. \\
+H9 Recuperación de errores & 3 & Un mensaje poco claro retrasa la tarea, aunque permite continuar. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Por ejemplo, H5 suma $1 + 0 = 1$ punto en dos criterios, así que cumple el
+50\,\%. Su criticidad es 5 de un total de 20, lo que le da un peso de 25\,\% y
+un aporte de 12,50 al índice. La Tabla~\ref{tab:indice} repite el cálculo para
+las cinco.
+
+\begin{table}[H]
+\small
+\caption{Índice global (cumplimiento, peso y aporte en \%)}\label{tab:indice}
+\begin{tabularx}{\linewidth}{@{}Y r r r r@{}}
+\toprule
+Heurística & Criticidad & Cumplimiento & Peso & Aporte \\
+\midrule
+H1 Estado del sistema & 5 & 75 & 25 & 18,75 \\
+H3 Control y libertad & 3 & 50 & 15 & 7,50 \\
+H5 Prevención de errores & 5 & 50 & 25 & 12,50 \\
+H7 Eficiencia de uso & 4 & 75 & 20 & 15,00 \\
+H9 Recuperación de errores & 3 & 75 & 15 & 11,25 \\
+\midrule
+\textbf{Índice global} & \textbf{20} & & \textbf{100} & \textbf{65,00} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Con 65\,\%, el prototipo es «regular» y requiere rediseño. Las mejoras se
+ordenan por los puntos que sumaría cada una al índice si su criterio llegara a
+cumplirse (Tabla~\ref{tab:mejoras}).
+
+\begin{table}[H]
+\small
+\caption{Plan de mejoras por ganancia estimada}\label{tab:mejoras}
+\begin{tabularx}{\linewidth}{@{}r Y r@{}}
+\toprule
+Orden & Recomendación & Ganancia \\
+\midrule
+1 & Reemplazar la dosis en texto libre por un selector con unidades. & 12,50 \\
+2 & Permitir deshacer el guardado durante un plazo visible. & 7,50 \\
+3 & Distinguir «Guardado en este equipo» de «Enviado al servidor». & 6,25 \\
+4 & Mostrar el atajo junto al buscador. & 5,00 \\
+5 & Resaltar el campo vacío e indicar cómo completarlo. & 3,75 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Si las tres primeras mejoras cumplen sus criterios, el índice subiría de
+65,00 a 91,25\,\%. La cifra debe comprobarse con una nueva inspección.
+
+\subsection{Prueba con usuarios e iteración}
+
+Tras el rediseño, cinco médicos registrarían una consulta y una receta
+mientras se interrumpe la conexión. Las metas se fijan antes de las sesiones
+(Tabla~\ref{tab:metas}). La meta de SUS se fija en 80 puntos o más porque el
+promedio general reportado en la literatura ronda los 68 puntos
+\cite{sauro2016}; superar 80 indica una usabilidad por encima del promedio.
+
+\begin{table}[H]
+\small
+\caption{Metas hipotéticas para la prueba}\label{tab:metas}
+\begin{tabulary}{\linewidth}{@{}F E@{}}
+\toprule
+Métrica & Meta \\
+\midrule
+Tasa de éxito & Al menos 4 de los 5 participantes completan la tarea. \\
+Integridad de datos & 100\,\% de los campos se conservan tras el corte. \\
+Errores en la receta & Ninguna dosis errónea guardada. \\
+Tiempo de registro & Menor que el del sistema actual, medido antes de la prueba. \\
+Satisfacción & Promedio de 80 puntos o más en SUS. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Si no se alcanza una meta, se analiza la causa, se corrige y se repite la
+prueba. El índice heurístico orienta el rediseño, pero solo esta prueba
+permitiría saber si la solución funciona para los médicos.
+
+\section{Criterios y buenas prácticas}
+
+El proceso implica decisiones con compromisos
+(Tabla~\ref{tab:criterios}).
+
+\begin{table}[H]
+\small
+\caption{Tensiones del proceso y criterio de decisión}\label{tab:criterios}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Tensión & Riesgo & Criterio \\
+\midrule
+Cantidad y calidad de ideas & Juzgar pronto limita las propuestas. & Generar primero y evaluar después. \\
+Rapidez y fidelidad & Pulir pronto encarece los cambios. & Validar la estructura antes del diseño visual. \\
+Deseo y recursos & Una idea valiosa puede no ser construible o sostenible. & Revisar las tres lentes. \\
+Inspección y prueba & La inspección no muestra el uso real. & Aplicar ambas. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Una limitación a tener en cuenta es que el índice heurístico depende de los
+criterios, la criticidad y el juicio de los evaluadores. No reemplaza la
+prueba con usuarios.
+
+Errores comunes que conviene evitar:
+
+\begin{itemize}
+  \item Diseñar a partir de suposiciones sin investigar a los usuarios.
+  \item Redactar como problema una solución ya decidida.
+  \item Descartar ideas durante la generación.
+  \item Prototipar solo el camino en el que todo funciona.
+  \item Evaluar para aprobar el producto, no para mejorarlo.
+\end{itemize}
+
+% Bibliografía
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small
+
+\bibitem{flores}
+Flores Villarroel, C. J. (2026). \textit{Interacción Humano-Computadora}
+[Material de cátedra]. Universidad Mayor de San Simón.
+
+\bibitem{brooke1996}
+Brooke, J. (1996). SUS: A quick and dirty usability scale. En P. W. Jordan,
+B. Thomas, B. A. Weerdmeester y I. L. McClelland (Eds.), \textit{Usability
+Evaluation in Industry} (pp. 189--194). Taylor \& Francis.
+
+\bibitem{iso2018}
+International Organization for Standardization. (2018). \textit{ISO 9241-11:
+Ergonomics of Human-System Interaction, Part 11: Usability: Definitions and
+Concepts}. ISO.
+
+\bibitem{nielsen1993}
+Nielsen, J. (1993). \textit{Usability Engineering}. Academic Press.
+
+\bibitem{nielsen1994}
+Nielsen, J. (1994). Heuristic evaluation. En J. Nielsen y R. L. Mack (Eds.),
+\textit{Usability Inspection Methods} (pp. 25--62). John Wiley \& Sons.
+
+\bibitem{rubin2008}
+Rubin, J. y Chisnell, D. (2008). \textit{Handbook of Usability Testing: How
+to Plan, Design, and Conduct Effective Tests} (2.ª ed.). Wiley.
+
+\bibitem{sauro2016}
+Sauro, J. y Lewis, J. R. (2016). \textit{Quantifying the User Experience:
+Practical Statistics for User Research} (2.ª ed.). Morgan Kaufmann.
+
+\bibitem{w3c2018}
+World Wide Web Consortium. (2018). \textit{Web Content Accessibility
+Guidelines (WCAG) 2.1}. W3C.
+
+\end{thebibliography}
+
+\end{document}
