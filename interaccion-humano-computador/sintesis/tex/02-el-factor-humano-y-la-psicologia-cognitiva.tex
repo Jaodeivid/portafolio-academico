@@ -1,0 +1,543 @@
+% Temas 2: El factor humano y la psicología cognitiva
+
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+% Paquetes
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs, tabularx, array, enumitem, multicol, ragged2e, caption}
+\usepackage{float}
+
+% Colores
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0F2C59}
+
+% Datos
+\newcommand{\autor}{Juan David Gutiérrez Lucero}
+\newcommand{\githuburl}{https://github.com/Jaodeivid}
+\newcommand{\fecha}{2026}
+
+% Enlaces
+\usepackage[colorlinks=true, urlcolor=ink, linkcolor=ink, citecolor=ink,
+  pdftitle={El factor humano y la psicología cognitiva},
+  pdfauthor={\autor}]{hyperref}
+\urlstyle{same}
+
+% Formato
+\linespread{1.08}
+\AtBeginDocument{\color{ink}\RaggedRight\arrayrulecolor{accent}}
+\setkomafont{section}{\color{accent}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{accent}\sffamily\bfseries\large}
+
+% Tablas
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+% Columnas (los \hsize de cada tabla suman el número de columnas X)
+\newcolumntype{S}{>{\hsize=.5\hsize\bfseries\raggedright\arraybackslash}X}
+\newcolumntype{M}{>{\hsize=1.25\hsize\raggedright\arraybackslash}X}
+\newcolumntype{V}{>{\hsize=1.5\hsize\raggedright\arraybackslash}X}
+\newcolumntype{P}{>{\bfseries\raggedright\arraybackslash}p{3.2cm}}
+\newcolumntype{A}{>{\hsize=.85\hsize\raggedright\arraybackslash}X}
+\newcolumntype{B}{>{\hsize=1.15\hsize\raggedright\arraybackslash}X}
+
+\captionsetup{font={small,sf}, labelfont=bf, labelsep=period,
+  justification=raggedright, singlelinecheck=false, skip=6pt, position=above}
+
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{16pt plus 2pt minus 4pt}
+\setlength{\columnsep}{1cm}
+
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{topsep=3pt}
+\setlist[enumerate]{topsep=3pt}
+
+\begin{document}
+
+% Encabezado
+\begin{flushleft}
+  {\sffamily\bfseries\LARGE El factor humano y la psicología cognitiva\par}
+  \vspace{3pt}
+  {\sffamily\large Fundamentos y criterios de diseño centrados en la
+  persona\par}
+  \vspace{8pt}
+  {\small\textbf{\autor} \quad\textperiodcentered\quad \fecha
+    \quad\textperiodcentered\quad
+    \href{\githuburl}{\nolinkurl{github.com/Jaodeivid}}\par}
+  \vspace{2pt}
+  {\small\itshape Síntesis académica de la materia de IHC (UMSS)\par}
+  \vspace{4pt}
+  {\color{accent}\rule{\linewidth}{0.4pt}}
+\end{flushleft}
+
+
+\section*{Resumen}
+
+Este documento sintetiza el papel del factor humano en la ingeniería de
+software y su relación con la Interacción Humano-Computadora (IHC): cómo
+percibe, recuerda y se equivoca el usuario, y cómo piensan y deciden quienes
+construyen el sistema. Para cada concepto se indica qué decisión de diseño o de
+desarrollo implica. Se basa en el material de cátedra de IHC de la Universidad
+Mayor de San Simón (UMSS) \cite{flores} y en la bibliografía citada al final.
+En la sección~\ref{sec:caso}, el primer caso es un hecho histórico documentado
+y el segundo es un ejemplo hipotético de elaboración propia.
+
+
+\section{Contexto y problema}
+
+Al construir un sistema, los equipos suelen priorizar lo técnico: requisitos,
+funcionalidades, rendimiento y seguridad. Es necesario, pero no basta. Un
+sistema puede cumplir su especificación y aun así ser difícil de usar, porque
+la persona que lo opera todos los días no figura en la especificación.
+
+El factor humano es el campo que estudia a las personas y su interacción con
+productos, equipos, procedimientos y entornos de trabajo, para adaptar el
+diseño a sus capacidades, limitaciones y necesidades \cite{sanders1993}. En
+este documento se usa en dos sentidos: el \textbf{usuario}, que opera el
+sistema, y el \textbf{equipo}, que lo construye. Ambos se equivocan, se cansan
+y deciden con límites.
+
+La respuesta metodológica es la empatía, entendida como método de trabajo y no
+como sentimiento: hablar con usuarios reales, observarlos usar productos
+similares e identificar sus necesidades, comportamientos y frustraciones antes
+de diseñar la solución \cite{iso9241-210}. De ahí salen dos tareas:
+
+\begin{itemize}
+  \item \textbf{Usabilidad y accesibilidad.} Interfaces fáciles de aprender,
+    eficientes de usar y utilizables por personas con distintas habilidades:
+    baja visión, movilidad reducida en las manos o poca experiencia con la
+    tecnología.
+  \item \textbf{Priorización de la información.} Organizar el contenido según
+    lo que más le importa al usuario, cuidando qué ve primero y cómo está
+    armada la navegación.
+\end{itemize}
+
+El material de cátedra parte de una premisa: el usuario estará distraído,
+cansado, cometerá errores y no leerá los manuales. Según Humphrey, citado en
+el material, las personas son imperfectas y aun así deben trabajar
+para producir resultados casi perfectos. Según Sánchez Gordón, el
+software es producto de actividades humanas e incorpora nuestra capacidad de
+resolver problemas, nuestros aspectos cognitivos y nuestra interacción social
+\cite{flores}. De ahí se sigue que la interfaz debe proteger al usuario de su
+propia imperfección.
+
+La IHC se nutre de este campo junto con la informática, la inteligencia
+artificial (IA), la antropología, la sociología, la ergonomía y la psicología
+cognitiva. Aquí interesa su vertiente cognitiva y ética.
+
+
+\section{Fundamentos técnicos}
+
+\subsection{Procesos cognitivos y límites del usuario}
+
+La psicología cognitiva estudia los procesos mentales del conocimiento
+(percepción, atención, memoria y toma de decisiones) desde la perspectiva del
+procesamiento de información. Construye modelos que describen nuestras
+capacidades y límites. Para quien desarrolla software, sirve para estructurar
+las interfaces de acuerdo con el funcionamiento del cerebro
+(Tabla~\ref{tab:procesos}).
+
+\begin{table}[H]
+\small
+\caption{Procesos cognitivos y su implicación de diseño}\label{tab:procesos}
+\begin{tabularx}{\linewidth}{@{}S M M@{}}
+\toprule
+Proceso & Qué hace y cuál es su límite & Decisión de diseño \\
+\midrule
+Percepción visual
+  & Interpreta formas, colores y agrupamientos a partir de patrones conocidos.
+    El usuario escanea la pantalla en lugar de leerla elemento por elemento.
+  & Agrupar lo relacionado y mantener una jerarquía visual coherente. \\
+Memoria de trabajo (a corto plazo)
+  & Retiene pocos elementos a la vez y por poco tiempo.
+  & Dividir la información en bloques; no exigir recordar datos de una pantalla
+    a otra. \\
+Memoria a largo plazo
+  & Guarda conceptos, reglas y modelos mentales formados por experiencias
+    repetidas.
+  & Usar convenciones conocidas (íconos, atajos) en lugar de inventar otras. \\
+Atención
+  & Filtra estímulos y prioriza unos sobre otros; los cambios abruptos la
+    captan sin intención.
+  & Reservar animaciones, sonidos y ventanas emergentes para lo que importa. \\
+Carga cognitiva
+  & Es el esfuerzo mental total para completar una tarea.
+  & Eliminar el esfuerzo que genera el diseño, no el que exige la tarea. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Percepción visual y leyes de la Gestalt}
+
+Si dos elementos comparten color o están cercanos, el usuario asume que
+cumplen la misma función. La psicología de la Gestalt describe cómo el cerebro
+organiza de forma automática elementos sueltos como un todo unificado
+\cite{johnson2020}. Las leyes más conocidas son:
+
+\begin{multicols}{2}
+\begin{itemize}
+  \item proximidad: lo cercano se percibe como grupo;
+  \item semejanza: lo parecido se percibe como grupo;
+  \item cierre: el cerebro completa las formas incompletas;
+  \item continuidad: se siguen líneas y patrones fluidos;
+  \item figura-fondo: se separa lo importante del fondo.
+\end{itemize}
+\end{multicols}
+
+En la tarjeta de un producto en una tienda en línea, la foto, el nombre, el
+precio y el botón de compra aparecen juntos. Por proximidad, el usuario entiende
+de inmediato que ese botón y ese precio pertenecen a ese producto.
+
+El color, el contraste y la tipografía refuerzan la jerarquía y transmiten
+emociones inmediatas, como urgencia, calma o confianza. Una convención habitual
+es el rojo para errores y el azul o el verde para confianza o éxito. Como su
+significado varía entre culturas, el color no debe ser el único canal.
+
+\subsection{Memoria de trabajo, memoria a largo plazo y modelos mentales}
+
+Miller propuso que la memoria de trabajo retiene entre cinco y nueve elementos
+a la vez (7~$\pm$~2) \cite{miller1956}. Trabajos posteriores sugieren que la
+capacidad real es menor, cerca de cuatro bloques \cite{cowan2001}. Para el
+diseño importa menos la cifra exacta que la conclusión: el límite es bajo y
+se agota rápido.
+
+El número 4912183567 son diez dígitos sueltos, difíciles de retener. Escrito
+como 491-218-35-67 son cuatro bloques, y eso sí cabe en la memoria de trabajo.
+Esa técnica se llama agrupación (\textit{chunking}). Se aplica con menús
+breves, formularios divididos en secciones, teléfonos, tarjetas y códigos
+agrupados, y sin pedir al usuario que recuerde datos entre pantallas.
+
+La memoria a largo plazo, en cambio, juega a favor del diseñador mediante los
+estándares. El usuario llega con el aprendizaje de muchas aplicaciones previas:
+espera que el ícono de disquete signifique «Guardar», que el engranaje abra la
+«Configuración» y que Ctrl+Z deshaga la última acción. Muchos usuarios nunca
+han usado un disquete físico y aun así reconocen el símbolo por haberlo visto
+repetidamente en software. Por eso no conviene reinventar lo que ya es estándar.
+
+El \textbf{modelo mental} es la idea que el usuario se forma de cómo funciona
+el sistema. Una interfaz clara y coherente acerca ese modelo al funcionamiento
+real y reduce los errores \cite{norman2013}.
+
+\subsection{Atención y carga cognitiva}
+
+La atención es un recurso escaso. Actúa como un filtro que prioriza ciertos
+estímulos e ignora el ruido. El cerebro procesa de forma involuntaria los
+cambios abruptos, como animaciones, ventanas emergentes y sonidos de alerta. Si
+demasiados elementos compiten, el usuario deja de notar lo importante. La
+página principal de un buscador muestra el caso contrario: un logo, una barra
+de búsqueda y pocos botones, sin nada que compita con la tarea.
+
+La capacidad de atención es otra cosa: es el tiempo y el esfuerzo mental que el
+usuario puede dedicar a una pantalla antes de distraerse o cansarse. La
+atención es el filtro; la capacidad es cuánto aguanta antes de agotarse.
+
+La carga cognitiva es la cantidad de información y de esfuerzo mental que exige
+usar un producto. La teoría de la carga cognitiva se debe a Sweller
+\cite{sweller1988}, y la
+distinción en tres tipos se formuló después \cite{sweller1998}
+(Tabla~\ref{tab:carga}). Un diseño exitoso minimiza la fricción para que la
+interacción se perciba como natural y fluida.
+
+\begin{table}[H]
+\small
+\caption{Tipos de carga cognitiva}\label{tab:carga}
+\begin{tabularx}{\linewidth}{@{}S M M@{}}
+\toprule
+Tipo & Origen & Criterio de diseño \\
+\midrule
+Intrínseca
+  & La dificultad propia de la tarea.
+  & No se elimina; se dosifica dividiendo la tarea en pasos. \\
+Extraña
+  & Instrucciones confusas, interfaces desorganizadas, tiempos de carga lentos
+    sin barra de progreso y flujos con demasiados pasos.
+  & Es la que se debe eliminar. \\
+Pertinente
+  & El esfuerzo útil para aprender y formar modelos mentales.
+  & Favorecerla con coherencia entre pantallas. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las microinteracciones, como un botón que cambia de color al pulsarlo o una
+marca de verificación al enviar un formulario, confirman que la acción se
+procesó. Reducen la ansiedad y dan certidumbre al usuario.
+
+\subsection{Error, habilidades y valores del equipo}
+
+Si el error es inevitable, la interfaz debe ser un entorno donde equivocarse no
+sea catastrófico. Es el principio de tolerancia al error, y se apoya en dos
+mecanismos \cite{nielsen1993}:
+
+\begin{itemize}
+  \item \textbf{Deshacer.} En lugar de castigar con un mensaje de «Error», se
+    permite revertir la acción; por ejemplo, recuperar en Gmail un correo
+    enviado por accidente durante unos segundos.
+  \item \textbf{Prevención antes que corrección.} Deshabilitar «Enviar» hasta
+    completar los campos obligatorios, o sugerir la corrección cuando se
+    escribe \texttt{usuario@gamil.com} en lugar de \texttt{gmail.com}.
+\end{itemize}
+
+El factor humano también afecta al equipo. Construir interfaces exige
+\textbf{habilidades duras}, es decir, conocimientos técnicos medibles y
+aprendidos formalmente (desarrollo front-end y herramientas, arquitectura
+de la información, diseño responsivo y accesibilidad), y
+\textbf{habilidades blandas}: empatía, comunicación asertiva, pensamiento
+crítico, trabajo en equipo, manejo de emociones y adaptación a la cultura del
+lugar de trabajo. Ninguna sustituye a la otra: un programador excelente que no
+sabe explicar sus decisiones al equipo perjudica el proyecto igualmente.
+
+Las habilidades cognitivas (cómo se piensa, se aprende, se razona y se gestionan
+las emociones) determinan la eficiencia, es decir, la productividad, y la
+excelencia, es decir, la calidad del trabajo. Un equipo bajo estrés o con falta
+de
+sueño suele cometer más errores aunque tenga el conocimiento necesario, porque
+lo
+que se ve afectado es su capacidad cognitiva.
+
+Los valores del equipo, entendidos como principios sobre lo que está bien o mal
+hacer, guían las decisiones en cada etapa: análisis, diseño, implementación y
+despliegue. Esas decisiones no son solo técnicas: determinan cómo funciona el
+sistema, a quién beneficia y qué impacto tiene en la sociedad
+(Tabla~\ref{tab:valores}).
+
+\begin{table}[H]
+\small
+\caption{Valores y decisiones de desarrollo}\label{tab:valores}
+\begin{tabularx}{\linewidth}{@{}P A B@{}}
+\toprule
+Valor & Significado & Decisión concreta \\
+\midrule
+Ética
+  & Actuar correctamente aunque nadie supervise.
+  & Decidir si hace falta recolectar datos sensibles (ubicación exacta, número
+    de documento) e informar al usuario del uso que se les dará. \\
+Responsabilidad
+  & Hacerse cargo de las consecuencias de lo que se construye.
+  & Validar el sistema antes de lanzarlo, en lugar de cumplir una fecha a costa
+    de fallos que afecten a usuarios reales. \\
+Empatía
+  & Ponerse en el lugar del usuario o del compañero.
+  & Investigar necesidades y frustraciones antes de diseñar. \\
+Justicia
+  & Tratar a todos los usuarios de forma equitativa.
+  & Revisar que las reglas y los datos del sistema no perjudiquen a un grupo.
+    \\
+Transparencia
+  & No ocultar cómo funciona el sistema ni qué hace con los datos.
+  & Publicar políticas claras sobre el uso de la información. \\
+Respeto
+  & Considerar la dignidad y el tiempo de quienes usan el sistema.
+  & Evitar flujos innecesarios y avisos intrusivos. \\
+Inclusión
+  & Diseñar también para quienes tienen menos recursos o capacidades distintas.
+  & Aplicar medidas de accesibilidad desde el inicio. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Estas decisiones se reflejan en tres áreas del producto: la experiencia de
+usuario (UX), con interfaces más claras y menos frustración; la calidad del
+software, con menos errores y mejor mantenimiento; y la confianza del usuario,
+con protección de datos y transparencia.
+
+El software no es neutral: refleja los valores de quienes lo diseñan, y dos
+equipos que resuelven el mismo problema pueden producir sistemas muy distintos.
+En la IA, por ejemplo, el modelo aprende de datos que
+personas seleccionan, depuran y ajustan. Su precisión y su sesgo (error
+sistemático o injusticia) dependen de esas decisiones humanas; no aparecen
+solos.
+
+
+\section{Casos ilustrativos}\label{sec:caso}
+
+\subsection{La boleta «mariposa» (Florida, 2000)}
+
+En 2000, el condado de Palm Beach (Florida) usó una boleta de diseño
+«mariposa». La supervisora electoral, Theresa LePore, optó por este formato de
+dos columnas enfrentadas con los orificios en el centro para poder incluir a
+todos los candidatos con un tamaño de letra más grande, pensado para facilitar
+la lectura a los votantes mayores \cite{wand2001}. El segundo nombre de la lista
+izquierda era el de Al Gore, pero el segundo orificio correspondía a Pat
+Buchanan, de la lista derecha. Quien leía de forma lineal e intuitiva podía
+perforar un voto distinto del que quería.
+
+Un análisis estadístico posterior atribuyó al diseño una votación anómala por
+Buchanan en ese condado \cite{wand2001}. La diferencia oficial en el estado fue
+de 537 votos \cite{flores}. La Tabla~\ref{tab:mariposa} presenta un análisis
+propio de los hechos descritos.
+
+\begin{table}[H]
+\small
+\caption{Análisis de la boleta «mariposa»}\label{tab:mariposa}
+\begin{tabularx}{\linewidth}{@{}S M M@{}}
+\toprule
+Elemento & Qué ocurrió & Principio que explica el fallo \\
+\midrule
+Orden de lectura
+  & Los nombres se leían en dos columnas, pero los orificios formaban una sola
+    columna central.
+  & Mapeo natural: la disposición de los controles debe corresponder con la de
+    lo que controlan \cite{norman2013}. \\
+Agrupamiento
+  & El orificio central quedaba entre dos listas, sin una asociación visual
+    inequívoca con un nombre.
+  & Proximidad y continuidad (Gestalt). \\
+Reversibilidad
+  & El voto se marca con una perforación física, que no se puede deshacer.
+  & Tolerancia al error: el medio no ofrece deshacer. \\
+Expectativa del votante
+  & Se esperaba una lectura lineal, de arriba abajo.
+  & Modelo mental formado por la experiencia previa. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La lección es que la interfaz debe respetar cómo escanean las personas la
+información, para que la acción física (perforar) no contradiga la intención
+cognitiva del usuario.
+
+\subsection{Ejemplo hipotético: formulario de registro}
+
+Supóngase el formulario de registro de una plataforma académica con veinte
+campos en una sola pantalla, un teléfono que se pide como cadena continua de
+dígitos, errores que solo se informan al enviar y un botón genérico
+«Aceptar». No hay datos medidos; el ejemplo muestra qué decisión corresponde a
+cada principio:
+
+\begin{itemize}
+  \item \textbf{Secciones breves} (datos personales, contacto, cuenta) con
+    indicador de progreso: reduce la carga extraña y aplica proximidad y
+    agrupación.
+  \item \textbf{Teléfono en grupos de dígitos} con formato guiado: agrupación
+    en bloques.
+  \item \textbf{Íconos y atajos convencionales:} aprovechan la memoria a largo
+    plazo.
+  \item \textbf{Validación en línea} y sugerencia ante dominios mal escritos:
+    prevención antes que corrección.
+  \item \textbf{Botón nombrado según su efecto} («Crear cuenta») y confirmación
+    visible: predecibilidad y retroalimentación.
+  \item \textbf{Solo los datos necesarios} y un aviso claro de su uso: ética y
+    transparencia.
+\end{itemize}
+
+El ejemplo no afirma cuánto mejoraría ninguna métrica. Eso solo lo puede
+establecer una prueba con usuarios reales.
+
+
+\section{Criterios y buenas prácticas}
+
+Aplicar el factor humano rara vez da una respuesta única; casi cada decisión
+enfrenta dos objetivos (Tabla~\ref{tab:tensiones}).
+
+\begin{table}[H]
+\small
+\caption{Tensiones de diseño y criterio de decisión}\label{tab:tensiones}
+\begin{tabularx}{\linewidth}{@{}S V@{}}
+\toprule
+Tensión & Criterio de decisión \\
+\midrule
+Simplicidad frente a funcionalidad
+  & Mostrar primero lo básico y dejar lo avanzado a demanda, de modo que la
+    carga cognitiva no crezca con cada función nueva. \\
+Convención frente a novedad
+  & Mantener los estándares que el usuario ya conoce. Innovar solo cuando la
+    ganancia justifica el costo de aprendizaje. \\
+Prevención frente a fricción
+  & Las confirmaciones evitan errores, pero añaden pasos. Reservarlas para
+    acciones irreversibles y preferir «deshacer» en el resto. \\
+Atención frente a saturación
+  & Las alertas, los sonidos y las animaciones captan la atención de forma
+    involuntaria. Usarlos solo para eventos críticos. \\
+Recolección de datos frente a ética
+  & Pedir únicamente los datos necesarios para la tarea e informar su uso,
+    aunque más datos parezcan útiles. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Una limitación a tener en cuenta es que las cifras de capacidad cognitiva son
+modelos, no constantes. Varían entre personas y contextos, y el 7~$\pm$~2 de
+Miller es una aproximación histórica que trabajos posteriores revisaron a la
+baja. Sirven como orientación de diseño; la decisión final se valida con
+usuarios reales.
+
+Errores comunes que conviene evitar:
+
+\begin{itemize}
+  \item Diseñar solo desde lo técnico, sin investigar al usuario antes.
+  \item Saturar pantallas, menús y formularios, o exigir recordar datos entre
+    pantallas.
+  \item Reinventar íconos, atajos y flujos que ya son estándar.
+  \item Abusar de animaciones, sonidos y ventanas emergentes.
+  \item Informar los errores solo al final, sin permitir deshacer ni prevenir.
+  \item Tratar los valores como un asunto ajeno al código y decidir datos,
+    plazos y pruebas sin considerar su impacto en las personas.
+  \item Ignorar el estado del equipo (cansancio, estrés, ambiente) como causa de
+    errores.
+\end{itemize}
+
+% Bibliografía
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt}
+\small
+
+\bibitem{cowan2001}
+Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration
+of mental storage capacity. \textit{Behavioral and Brain Sciences, 24}(1),
+87--114.
+
+\bibitem{flores}
+Flores Villarroel, C. J. (2026). \textit{El factor humano (partes 1 y 2)} y
+\textit{El factor humano y la psicología cognitiva (tema 3)} [Material de
+cátedra]. Universidad Mayor de San Simón, Facultad de Ciencias y Tecnología.
+
+\bibitem{iso9241-210}
+ISO 9241-210:2019. \textit{Ergonomics of human-system interaction. Part 210:
+Human-centred design for interactive systems}. International Organization for
+Standardization.
+
+\bibitem{johnson2020}
+Johnson, J. (2020). \textit{Designing with the Mind in Mind: Simple Guide to
+Understanding User Interface Design Guidelines} (3.ª ed.). Morgan Kaufmann.
+
+\bibitem{miller1956}
+Miller, G. A. (1956). The magical number seven, plus or minus two: Some limits
+on our capacity for processing information. \textit{Psychological Review,
+63}(2), 81--97.
+
+\bibitem{nielsen1993}
+Nielsen, J. (1993). \textit{Usability Engineering}. Academic Press.
+
+\bibitem{norman2013}
+Norman, D. A. (2013). \textit{The Design of Everyday Things} (ed. rev. y
+ampliada). Basic Books.
+
+\bibitem{sanders1993}
+Sanders, M. S., y McCormick, E. J. (1993). \textit{Human Factors in
+Engineering and Design} (7.ª ed.). McGraw-Hill.
+
+\bibitem{sweller1988}
+Sweller, J. (1988). Cognitive load during problem solving: Effects on
+learning. \textit{Cognitive Science, 12}(2), 257--285.
+
+\bibitem{sweller1998}
+Sweller, J., van Merriënboer, J. J. G., y Paas, F. G. W. C. (1998). Cognitive
+architecture and instructional design. \textit{Educational Psychology
+Review, 10}(3), 251--296.
+
+\bibitem{wand2001}
+Wand, J. N., Shotts, K. W., Sekhon, J. S., Mebane, W. R., Herron, M. C., y
+Brady, H. E. (2001). The butterfly did it: The aberrant vote for Buchanan in
+Palm Beach County, Florida. \textit{American Political Science Review,
+95}(4), 793--810.
+
+\end{thebibliography}
+
+\end{document}
