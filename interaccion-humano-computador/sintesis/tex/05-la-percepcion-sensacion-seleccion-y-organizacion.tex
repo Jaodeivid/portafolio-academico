@@ -1,0 +1,417 @@
+% Tema 5: La percepción: sensación, selección y organización
+
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+% Paquetes
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs, tabulary, array, enumitem, multicol, ragged2e, caption}
+\usepackage{float}
+
+% Colores
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0F2C59}
+
+% Datos
+\newcommand{\autor}{Juan David Gutiérrez Lucero}
+\newcommand{\githuburl}{https://github.com/Jaodeivid}
+\newcommand{\fecha}{2026}
+
+% Enlaces
+\usepackage[colorlinks=true, urlcolor=ink, linkcolor=ink, citecolor=ink,
+  pdftitle={La percepción: sensación, selección y organización},
+  pdfauthor={\autor}]{hyperref}
+\urlstyle{same}
+
+% Formato
+\linespread{1.08}
+\AtBeginDocument{\color{ink}\RaggedRight\arrayrulecolor{accent}}
+\setkomafont{section}{\color{accent}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{accent}\sffamily\bfseries\large}
+
+% Tablas
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+% Columnas
+\newcolumntype{F}{>{\bfseries}l}
+\newcolumntype{P}{>{\bfseries}L}
+\newcolumntype{E}{>{\raggedright\arraybackslash}L}
+
+\captionsetup{font={small,sf}, labelfont=bf, labelsep=period,
+  justification=raggedright, singlelinecheck=false, skip=6pt, position=above}
+
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{16pt plus 2pt minus 4pt}
+\setlength{\columnsep}{1cm}
+
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{topsep=3pt}
+\setlist[enumerate]{topsep=3pt}
+
+\begin{document}
+
+% Encabezado
+\begin{flushleft}
+  {\sffamily\bfseries\LARGE La percepción: sensación, selección y
+  organización\par}
+  \vspace{3pt}
+  {\sffamily\large Fundamentos y criterios de diseño de mensajes visuales\par}
+  \vspace{8pt}
+  {\small\textbf{\autor} \quad\textperiodcentered\quad \fecha
+    \quad\textperiodcentered\quad
+    \href{\githuburl}{\nolinkurl{github.com/Jaodeivid}}\par}
+  \vspace{2pt}
+  {\small\itshape Síntesis académica de la materia de IHC (UMSS)\par}
+  \vspace{4pt}
+  {\color{accent}\rule{\linewidth}{0.4pt}}
+\end{flushleft}
+
+
+\section*{Resumen}
+
+Este documento sintetiza cómo el usuario convierte los estímulos en una imagen
+con sentido: la diferencia entre sensación y percepción, los umbrales de
+detección, los factores de selección y los principios de la Gestalt. Cada
+concepto se traduce en una decisión de diseño de Interacción
+Humano-Computadora (IHC). Se basa en un material de cátedra de IHC de la
+Universidad Mayor de San Simón (UMSS) \cite{material}, con origen en el
+marketing y adaptado aquí a interfaces, y en la bibliografía citada al final.
+El caso de la sección~\ref{sec:caso} es un ejemplo hipotético de elaboración
+propia.
+
+
+\section{Contexto y problema}
+
+Dos personas pueden mirar la misma pantalla y entender cosas distintas. El
+material de cátedra presenta dos enfoques sobre la percepción. Para el primero,
+el
+ecológico de Gibson \cite{gibson1979}, la información ya está en el estímulo
+y no requiere procesamiento interno posterior. Para el segundo, el de Neisser
+\cite{neisser1976}, la percepción es un proceso activo y constructivo: el
+perceptor anticipa lo que verá con un esquema formado por su aprendizaje y
+acepta o rechaza el estímulo según encaje con él \cite{material}. El material
+adopta una definición cercana
+a esta segunda: la percepción es la imagen mental que se forma con ayuda de la
+experiencia y las necesidades, como resultado de tres fases: selección,
+organización e interpretación.
+
+Esa definición tiene tres características. La percepción es \textbf{subjetiva}
+(un mismo estímulo provoca reacciones distintas), \textbf{selectiva} (no se
+percibe todo a la vez) y \textbf{cambia con la experiencia} y las necesidades
+de la persona \cite{material}.
+
+Para el diseño, el problema es que un mensaje solo surte efecto si cumple dos
+condiciones: capta la atención y se interpreta como se pretendía. El
+diseñador controla el estímulo; la selección y la interpretación las hace el
+usuario. Una pantalla correcta en lo técnico puede fallar porque el usuario no
+la nota, la agrupa mal o le da otro significado.
+
+El documento sigue el orden del proceso: qué se siente, qué se detecta, qué
+se selecciona, cómo se organiza y cómo se interpreta, con el criterio de
+diseño que se deriva de cada paso.
+
+
+\section{Fundamentos técnicos}\label{sec:fundamentos}
+
+\subsection{Sensación y percepción}
+
+La sensación es la respuesta directa e inmediata de un órgano sensorial a un
+estímulo. Supone tres elementos: un estímulo, un órgano sensorial y una
+relación entre ambos \cite{material}. La percepción comienza cuando esa
+sensación adquiere significado para la persona (Tabla~\ref{tab:sensacion}).
+
+\begin{table}[!htbp]
+\small
+\caption{Sensación y percepción}\label{tab:sensacion}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Aspecto & Sensación & Percepción \\
+\midrule
+Qué es
+  & Respuesta directa a un estímulo.
+  & Interpretación de la sensación con un significado. \\
+Depende de
+  & El estímulo y el órgano sensorial.
+  & La experiencia, las necesidades y la cultura. \\
+Ejemplo
+  & Ver una mancha roja en la pantalla.
+  & Reconocerla como un aviso de error. \\
+Implicación
+  & Sin estímulo detectable no hay percepción.
+  & El mismo estímulo puede interpretarse de formas distintas. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+El material plantea tres condiciones para que se forme una percepción: que
+exista un estímulo, que se adecue a la capacidad sensitiva de la persona y
+que haya una relación sensorial. Su ejemplo extremo es anunciar audífonos en
+la radio, un medio que sus destinatarios no pueden percibir. En una interfaz
+ocurre algo parecido con un aviso solo sonoro: no llega a un usuario sordo ni
+a quien tiene el audio apagado.
+
+\subsection{Umbrales de percepción}
+
+La capacidad sensitiva se describe con umbrales, es decir, la intensidad a
+partir de la cual se percibe algo (Tabla~\ref{tab:umbrales}).
+
+\begin{table}[!htbp]
+\small
+\caption{Umbrales de percepción}\label{tab:umbrales}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Umbral & Qué establece & Implicación de diseño \\
+\midrule
+Absoluto mínimo
+  & La intensidad mínima a partir de la cual el individuo detecta algo.
+  & Texto, contraste y duración de los avisos deben quedar por encima de él. \\
+Absoluto máximo
+  & El punto en que la sensación es tan fuerte que no se percibe completa.
+  & Evitar brillos o sonidos excesivos, que molestan en lugar de informar. \\
+Diferencial
+  & La diferencia mínima detectable entre dos estímulos.
+  & Un cambio pequeño sobre un valor grande puede pasar inadvertido. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+El umbral diferencial sigue la ley de Weber: el aumento necesario para notar
+una diferencia es proporcional a la intensidad inicial, de modo que cuanto más
+fuerte es el estímulo, mayor debe ser el cambio. El material lo ilustra con
+los precios: ante variaciones idénticas, el consumidor reacciona menos cuando
+el precio de partida es alto. Es una aproximación y no una ley exacta.
+
+El material añade que el umbral mínimo se usa a veces para esconder
+información obligatoria, como la letra pequeña de un contrato. En una
+interfaz eso no es una técnica de diseño, sino una decisión de valores:
+la información que el usuario necesita para decidir debe poder percibirse.
+
+\subsection{Selección: estímulo y factores internos}
+
+Las personas perciben solo una parte de los estímulos a los que están
+expuestas. La selección depende de dos grupos de factores. Los primeros son
+la naturaleza del estímulo: tamaño, color, luz y forma, movimiento,
+intensidad, pequeños detalles, contraste, emplazamiento y lo insólito. Los
+segundos son internos: las expectativas y los motivos (necesidades, deseos e
+intereses) \cite{material}.
+
+Las expectativas hacen que se perciba lo esperado, pero los estímulos que
+chocan con ellas tienden a recibir más atención. Los motivos hacen que se
+perciba antes lo que se necesita. De ahí el material deriva tres
+distorsiones:
+
+\begin{itemize}
+  \item \textbf{Exposición selectiva:} se buscan los mensajes agradables y se
+    evitan los desagradables.
+  \item \textbf{Atención selectiva:} se notan los estímulos que responden a
+    una necesidad y se ignoran los irrelevantes.
+  \item \textbf{Defensa perceptual:} se niega o se distorsiona lo que no
+    conviene. Es un concepto discutido.
+\end{itemize}
+
+Para el diseño importa la segunda. Un usuario con una tarea en curso ve lo
+que le sirve para esa tarea y pasa por alto lo demás, aunque esté en
+pantalla. El material recomienda, además, probar los productos con personas que
+no los
+conocen, porque quienes ya los usan tienden a percibir lo familiar y pasan por
+alto sus fallos.
+
+\subsection{Organización: principios de la Gestalt}
+
+Tras la selección, los estímulos son una colección de elementos sin sentido;
+la organización los agrupa. Según la escuela de la Gestalt, la percepción no
+equivale a la suma de las partes, y los mensajes simples se perciben mejor
+\cite{johnson2020, material}. Los principios se resumen en la
+Tabla~\ref{tab:gestalt}.
+
+\begin{table}[!htbp]
+\small
+\caption{Principios de organización}\label{tab:gestalt}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Principio & Qué establece & Ejemplo en una interfaz \\
+\midrule
+Figura y fondo
+  & Para notarse, un estímulo debe contrastar con su entorno; la figura es
+    definida y el fondo, vago.
+  & La acción principal se distingue del fondo; el resto de la pantalla pasa a
+    segundo plano. \\
+Proximidad
+  & Lo cercano se agrupa.
+  & La etiqueta va junto a su campo y no junto al anterior. \\
+Semejanza
+  & Lo parecido forma grupos.
+  & Dos acciones con el mismo estilo parecen equivalentes. \\
+Cierre
+  & Se tiende a completar las formas abiertas.
+  & Un ícono reconocible aunque esté incompleto. \\
+Continuidad
+  & Se siguen líneas y patrones fluidos.
+  & Elementos alineados guían el recorrido de la vista. \\
+Contexto
+  & Un estímulo cambia de significado según lo que lo rodea.
+  & El mismo color transmite algo distinto sobre fondos diferentes. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Dos precisiones sobre el material. Primero, la figura y el fondo no son fijos:
+dependen en parte del aprendizaje y de la intención de quien mira, y ciertas
+características, como los colores cálidos o las áreas pequeñas, tienden a
+percibirse como figura. Segundo, el material usa «ley de membresía» para el
+efecto de contexto y
+«buena continuidad» para la tendencia a mantener la primera impresión. Aquí se
+conserva el primer término y la primera impresión se trata aparte, sin
+confundirla con el principio de continuidad.
+
+Sobre el cierre, el material afirma que una tarea incompleta se recuerda mejor
+que una terminada. La evidencia sobre ese efecto es mixta, así que se toma
+como hipótesis y no como regla de diseño.
+
+\subsection{Interpretación y ambigüedad}
+
+La interpretación es la última fase: da contenido a los estímulos ya
+seleccionados y organizados. Depende de la experiencia, las motivaciones, los
+intereses y la interacción con otras personas, por lo que cambia a medida que
+la persona gana experiencia \cite{material}.
+
+Un estímulo es ambiguo cuando no se reconoce de inmediato o admite varias
+lecturas. Las personas tienden a interpretarlo de forma coherente, a menudo
+según sus intereses. En publicidad eso puede despertar curiosidad; en una
+interfaz de trabajo suele costar errores, porque dos usuarios pueden
+entender distinto un mismo ícono sin texto. El medio también condiciona la
+lectura: lo que se ve de pasada, como una valla, debe entenderse al primer
+vistazo; lo que se lee con calma, como una revista, admite más detalle. En
+interfaces, la misma diferencia separa el teléfono móvil en movimiento de una
+pantalla de escritorio.
+
+
+\section{Caso ilustrativo}\label{sec:caso}
+
+Este caso es hipotético y no incluye datos medidos. Supóngase la pantalla de
+pago de una tienda en línea. El costo
+de envío aparece bajo el total, en gris claro y letra pequeña. Las etiquetas de
+los campos están más cerca del campo anterior que del propio. Los botones
+«Pagar» y «Cancelar» tienen el mismo color y tamaño. Al agregar el envío, el
+total cambia de cifra sin ninguna señal. Cada problema se asocia con un
+concepto y una decisión:
+
+\begin{itemize}
+  \item \textbf{Envío en gris claro y letra pequeña:} queda cerca del umbral
+    mínimo y oculta información que el usuario necesita. Decisión: mostrar el
+    costo total desde el inicio, con una relación de contraste de al menos
+    4,5:1 para texto normal (nivel AA de las Web Content Accessibility
+    Guidelines, WCAG) \cite{wcag22}.
+  \item \textbf{Etiquetas lejos de su campo:} por proximidad, el usuario
+    asocia cada etiqueta con el campo equivocado. Decisión: acercar cada
+    etiqueta a su campo y separar más los grupos.
+  \item \textbf{Botones idénticos:} por semejanza parecen equivalentes, y
+    ninguno actúa como figura. Decisión: un botón primario relleno para pagar
+    y uno secundario de contorno para cancelar.
+  \item \textbf{Cambio de total inadvertido:} una variación pequeña sobre una
+    cifra grande queda bajo el umbral diferencial. Decisión: mostrar el
+    desglose y marcar el cambio un instante.
+\end{itemize}
+
+El ejemplo no afirma cuánto mejoraría ninguna métrica. Eso solo lo puede
+establecer una prueba con usuarios reales, incluidos quienes no conocen la
+tienda.
+
+
+\section{Criterios y buenas prácticas}
+
+Cada criterio responde a un concepto de la sección~\ref{sec:fundamentos}
+(Tabla~\ref{tab:criterios}).
+
+\begin{table}[!htbp]
+\small
+\caption{Criterios de diseño derivados de la percepción}\label{tab:criterios}
+\begin{tabulary}{\linewidth}{@{}P l E@{}}
+\toprule
+Decisión & Fundamento & Criterio \\
+\midrule
+Que se detecte
+  & Umbral absoluto mínimo.
+  & Tamaño, contraste y duración suficientes; contraste mínimo según las pautas
+    de accesibilidad \cite{wcag22}. \\
+No exceder
+  & Umbral absoluto máximo.
+  & Evitar brillos, sonidos y animaciones excesivos. \\
+Que el cambio se note
+  & Umbral diferencial.
+  & Marcar los cambios pequeños sobre valores grandes y mostrar el desglose. \\
+Destacar lo principal
+  & Figura y fondo.
+  & Un solo elemento primario por pantalla, con contraste claro; el resto, como
+    fondo. \\
+Agrupar bien
+  & Proximidad y semejanza.
+  & Cada etiqueta junto a su elemento; mismo estilo para la misma función. \\
+Evitar ambigüedad
+  & Interpretación.
+  & Íconos con texto cuando el significado no sea evidente; probar con usuarios
+    nuevos. \\
+Adaptar al medio
+  & Contexto y soporte.
+  & Considerar el dispositivo y la situación de uso. \\
+Información obligatoria
+  & Umbral mínimo y ética.
+  & Presentarla con la misma legibilidad que el resto. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Una limitación a tener en cuenta es que el material proviene del marketing y
+sus ejemplos son publicitarios; trasladarlos a interfaces es una inferencia
+de este documento. Los principios de la Gestalt son descripciones de
+tendencias, no leyes estrictas, la ley de Weber se cumple de forma
+aproximada, y la defensa perceptual y el efecto de las tareas incompletas son
+temas discutidos. La decisión final se valida con usuarios reales.
+
+Errores comunes que conviene evitar:
+
+\begin{itemize}
+  \item Suponer que el usuario percibe lo mismo que el diseñador.
+  \item Poner información necesaria bajo el umbral de detección, con letra
+    pequeña o bajo contraste.
+  \item Estilizar igual acciones de distinto peso, como pagar y cancelar.
+  \item Separar una etiqueta de su campo más de lo que la separa del vecino.
+  \item Dejar íconos ambiguos sin texto ni prueba con usuarios.
+  \item Diseñar solo para quien ya conoce el producto.
+\end{itemize}
+
+% Bibliografía
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt}
+\small
+
+\bibitem{gibson1979}
+Gibson, J. J. (1979). \textit{The Ecological Approach to Visual Perception}.
+Houghton Mifflin.
+
+\bibitem{johnson2020}
+Johnson, J. (2020). \textit{Designing with the Mind in Mind: Simple Guide to
+Understanding User Interface Design Guidelines} (3.ª ed.). Morgan Kaufmann.
+
+\bibitem{neisser1976}
+Neisser, U. (1976). \textit{Cognition and Reality: Principles and Implications
+of Cognitive Psychology}. W. H. Freeman.
+
+\bibitem{material}
+Universidad Mayor de San Simón. (s.~f.). \textit{La percepción} [Material de
+cátedra].
+
+\bibitem{wcag22}
+World Wide Web Consortium (W3C). (2023). \textit{Web Content Accessibility
+Guidelines (WCAG) 2.2}. \url{https://www.w3.org/TR/WCAG22/}
+
+\end{thebibliography}
+
+\end{document}
