@@ -1,0 +1,389 @@
+% Tema 9: Usabilidad: atributos, métricas y heurísticas
+
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+% Paquetes
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs, tabulary, tabularx, array, enumitem, ragged2e, caption}
+\usepackage{float}
+
+% Colores
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0F2C59}
+
+% Datos
+\newcommand{\autor}{Juan David Gutiérrez Lucero}
+\newcommand{\githuburl}{https://github.com/Jaodeivid}
+\newcommand{\fecha}{2026}
+
+% Enlaces
+\usepackage[colorlinks=true, urlcolor=ink, linkcolor=ink, citecolor=ink,
+  pdftitle={Usabilidad: atributos, métricas y heurísticas},
+  pdfauthor={\autor}]{hyperref}
+\urlstyle{same}
+
+% Formato
+\linespread{1.08}
+\AtBeginDocument{\color{ink}\RaggedRight\arrayrulecolor{accent}}
+\setkomafont{section}{\color{accent}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{accent}\sffamily\bfseries\large}
+
+% Tablas
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+% Columnas
+\newcolumntype{F}{>{\bfseries}l}
+\newcolumntype{E}{>{\raggedright\arraybackslash}L}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\captionsetup{font={small,sf}, labelfont=bf, labelsep=period,
+  justification=raggedright, singlelinecheck=false, skip=6pt, position=above}
+
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{topsep=3pt}
+\setlist[enumerate]{topsep=3pt}
+
+\begin{document}
+
+% Encabezado
+\begin{flushleft}
+  {\sffamily\bfseries\LARGE Usabilidad: atributos, métricas y heurísticas\par}
+  \vspace{3pt}
+  {\sffamily\large Fundamentos y criterios de diseño y evaluación de
+    interfaces\par}
+  \vspace{8pt}
+  {\small\textbf{\autor} \quad\textperiodcentered\quad \fecha
+    \quad\textperiodcentered\quad
+    \href{\githuburl}{\nolinkurl{github.com/Jaodeivid}}\par}
+  \vspace{2pt}
+  {\small\itshape Síntesis académica de la materia de IHC (UMSS)\par}
+  \vspace{4pt}
+  {\color{accent}\rule{\linewidth}{0.4pt}}
+\end{flushleft}
+
+
+\section*{Resumen}
+
+Este documento sintetiza qué es la usabilidad, cómo se mide y cómo se mejora.
+Relaciona tres conceptos: el atributo que se busca, la métrica que lo comprueba
+y la heurística que orienta el diseño. Se basa en el material de cátedra de
+Interacción Humano-Computadora (IHC) de la Universidad Mayor de San Simón
+(UMSS) \cite{flores} y en la bibliografía citada al final. El caso de la
+sección~\ref{sec:caso} es ilustrativo y usa las cifras supuestas de un
+ejercicio de clase.
+
+
+\section{Contexto y problema}
+
+Un vaso, una silla o un teléfono resuelven necesidades cotidianas. Su diseño
+debe adaptarse a las personas y no al revés. Con el software ocurre lo mismo:
+no basta con que tenga una función si quien la necesita no logra usarla.
+
+El material de cátedra parte de una situación: una persona con hambre en una
+ciudad que no
+conoce. Con Google Maps debe buscar una cafetería y la ruta a pie, comparar con
+el transporte público y desviarse a propósito para observar la respuesta. La
+mayoría puede hacerlo sin capacitación.
+
+Los mapas tradicionales mostraban calles como líneas y colores, sin referencias
+de cómo era el lugar. Google Maps busca dar certidumbre en tiempo real, tanto
+en zonas conocidas como desconocidas, y convierte la cartografía en una guía
+que acompaña al usuario en movimiento. La actividad permite reconocer cuatro
+cualidades:
+
+\begin{itemize}
+  \item \textbf{Facilidad de aprendizaje:} se identifican pronto los íconos de
+    auto, moto o peatón.
+  \item \textbf{Eficiencia:} la cafetería se encuentra en pocos pasos.
+  \item \textbf{Tolerancia a errores:} tras un desvío, la ruta se recalcula sin
+    mensajes de error.
+  \item \textbf{Carga cognitiva baja:} la guía paso a paso evita memorizar el
+    recorrido.
+\end{itemize}
+
+El problema de diseño es lograr ese resultado de forma intencional y poder
+demostrarlo con evidencia.
+
+
+\section{Fundamentos técnicos}
+
+\subsection{Qué es la usabilidad}
+
+Según la norma ISO 9241-11, de la Organización Internacional de Normalización
+(ISO), la usabilidad es el grado en que usuarios específicos pueden usar un
+producto para lograr metas específicas con eficacia (llamada efectividad en la
+traducción de 1998), eficiencia y satisfacción en un contexto de uso específico
+\cite{iso1998}. La versión vigente, de 2018, extiende la definición a sistemas
+y servicios \cite{iso2018}. El material de cátedra usa además una definición
+centrada en el
+software: la capacidad de ser comprendido, aprendido, usado y resultar
+atractivo \cite{flores}. Coincide con la de la norma ISO/IEC 9126-1 (2001),
+publicada por la ISO y la Comisión Electrotécnica Internacional (IEC)
+\cite{iso2001}, norma que luego fue reemplazada por ISO/IEC 25010
+\cite{iso2011}.
+
+Un producto es usable para su audiencia objetivo, no necesariamente para toda
+la población. Un editor de código con atajos y autocompletado puede ser muy
+usable para programar y poco adecuado para un administrativo que solo quiere
+redactar una carta, tarea que resuelve mejor un procesador de textos.
+
+Las cuatro cualidades observadas en Maps no son la división de la norma.
+Coinciden en parte con otra clasificación, la de Nielsen, que incluye facilidad
+de aprendizaje, eficiencia, facilidad de recordar, errores y satisfacción
+\cite{nielsen1993}.
+
+\subsection{Atributos: qué se quiere lograr}
+
+Un atributo es una cualidad que se quiere para el producto y funciona como
+objetivo de alto nivel. La norma considera tres
+(Tabla~\ref{tab:atributos}); los ejemplos usan el sistema de inscripción
+universitaria WebSIS como escenario.
+
+\begin{table}[H]
+\small
+\caption{Atributos de usabilidad}\label{tab:atributos}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Atributo & Pregunta & Ejemplo en una inscripción \\
+\midrule
+Eficacia
+  & ¿Logró el objetivo con éxito y precisión?
+  & Inscribe las cinco materias previstas, sin grupos equivocados. \\
+Eficiencia
+  & ¿Cuánto tiempo, clics y esfuerzo mental gastó?
+  & Termina en 3 minutos y 6 clics, sin buscar códigos en otro archivo. \\
+Satisfacción
+  & ¿Cómo percibió la experiencia?
+  & Queda seguro de que su horario se guardó. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Eficacia y eficiencia son independientes: alguien puede llegar a la meta
+después de muchas vueltas. En Maps, hay eficacia si se llega a la cafetería,
+eficiencia si se logra con poco esfuerzo y satisfacción si el recorrido no
+genera frustración.
+
+\subsection{Contexto de uso}
+
+La usabilidad no es una propiedad fija: depende del usuario, la tarea y el
+entorno. La Tabla~\ref{tab:contexto} muestra una misma aplicación en dos
+situaciones.
+
+\begin{table}[H]
+\small
+\caption{La misma aplicación en dos contextos}\label{tab:contexto}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Aspecto & Contexto favorable & Contexto adverso \\
+\midrule
+Usuario & Un joven que camina. & Un repartidor en motocicleta. \\
+Tarea & Buscar un restaurante y leer opiniones. & Reportar que está cerca. \\
+Entorno
+  & Día soleado, con tiempo para escribir.
+  & Lluvia intensa, guantes y teléfono en el manubrio. \\
+Resultado
+  & La interfaz resulta cómoda.
+  & Un botón pequeño es casi imposible de pulsar. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+\subsection{Métricas: cuánto se logra}
+
+Una métrica es un valor numérico que mide el nivel de un atributo. El tiempo en
+la tarea, en segundos, se asocia con la eficiencia. La tasa de éxito se asocia
+con la eficacia y se expresa en porcentaje:
+
+\[
+  \textrm{Tasa de éxito} =
+  \frac{\textrm{usuarios que completan la tarea}}
+       {\textrm{usuarios que la intentan}} \times 100
+\]
+
+La satisfacción es subjetiva, pero puede cuantificarse con cuestionarios como
+la System Usability Scale (SUS), que entrega una puntuación de 0 a 100, no un
+porcentaje \cite{brooke1996}. También conviene registrar los errores críticos,
+que son los que impiden lograr el objetivo.
+
+\subsection{Heurísticas: cómo se diseña}
+
+Una heurística es un principio general de diseño basado en la experiencia de
+expertos. Sirve como guía al diseñar y como lista de verificación al evaluar.
+Entre las diez de Nielsen \cite{nielsen1994}, el material de cátedra destaca
+dos:
+
+\begin{itemize}
+  \item \textbf{Visibilidad del estado del sistema:} mantener informado al
+    usuario, en un tiempo razonable y con señales claras.
+  \item \textbf{Prevención de errores:} diseñar para que sea difícil
+    equivocarse.
+\end{itemize}
+
+Prevenir no es lo mismo que tolerar: la tolerancia permite además recuperarse,
+como cuando Maps recalcula la ruta.
+
+La visibilidad se observa cuando Juan conduce hacia una entrevista de trabajo
+por una ciudad congestionada. Un punto azul con flecha indica dónde está y
+hacia dónde apunta el auto. La barra inferior muestra la hora de llegada
+(14:15), los minutos restantes (18) y la distancia (12~km). El color de la ruta
+pasa de azul a naranja o rojo según el tráfico. Juan no necesita preguntar ni
+adivinar.
+
+La Tabla~\ref{tab:relacion} resume la relación entre los tres conceptos.
+
+\begin{table}[H]
+\small
+\caption{Atributo, métrica y heurística}\label{tab:relacion}
+\begin{tabularx}{\linewidth}{@{}F l Y Y@{}}
+\toprule
+Concepto & Responde & Función & Ejemplo \\
+\midrule
+Atributo & Qué & Fija el objetivo. & Eficiencia. \\
+Métrica & Cuánto & Comprueba si se alcanza. & Tiempo en la tarea. \\
+Heurística & Cómo & Orienta la mejora. & Visibilidad del estado. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Caso ilustrativo}\label{sec:caso}
+
+El ejercicio de clase plantea que 10 usuarios intentan descargar el mapa del
+centro de una ciudad. Las cifras son un supuesto didáctico, no mediciones. El
+análisis sigue cinco pasos.
+
+\begin{enumerate}
+  \item \textbf{Definir el contexto:} usuarios de la aplicación que necesitan
+    el mapa sin conexión, desde su teléfono.
+  \item \textbf{Elegir atributo y métrica:} eficacia, medida con la tasa de
+    éxito y los errores críticos.
+  \item \textbf{Observar:} siete usuarios entran al menú de su perfil, eligen
+    el área y descargan. Dos buscan en la configuración del teléfono, vuelven,
+    se frustran y abandonan. Uno guarda el lugar en favoritos creyendo que lo
+    descargó: es un error crítico.
+  \item \textbf{Interpretar:} la tasa de éxito es del 70\,\% y el 30\,\% falla.
+    En esta muestra la mayoría completa la tarea, pero el fallo indica un
+    problema de usabilidad.
+  \item \textbf{Rediseñar:} aplicar las heurísticas a cada fallo observado.
+\end{enumerate}
+
+Las propuestas del último paso son hipótesis que una nueva prueba debe
+confirmar:
+
+\begin{itemize}
+  \item \textbf{Opción difícil de encontrar:} mostrar «Descargar mapa» al
+    consultar una zona (visibilidad de la opción).
+  \item \textbf{Favoritos confundido con descarga:} separar ambas acciones y
+    rotular cada una con texto (prevención de errores).
+  \item \textbf{Resultado incierto:} mostrar el progreso y, al terminar, el
+    aviso «Disponible sin conexión» (visibilidad del estado del sistema).
+\end{itemize}
+
+El material de cátedra propone alcanzar un 95\,\% de éxito. Con 10 usuarios
+solo se puede
+obtener 90\,\% o 100\,\%; para observar exactamente 95\,\% harían falta, por
+ejemplo, 19 éxitos de 20. Además, una muestra pequeña es incierta: con 7 éxitos
+de 10, el intervalo de confianza de Wilson al 95\,\% va aproximadamente del
+40\,\% al 89\,\% \cite{sauro2016}.
+
+
+\section{Criterios y buenas prácticas}
+
+Mejorar un atributo puede afectar a otro
+(Tabla~\ref{tab:criterios}).
+
+\begin{table}[H]
+\small
+\caption{Tensiones de diseño y criterio de decisión}\label{tab:criterios}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Tensión & Riesgo & Criterio \\
+\midrule
+Rapidez y prevención
+  & Las confirmaciones frecuentes frenan la tarea.
+  & Confirmar solo acciones costosas o difíciles de deshacer. \\
+Aprendizaje y eficiencia
+  & La guía para novatos estorba a expertos.
+  & Ofrecer atajos opcionales. \\
+Información y sencillez
+  & Demasiados datos distraen en movimiento.
+  & Mostrar lo que la tarea actual requiere. \\
+Desempeño y percepción
+  & Completar la tarea no implica quedar conforme.
+  & Medir desempeño y satisfacción. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Una limitación a tener en cuenta es que las heurísticas no sustituyen las
+pruebas con usuarios, y los resultados de una prueba solo valen para el
+contexto y el tipo de usuario evaluados.
+
+Errores comunes que conviene evitar:
+
+\begin{itemize}
+  \item Declarar usable un producto sin definir para quién y en qué situación.
+  \item Confundir eficacia con eficiencia.
+  \item Presentar una heurística como si fuera una medición.
+  \item Comparar porcentajes sin indicar cuántas personas participaron.
+  \item Probar solo en condiciones cómodas o solo con el equipo de diseño.
+\end{itemize}
+
+% Bibliografía
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small
+
+\bibitem{brooke1996}
+Brooke, J. (1996). SUS: A quick and dirty usability scale. En P. W. Jordan,
+B. Thomas, B. A. Weerdmeester y I. L. McClelland (Eds.), \textit{Usability
+Evaluation in Industry} (pp. 189--194). Taylor \& Francis.
+
+\bibitem{flores}
+Flores Villarroel, C. J. (2026). \textit{Usabilidad} [Material de cátedra].
+Universidad Mayor de San Simón.
+
+\bibitem{iso1998}
+International Organization for Standardization. (1998). \textit{ISO 9241-11:
+Ergonomic Requirements for Office Work with Visual Display Terminals (VDTs),
+Part 11: Guidance on Usability}. ISO.
+
+\bibitem{iso2001}
+International Organization for Standardization. (2001). \textit{ISO/IEC 9126-1:
+Software Engineering, Product Quality, Part 1: Quality Model}. ISO.
+
+\bibitem{iso2011}
+International Organization for Standardization. (2011). \textit{ISO/IEC 25010:
+Systems and Software Engineering, Systems and Software Quality Requirements
+and Evaluation (SQuaRE), System and Software Quality Models}. ISO.
+
+\bibitem{iso2018}
+International Organization for Standardization. (2018). \textit{ISO 9241-11:
+Ergonomics of Human-System Interaction, Part 11: Usability: Definitions and
+Concepts}. ISO.
+
+\bibitem{nielsen1993}
+Nielsen, J. (1993). \textit{Usability Engineering}. Academic Press.
+
+\bibitem{nielsen1994}
+Nielsen, J. (1994). Heuristic evaluation. En J. Nielsen y R. L. Mack (Eds.),
+\textit{Usability Inspection Methods} (pp. 25--62). John Wiley \& Sons.
+
+\bibitem{sauro2016}
+Sauro, J. y Lewis, J. R. (2016). \textit{Quantifying the User Experience:
+Practical Statistics for User Research} (2.ª ed.). Morgan Kaufmann.
+
+\end{thebibliography}
+
+\end{document}
