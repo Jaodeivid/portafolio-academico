@@ -1,0 +1,518 @@
+% Tema 10: Evaluación de la usabilidad: modelo de medición y
+% evaluación heurística
+
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+% Paquetes
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs, tabulary, tabularx, array, enumitem, ragged2e, caption}
+\usepackage{float}
+
+% Colores
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0F2C59}
+
+% Datos
+\newcommand{\autor}{Juan David Gutiérrez Lucero}
+\newcommand{\githuburl}{https://github.com/Jaodeivid}
+\newcommand{\fecha}{2026}
+
+% Enlaces
+\usepackage[colorlinks=true, urlcolor=ink, linkcolor=ink, citecolor=ink,
+  pdftitle={Evaluación de la usabilidad: modelo de medición y evaluación
+    heurística},
+  pdfauthor={\autor}]{hyperref}
+\urlstyle{same}
+
+% Formato
+\linespread{1.08}
+\AtBeginDocument{\color{ink}\RaggedRight\arrayrulecolor{accent}}
+\setkomafont{section}{\color{accent}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{accent}\sffamily\bfseries\large}
+
+% Tablas
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+% Columnas
+\newcolumntype{F}{>{\bfseries}l}
+\newcolumntype{E}{>{\raggedright\arraybackslash}L}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\captionsetup{font={small,sf}, labelfont=bf, labelsep=period,
+  justification=raggedright, singlelinecheck=false, skip=6pt, position=above}
+
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{topsep=3pt}
+\setlist[enumerate]{topsep=3pt}
+
+\begin{document}
+
+% Encabezado
+\begin{flushleft}
+  {\sffamily\bfseries\LARGE Evaluación de la usabilidad: modelo de medición
+    y evaluación heurística\par}
+  \vspace{3pt}
+  {\sffamily\large Procedimientos y criterios de evaluación de
+    interfaces\par}
+  \vspace{8pt}
+  {\small\textbf{\autor} \quad\textperiodcentered\quad \fecha
+    \quad\textperiodcentered\quad
+    \href{\githuburl}{\nolinkurl{github.com/Jaodeivid}}\par}
+  \vspace{2pt}
+  {\small\itshape Síntesis académica de la materia de IHC (UMSS)\par}
+  \vspace{4pt}
+  {\color{accent}\rule{\linewidth}{0.4pt}}
+\end{flushleft}
+
+\section*{Resumen}
+
+Este documento sintetiza cómo se evalúa la usabilidad de una interfaz en
+Interacción Humano-Computadora (IHC). Describe el modelo que enlaza atributo,
+métrica e indicador, los tipos y métodos de evaluación, y el procedimiento de
+la evaluación heurística con sus puntos de corte. Se basa en el material de
+cátedra de IHC de la Universidad Mayor de San Simón (UMSS) \cite{flores} y en
+la bibliografía citada al final. El caso de la sección~\ref{sec:caso} es un
+ejemplo hipotético con las cifras de un ejercicio de clase.
+
+\section{Contexto y problema}
+
+La aceptación de un producto de software depende de las características que
+cada usuario considera importantes: rendimiento, seguridad, soporte técnico o
+usabilidad. La calidad influye en el éxito del producto, por eso los
+desarrolladores necesitan medirla. Para ello hay que saber qué medir y cómo.
+
+En la Web y en los dispositivos móviles el problema se complica. Según
+Rosenfeld, citado en el material de cátedra \cite{flores}, la usabilidad web
+enfrenta perfiles de usuario difíciles de definir, configuraciones de hardware
+y ancho de banda muy distintas, expectativas difíciles de satisfacer y un
+mercado que cambia sin dar tiempo a un análisis amplio. Además, quien no
+encuentra sencillez en un sitio suele buscar otro. En el móvil se suman las
+restricciones del hardware y las variables del contexto de uso que afectan la
+experiencia.
+
+Involucrar al usuario en el desarrollo ayuda, pero no resuelve todo: quedan
+variables no controladas, como el contexto de uso, el estado emocional o la
+familiaridad con la tecnología. Por eso se favorece la usabilidad al combinar
+diseño centrado en el usuario, pruebas sistemáticas y metodologías ágiles.
+
+Evaluar no sirve para demostrar que un producto es bueno, sino para mejorarlo.
+Una cultura de evaluación suele traducirse en mejores procesos y productos y en
+fallas corregidas a tiempo, lo que reduce costos y riesgos. El problema es
+definir qué medir, con qué instrumento y con qué meta, de modo que el
+resultado se pueda justificar.
+
+\section{Modelo y procedimiento de evaluación}
+
+\subsection{Calidad, usabilidad y evaluación}
+
+La calidad del software es el grado en que un producto cumple las expectativas
+y los requisitos de sus usuarios. Abarca funcionalidad, fiabilidad,
+usabilidad, rendimiento, mantenibilidad y seguridad \cite{flores}. La
+usabilidad indica con qué facilidad una persona usa un producto o servicio. La
+norma ISO 9241-11, de la Organización Internacional de Normalización (ISO), la
+vincula con eficacia, eficiencia y satisfacción en un contexto de uso
+específico \cite{iso2018}.
+
+El material de cátedra, a partir de Venkatesh et al. (2002), distingue dos
+elementos de la usabilidad \cite{flores}. La facilidad de uso percibida es el
+esfuerzo, el tiempo y la complejidad que el usuario cree necesarios para usar
+el sistema. La utilidad percibida es la calidad de rendimiento, como precisión
+y confiabilidad, que el usuario cree obtener de la tecnología. Ambos son
+constructos del Modelo de Aceptación de Tecnología (TAM, por
+\textit{Technology Acceptance Model}) \cite{davis1989}. Son percepciones, no
+mediciones de desempeño.
+
+En un ejemplo hipotético con el sistema de inscripción universitaria WebSIS,
+un estudiante percibe utilidad porque se inscribe sin ir a la facultad, pero
+su facilidad de uso percibida baja si debe adivinar códigos o recorrer menús
+poco intuitivos.
+
+Evaluar es un proceso sistemático, continuo e integrador: recolecta y analiza
+información para juzgar si lo evaluado se adecua a un criterio de referencia,
+como base para decidir \cite{flores}. La evaluación de la usabilidad aplica
+ese proceso para establecer una medida confiable de la facilidad con que los
+usuarios interactúan con un sistema. Mayhew la describe como un estudio
+empírico, con evidencia verificable obtenida por observación y
+experimentación, hecho con usuarios reales para dar retroalimentación durante
+el desarrollo \cite{mayhew1999}.
+
+\subsection{Atributo, métrica e indicador}
+
+Un modelo de evaluación se compone de atributos, métricas e indicadores
+\cite{alva2005, flores}. Ninguno se elige al azar: cada uno se deduce del
+contexto real del problema, en ese orden.
+
+\textbf{Atributo.} Es un elemento práctico y claro que cualifica o cuantifica
+las métricas, preferiblemente de forma cuantitativa para facilitar su análisis
+estadístico \cite{alva2005}. Se deduce del contexto de uso: quién es el
+usuario, qué tarea crítica realiza y qué restricciones físicas o ambientales
+enfrenta. El material de cátedra adopta los cinco atributos de Nielsen
+\cite{nielsen1993}:
+
+\begin{itemize}
+  \item \textbf{Facilidad de aprendizaje:} qué tan fácil es realizar tareas
+    básicas la primera vez.
+  \item \textbf{Eficiencia:} qué tan rápido se realizan las tareas una vez
+    aprendido el diseño.
+  \item \textbf{Memorabilidad:} qué tan fácil es recuperar la destreza tras un
+    periodo sin usar el sistema.
+  \item \textbf{Tolerancia a errores:} cuántos errores se cometen, qué tan
+    graves son y qué tan fácil es recuperarse.
+  \item \textbf{Satisfacción:} qué tan agradable y cómodo resulta el diseño.
+\end{itemize}
+
+ISO 9241-11 aporta además la eficacia \cite{iso2018}. En este documento, la
+eficacia indica si el usuario logró lo que debía, correctamente y sin errores
+graves, sin importar cuánto tardó. La eficiencia significa rapidez y pocos
+pasos en una tarea ya aprendida, que es lo que miden los ejemplos del material
+de cátedra.
+
+\textbf{Métrica.} Muestra el comportamiento del usuario al interactuar con la
+interfaz. Se deduce del atributo, al preguntar cómo se manifiesta al usar la
+pantalla, y se registra con un instrumento: cronómetro, contador de eventos,
+grabación de pantalla o cuestionario. La Tabla~\ref{tab:atributos} reúne las
+métricas que el material de cátedra propone para cuatro atributos. Una de
+ellas es el cuestionario System Usability Scale (SUS), cuyo resultado va de 0
+a 100 puntos \cite{brooke1996}.
+
+\begin{table}[H]
+\small
+\caption{Atributos y métricas con que se miden}\label{tab:atributos}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Atributo & Se manifiesta en & Métrica \\
+\midrule
+Eficiencia & Tiempo o esfuerzo físico & Segundos por tarea; número de clics o toques. \\
+Eficacia & Logro o precisión & Tasa de éxito (\,\%); cantidad de errores. \\
+Tolerancia a errores & Datos conservados o recuperación & Integridad de datos conservados (\,\%); tiempo de recuperación ante fallos. \\
+Satisfacción & Percepción subjetiva & Puntaje en escala Likert de 1 a 5; cuestionario SUS. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+\textbf{Indicador.} Es la meta numérica sobre la métrica elegida, que permite
+valorar el resultado medido. No es un número arbitrario: se fija a partir de
+tres fuentes. Las cifras siguientes son ejemplos hipotéticos.
+
+\begin{itemize}
+  \item \textbf{Línea base del sistema actual:} si comprar un boleto en
+    ventanilla toma 45~s, la aplicación debería superarlo, por ejemplo con
+    15~s o menos.
+  \item \textbf{Restricciones del entorno:} si un médico dispone de 15 minutos
+    por consulta, completar una receta no debería tomarle más de 40~s.
+  \item \textbf{Estándares o seguridad crítica:} en procesos médicos o de pago
+    suele exigirse margen de error cero, como 100\,\% de datos conservados y
+    ningún cobro duplicado; en satisfacción, promedios de 4,5 sobre 5 o más.
+\end{itemize}
+
+El indicador debe medirse en relación directa con el atributo; si se define
+aparte, se termina midiendo otra cosa. Para la tolerancia a errores ante un
+corte de red al llenar una receta, el indicador se calcula así:
+
+\[
+  \textrm{Integridad de datos} =
+  \frac{\textrm{campos intactos tras la falla}}
+       {\textrm{campos llenados antes de la falla}} \times 100
+\]
+
+En un ejemplo hipotético, si el médico llenó 10 campos y se pierden 2, el
+resultado es 80\,\% y la prueba no se aprueba: el criterio exige 100\,\% en
+todos los participantes. La Tabla~\ref{tab:modelo} resume los tres
+componentes.
+
+\begin{table}[H]
+\small
+\caption{Componentes del modelo de evaluación}\label{tab:modelo}
+\begin{tabulary}{\linewidth}{@{}F E E E@{}}
+\toprule
+Componente & Qué es & Se deduce de & Ejemplo hipotético (compra de un boleto) \\
+\midrule
+Atributo & Cualidad de la usabilidad que importa en un contexto. & Usuario, tarea crítica y restricciones del entorno. & Eficiencia. \\
+Métrica & Comportamiento observable que expresa el atributo. & El atributo y el instrumento de medición. & Tiempo total de transacción. \\
+Indicador & Meta numérica sobre la métrica. & Línea base, restricciones del entorno y estándares. & $\leq$~15~s. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+\subsection{Tipos y métodos de evaluación}
+
+Las evaluaciones admiten varias clasificaciones independientes. Por cómo se
+obtiene la medida, el material de cátedra distingue la evaluación automática
+(se calculan métricas al ejecutar la aplicación), la empírica (se prueba con
+usuarios reales), la formal (usa modelos y fórmulas) y la informal (se basa en
+reglas generales y en la experiencia de los evaluadores) \cite{flores}. Por
+cómo se organiza una prueba de usabilidad, distingue:
+
+\begin{itemize}
+  \item \textbf{Remotas y presenciales:} en las remotas, investigador y
+    participante están en lugares distintos y suelen usarse plataformas como
+    UXtweak; en las presenciales se observan el lenguaje corporal y las
+    expresiones faciales en tiempo real.
+  \item \textbf{Moderadas y no moderadas:} las moderadas exigen condiciones
+    controladas y un investigador que pregunta, asigna tareas y anota; las no
+    moderadas suelen apoyarse en herramientas en línea, con configuración
+    sencilla y respuesta rápida.
+  \item \textbf{Cualitativas y cuantitativas:} las cualitativas recogen
+    experiencias y emociones subjetivas, con más detalle pero más difíciles de
+    resumir; las cuantitativas recogen datos numéricos, como satisfacción,
+    tiempo o tasa de errores.
+\end{itemize}
+
+Las evaluaciones pueden ser manuales, como el test de guerrilla, pensar en voz
+alta o la evaluación heurística, o automatizadas. Herramientas como Google
+Lighthouse y axe DevTools se centran sobre todo en rendimiento y
+accesibilidad, no en la usabilidad en general. Los métodos de evaluación
+forman dos grupos (Tabla~\ref{tab:metodos}).
+
+\begin{table}[H]
+\small
+\caption{Métodos de inspección y métodos de prueba}\label{tab:metodos}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Aspecto & Métodos de inspección & Métodos de prueba \\
+\midrule
+Quién evalúa & Especialistas en usabilidad. & Usuarios representativos del sistema. \\
+Base & Análisis del diseño mediante un recorrido por el sistema. & Pruebas empíricas de uso. \\
+Métodos & Evaluación heurística, recorrido cognitivo, análisis de acciones, revisión de guías y reglas. & Pruebas en papel, pensar en voz alta, interacción constructiva, experimentos formales, técnicas de interrogación, ordenamiento de tarjetas. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Los cuatro métodos de inspección se distinguen así:
+
+\begin{itemize}
+  \item \textbf{Evaluación heurística:} explica cada problema de usabilidad
+    con referencia a principios establecidos.
+  \item \textbf{Recorrido cognitivo:} el especialista recorre un escenario de
+    tareas como lo haría un usuario típico.
+  \item \textbf{Análisis de acciones:} analiza cuantitativamente las acciones
+    para predecir el tiempo que requiere una tarea.
+  \item \textbf{Revisión de guías y reglas:} aplica guías de calidad para
+    comprobar que el diseño considera los principios de usabilidad.
+\end{itemize}
+
+\subsection{Evaluación heurística paso a paso}
+
+Un grupo de tres a cinco especialistas revisa una interfaz y la compara con
+principios de diseño establecidos, las diez heurísticas de Nielsen
+\cite{nielsen1994}. El método busca sobre todo hallar problemas de usabilidad,
+y los evaluadores aprenden al contrastar sus informes con los de otros. El
+material de cátedra plantea un procedimiento de cinco pasos \cite{flores}:
+
+\begin{enumerate}
+  \item \textbf{Preparación:} se indican a los evaluadores el rol y los
+    escenarios de uso, para que adopten la perspectiva adecuada. Conviene
+    recorrer el sitio o la aplicación al menos dos veces: la primera para
+    conocer el flujo y el alcance, la segunda para revisar elementos concretos
+    y ver cómo encajan.
+  \item \textbf{Inspección individual:} cada evaluador inspecciona por
+    separado, para que los demás no lo influyan. Desglosa cada principio en
+    puntos de evaluación.
+  \item \textbf{Calificación:} cada evaluador califica cada principio según
+    sus puntos y pondera la importancia de estos. Cada principio aporta entre
+    0 y 1, y los pesos de sus puntos suman 1 como máximo; con diez principios,
+    la nota va de 0 a 10.
+  \item \textbf{Reunión del grupo:} los evaluadores comparan sus informes y
+    complementan las observaciones de los demás.
+  \item \textbf{Recomendaciones:} el grupo elabora recomendaciones para
+    resolver los problemas encontrados.
+\end{enumerate}
+
+En un ejemplo hipotético, el principio «Control y libertad del usuario» se
+desglosa en cuatro puntos, cada uno con su peso:
+
+\begin{itemize}
+  \item ¿La respuesta del sistema es rápida y adecuada tras cada acción,
+    fallida o exitosa? (0,3)
+  \item ¿Se puede deshacer, retroceder, cancelar o cambiar acciones con
+    facilidad? (0,2)
+  \item ¿Hay mensajes de confirmación antes de una acción clave? (0,4)
+  \item ¿Se puede dar opinión fácilmente mediante un contacto o formulario?
+    (0,1)
+\end{itemize}
+
+Los pesos suman 1,0. El material de cátedra no detalla cómo pasar de los pesos
+al puntaje del principio; aquí se supone que cada punto cumplido aporta su
+peso. Si se cumplen el segundo y el tercero, el principio obtiene
+0,2 + 0,4 = 0,6. La Tabla~\ref{tab:principios} muestra los diez principios con
+los puntajes de un ejemplo hipotético.
+
+\begin{table}[H]
+\small
+\caption{Principios heurísticos y puntajes hipotéticos}\label{tab:principios}
+\begin{tabularx}{\linewidth}{@{}r Y r@{}}
+\toprule
+N.º & Principio & Puntaje \\
+\midrule
+1 & Visibilidad del estado del sistema & 0,5 \\
+2 & Relación entre el sistema y el mundo real & 0,8 \\
+3 & Control y libertad del usuario & 0,6 \\
+4 & Consistencia y estándares & 0,4 \\
+5 & Prevención de errores & 0,7 \\
+6 & Reconocimiento antes que recuerdo & 0,3 \\
+7 & Flexibilidad y eficiencia de uso & 0,8 \\
+8 & Estética y diseño minimalista & 0,5 \\
+9 & Ayudar a los usuarios a reconocer, diagnosticar y recuperarse de errores & 0,2 \\
+10 & Ayuda y documentación & 0,7 \\
+\midrule
+ & \textbf{Total} & \textbf{5,5} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Puntos de corte}
+
+El puntaje global permite clasificar el producto más allá del número
+(Tabla~\ref{tab:corte}). El material de cátedra repite los valores límite en
+rangos contiguos \cite{flores}. Aquí cada límite se asigna al rango superior,
+excepto 8,9, que se mantiene en «buen producto» porque el material pide «más
+de 8,9» para el rango excelente.
+
+\begin{table}[H]
+\small
+\caption{Puntos de corte sobre un total de 10}\label{tab:corte}
+\begin{tabularx}{\linewidth}{@{}F l Y@{}}
+\toprule
+Puntaje & Clasificación & Lectura \\
+\midrule
+Menos de 2,9 & Producto muy pobre & Dificultades muy importantes; probablemente no se complete un número significativo de tareas importantes. \\
+2,9 a menos de 4,9 & Producto pobre & Algunas dificultades; podrían no completarse algunas tareas importantes. \\
+4,9 a menos de 6,9 & Producto mejorable & Se completa la mayoría de las tareas importantes sin mayor dificultad, aunque la experiencia puede mejorar mucho. \\
+6,9 a 8,9 & Buen producto & Se completa la gran mayoría de las tareas importantes con relativa facilidad. \\
+Más de 8,9 & Excelente & Experiencia de usuario excelente; se pueden hacer todas las tareas importantes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Con los puntajes de la Tabla~\ref{tab:principios}, el total de 5,5 cae en
+«producto mejorable».
+
+\section{Caso ilustrativo}\label{sec:caso}
+
+El material de cátedra propone como ejercicio la compra de un boleto en una
+aplicación de Mi Tren Cochabamba \cite{flores}. Se trata de un ejemplo
+hipotético: las cifras son supuestos didácticos, no mediciones. El modelo se
+aplica en cuatro pasos.
+
+\begin{enumerate}
+  \item \textbf{Contexto:} una comerciante con prisa, en la estación San
+    Antonio, carga bolsas con una mano, está bajo el sol directo y el tren
+    está por partir. Debe comprar su boleto.
+  \item \textbf{Atributo:} en ese contexto, la cualidad crítica es la
+    eficiencia: hacerlo rápido y con pocos pasos. Para un turista que usa el
+    tren por primera vez, el atributo sería la facilidad de aprendizaje.
+  \item \textbf{Métricas:} el tiempo total de transacción, en segundos, desde
+    que se abre la aplicación hasta que el código de respuesta rápida (QR)
+    del boleto queda listo para escanear; la cantidad de toques con el pulgar
+    de una sola mano; y la tasa de toques erróneos, causados por el movimiento
+    o por el reflejo del sol.
+  \item \textbf{Indicador:} si la ventanilla física toma 45~s, la aplicación
+    debe superarlo, con una meta de 15~s o menos.
+\end{enumerate}
+
+El material de cátedra no fija metas numéricas para los toques ni para los
+toques erróneos. En una evaluación real se definirían a partir de la
+aplicación actual o de una prueba piloto, no se supondrían. Si el tiempo
+medido supera los 15~s, una evaluación heurística de la pantalla de compra
+ayudaría a ubicar las causas, por ejemplo con los principios de visibilidad
+del estado del sistema y de prevención de errores. Esa es una propuesta de
+análisis, no un resultado.
+
+\section{Criterios y buenas prácticas}
+
+Cada decisión de evaluación implica un compromiso
+(Tabla~\ref{tab:criterios}).
+
+\begin{table}[H]
+\small
+\caption{Decisiones de evaluación y sus compromisos}\label{tab:criterios}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Decisión & Primera opción & Segunda opción \\
+\midrule
+Inspección o prueba
+  & La inspección es más rápida y no requiere usuarios, pero depende de la experiencia de los evaluadores y no observa el uso real.
+  & La prueba muestra el comportamiento real, pero exige reclutar participantes y más tiempo. \\
+Datos cualitativos o cuantitativos
+  & Los cualitativos dan más detalle y son más difíciles de resumir.
+  & Los cuantitativos se analizan con facilidad, pero explican menos el porqué. \\
+Prueba moderada o no moderada
+  & La moderada permite observar y preguntar.
+  & La no moderada ofrece rapidez y menor costo de configuración. \\
+Meta estricta o laxa
+  & Un indicador demasiado estricto rechaza productos aceptables.
+  & Un indicador laxo no detecta problemas. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Por lo anterior, la meta se fija desde una línea base y desde las
+restricciones del entorno.
+
+Una limitación a tener en cuenta es que el puntaje de la evaluación heurística
+depende del juicio de los evaluadores y de los pesos elegidos. Los puntos de
+corte son orientativos y no reemplazan una prueba con usuarios.
+
+Errores comunes que conviene evitar:
+
+\begin{itemize}
+  \item Elegir un atributo sin analizar el contexto de uso.
+  \item Definir un indicador desconectado del atributo y medir otra cosa.
+  \item Confundir atributo, métrica e indicador.
+  \item Evaluar para demostrar que el producto es bueno, no para mejorarlo.
+  \item Inspeccionar en grupo desde el inicio, de modo que los evaluadores se
+    influyan entre sí.
+\end{itemize}
+
+% Bibliografía
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small
+
+\bibitem{flores}
+Flores Villarroel, C. J. (2026). \textit{Interacción Humano-Computadora}
+[Material de cátedra]. Universidad Mayor de San Simón.
+
+\bibitem{alva2005}
+Alva, M. (2005). \textit{Metodología de medición y evaluación de la
+usabilidad en sitios web educativos} [Tesis doctoral]. Universidad de Oviedo.
+
+\bibitem{brooke1996}
+Brooke, J. (1996). SUS: A quick and dirty usability scale. En P. W. Jordan,
+B. Thomas, B. A. Weerdmeester y I. L. McClelland (Eds.), \textit{Usability
+Evaluation in Industry} (pp. 189--194). Taylor \& Francis.
+
+\bibitem{davis1989}
+Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user
+acceptance of information technology. \textit{MIS Quarterly}, \textit{13}(3),
+319--340.
+
+\bibitem{iso2018}
+International Organization for Standardization. (2018). \textit{ISO 9241-11:
+Ergonomics of Human-System Interaction, Part 11: Usability: Definitions and
+Concepts}. ISO.
+
+\bibitem{mayhew1999}
+Mayhew, D. J. (1999). \textit{The Usability Engineering Lifecycle: A
+Practitioner's Handbook for User Interface Design}. Morgan Kaufmann.
+
+\bibitem{nielsen1993}
+Nielsen, J. (1993). \textit{Usability Engineering}. Academic Press.
+
+\bibitem{nielsen1994}
+Nielsen, J. (1994). Heuristic evaluation. En J. Nielsen y R. L. Mack (Eds.),
+\textit{Usability Inspection Methods} (pp. 25--62). John Wiley \& Sons.
+
+\end{thebibliography}
+
+\end{document}
