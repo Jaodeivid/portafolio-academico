@@ -1,0 +1,430 @@
+% Tema 7: Factores humanos: memoria y carga cognitiva
+
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+% Paquetes
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs, tabulary, array, enumitem, ragged2e, caption}
+\usepackage{float}
+
+% Colores
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0F2C59}
+
+% Datos
+\newcommand{\autor}{Juan David Gutiérrez Lucero}
+\newcommand{\githuburl}{https://github.com/Jaodeivid}
+\newcommand{\fecha}{2026}
+
+% Enlaces
+\usepackage[colorlinks=true, urlcolor=ink, linkcolor=ink, citecolor=ink,
+  pdftitle={Factores humanos: memoria y carga cognitiva},
+  pdfauthor={\autor}]{hyperref}
+\urlstyle{same}
+
+% Formato
+\linespread{1.08}
+\AtBeginDocument{\color{ink}\RaggedRight\arrayrulecolor{accent}}
+\setkomafont{section}{\color{accent}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{accent}\sffamily\bfseries\large}
+
+% Tablas
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+% Columnas
+\newcolumntype{F}{>{\bfseries}l}
+\newcolumntype{P}{>{\bfseries}L}
+\newcolumntype{E}{>{\raggedright\arraybackslash}L}
+
+\captionsetup{font={small,sf}, labelfont=bf, labelsep=period,
+  justification=raggedright, singlelinecheck=false, skip=6pt, position=above}
+
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{16pt plus 2pt minus 4pt}
+
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{topsep=3pt}
+\setlist[enumerate]{topsep=3pt}
+
+\begin{document}
+
+% Encabezado
+\begin{flushleft}
+  {\sffamily\bfseries\LARGE Factores humanos: memoria y carga cognitiva\par}
+  \vspace{3pt}
+  {\sffamily\large Fundamentos y criterios de diseño de interfaces que reducen
+    el esfuerzo de memoria\par}
+  \vspace{8pt}
+  {\small\textbf{\autor} \quad\textperiodcentered\quad \fecha
+    \quad\textperiodcentered\quad
+    \href{\githuburl}{\nolinkurl{github.com/Jaodeivid}}\par}
+  \vspace{2pt}
+  {\small\itshape Síntesis académica de la materia de IHC (UMSS)\par}
+  \vspace{4pt}
+  {\color{accent}\rule{\linewidth}{0.4pt}}
+\end{flushleft}
+
+
+\section*{Resumen}
+
+Este documento sintetiza cómo los límites de la memoria condicionan el diseño de
+interfaces: por qué reconocer cuesta menos que recordar, cómo se procesa la
+información y qué estrategias reducen la carga cognitiva. Se basa en el
+material de cátedra de Interacción Humano-Computadora (IHC) de la Universidad
+Mayor de San Simón (UMSS) \cite{flores} y en la bibliografía citada al final.
+El caso de la sección~\ref{sec:caso} es un ejemplo hipotético de elaboración
+propia.
+
+
+\section{Contexto y problema}
+
+Usar un sistema exige retener cosas: qué se buscaba, en qué paso se está, qué
+significa un ícono o qué dato pedía la pantalla anterior. La capacidad para
+hacerlo es limitada. Cuando la interfaz deja ese trabajo al usuario, aumentan
+los errores, las consultas repetidas y el abandono. Las distracciones y las
+dudas también consumen atención \cite{krug2014}.
+
+La usabilidad puede describirse como la facilidad con la que se aprende a usar
+y manejar un objeto \cite{flores}. Para evaluarla, Jakob Nielsen propuso diez
+heurísticas, es decir, criterios generales para revisar una interfaz
+\cite{nielsen1994}. Una de ellas es \emph{reconocer en lugar de recordar}:
+minimizar la carga de memoria del usuario mostrando los objetos, las acciones
+y las opciones que necesita.
+
+El problema de diseño es decidir qué información debe estar a la vista, cuál
+puede guardar el sistema y cuál puede esperar a que el usuario la pida.
+Mostrar todo tampoco sirve, porque cada elemento visible hay que procesarlo.
+
+
+\section{Fundamentos técnicos}\label{sec:fundamentos}
+
+\subsection{Reconocer y recordar}
+
+Reconocer es identificar algo que se tiene delante. Recordar es recuperarlo de
+la memoria con pocas ayudas o ninguna. El reconocimiento suele ser más fácil
+porque la propia opción visible funciona como pista
+(Tabla~\ref{tab:reconocer}).
+
+\begin{table}[H]
+\small
+\caption{Reconocer frente a recordar}\label{tab:reconocer}
+\begin{tabulary}{\linewidth}{@{}F E E@{}}
+\toprule
+Aspecto & Reconocer & Recordar \\
+\midrule
+Pistas disponibles & La opción está a la vista. & Pocas o ninguna. \\
+Esfuerzo & Suele ser bajo. & Suele ser mayor. \\
+En una interfaz
+  & Elegir de un menú o una lista de sugerencias.
+  & Escribir un comando o un código de memoria. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Para favorecer el reconocimiento se usan elementos consistentes, etiquetas
+claras, una estructura lógica e instrucciones breves sobre lo que ocurre y lo
+que se puede hacer. Lo que está a la vista no necesita memorizarse
+\cite{nielsen2009}.
+
+\subsection{Procesamiento de la información}
+
+La memoria puede entenderse como un proceso de cuatro pasos: percepción,
+codificación, almacenamiento y recuperación \cite{papalia1988}. Un modelo
+clásico distingue además tres almacenes \cite{atkinson1968}. La información
+entra por la memoria sensorial, pasa a la memoria a corto plazo (MCP) y puede
+consolidarse en la memoria a largo plazo (MLP), desde donde vuelve a la MCP
+cuando se necesita (Tabla~\ref{tab:almacenes}).
+
+\begin{table}[H]
+\small
+\caption{Almacenes de la memoria}\label{tab:almacenes}
+\begin{tabulary}{\linewidth}{@{}F E E E@{}}
+\toprule
+Almacén & Función & Duración & Capacidad \\
+\midrule
+Sensorial
+  & Recibe los estímulos. Incluye la memoria icónica (visual) y la ecoica
+    (auditiva).
+  & Muy breve: segundos o menos.
+  & Amplia, pero casi todo se pierde enseguida. \\
+Corto plazo
+  & Mantiene y procesa la información en uso y permite responder.
+  & Segundos.
+  & Pocos elementos. \\
+Largo plazo
+  & Conserva la información y la entrega cuando se necesita.
+  & Puede durar toda la vida.
+  & Sin un límite conocido. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+\subsection{Memoria a corto plazo}
+
+La MCP también se llama memoria activa o de trabajo. Algunos modelos separan
+ambos conceptos y describen la memoria de trabajo como un sistema que además
+manipula la información \cite{baddeley1974}; aquí se usan como sinónimos, como
+en el material de cátedra. No es un depósito de recuerdos, sino un espacio
+activo y
+limitado.
+
+Las cifras varían según el autor y la tarea. Sin repaso, la información tiende
+a perderse en unos 15 a 30 segundos \cite{peterson1959}, aunque también se
+citan 30 a 40 segundos \cite{ruizvargas2010}. Sobre la capacidad, Miller
+propuso $7 \pm 2$ elementos \cite{miller1956}; trabajos posteriores la sitúan
+cerca de 4 cuando se impide agrupar o repasar \cite{cowan2001}. La atención,
+la complejidad del material y el estado emocional también influyen.
+
+El límite se cuenta en unidades con significado, por lo que la forma de
+presentar la información importa:
+
+\begin{itemize}
+  \item \textbf{Codificación:} situar la información en un contexto con
+    significado para poder recuperarla.
+  \item \textbf{Recodificación:} combinar fragmentos para que ocupen menos
+    espacio. Las 15 letras siguientes se reducen a cinco bloques conocidos:
+    \begin{center}
+      \texttt{LUNMARMIEJUEVIE} $\rightarrow$ \texttt{LUN MAR MIE JUE VIE}
+    \end{center}
+\end{itemize}
+
+Agrupar ayuda incluso sin un significado previo. La misma cadena de dígitos es
+más fácil de manejar separada en pares:
+\begin{center}
+  \texttt{72410358291064351290}\\
+  \texttt{72 41 03 58 29 10 64 35 12 90}
+\end{center}
+Aun así, diez pares todavía exceden el límite habitual. Una interfaz no debe
+exigir que se retenga esa cantidad de datos.
+
+Cuando la MCP se deteriora, por enfermedad o por envejecimiento, cuesta
+retener información nueva y, con ello, consolidarla. La enfermedad de
+Alzheimer es un ejemplo: además de afectar la memoria reciente, con el avance
+compromete recuerdos personales como una fecha o una dirección.
+
+\subsection{Memoria a largo plazo}
+
+El repaso regular favorece que la información se consolide, aunque repetir no
+lo garantiza. Las posibilidades de recordarla aumentan cuando se relaciona con
+lo que ya se sabe \cite{papalia1988}. El material de cátedra reúne seis técnicas
+\cite{flores}:
+
+\begin{itemize}
+  \item \textbf{Asociación:} vincular lo nuevo con algo conocido.
+  \item \textbf{Visualización:} formar una imagen mental detallada.
+  \item \textbf{Repetición:} repasar la información varias veces.
+  \item \textbf{Mnemotecnia:} apoyarse en acrónimos, rimas o canciones.
+  \item \textbf{Contexto:} ligar la información a la situación en que se
+    aprendió.
+  \item \textbf{Emoción:} las experiencias con carga emocional tienden a
+    recordarse mejor.
+\end{itemize}
+
+En una interfaz, esto se traduce en acompañar las imágenes con texto, agrupar
+los temas afines, usar el vocabulario del usuario y mantener patrones estables
+de color, tipografía y posición de los elementos.
+
+\subsection{Carga cognitiva y cómo reducirla}
+
+La carga cognitiva es la cantidad de procesamiento que una tarea exige a la
+memoria de trabajo en un momento dado. El concepto se desarrolló en el estudio
+del aprendizaje \cite{sweller1988} y se aplica al diseño: todo lo que aparece
+en pantalla debe procesarse para formar un conjunto con sentido. La
+Tabla~\ref{tab:estrategias} resume seis estrategias para reducirla
+\cite{flores, halarewich2016}.
+
+\begin{table}[H]
+\small
+\caption{Estrategias para reducir la carga cognitiva}\label{tab:estrategias}
+\begin{tabulary}{\linewidth}{@{}P E E@{}}
+\toprule
+Estrategia & En qué consiste & Ejemplo \\
+\midrule
+No exigir memorización
+  & El sistema conserva la información pertinente y la ofrece en el momento
+    oportuno.
+  & El inicio de sesión sugiere correos usados antes. \\
+Dar claves visuales
+  & Se muestran acciones anteriores y opciones relacionadas.
+  & Un buscador propone consultas mientras se escribe. \\
+Fijar valores por defecto
+  & Los campos llegan con una opción probable que se puede cambiar.
+  & Un formulario trae la fecha del día. \\
+Ofrecer atajos fáciles de recordar
+  & La tecla o combinación sugiere la acción.
+  & Ctrl+C para copiar y Ctrl+P para imprimir (\emph{print}). \\
+Usar metáforas visuales
+  & El dibujo remite a un objeto conocido y anticipa la función.
+  & Un sobre para el correo. \\
+Revelar de forma progresiva
+  & Se muestra primero lo general y el detalle cuando se pide.
+  & Un registro dividido en pasos cortos. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Los valores por defecto y las claves visuales se parecen, pero no son lo
+mismo: el primero ya deja una opción elegida; las segundas presentan opciones
+para que el usuario reconozca la que busca.
+
+
+\section{Caso ilustrativo}\label{sec:caso}
+
+Este caso es hipotético y no incluye datos medidos. Supóngase un sitio de
+reservas de viaje. La portada tiene un
+botón «Reservar» que no indica qué se reserva. La búsqueda pide el código del
+aeropuerto y los resultados no muestran las fechas elegidas. El formulario del
+pasajero presenta todos los campos a la vez y, ante un error, los vacía. Antes
+de pagar aparece la pregunta «¿Está seguro?». El rediseño propuesto indica en
+cada caso la estrategia de la Tabla~\ref{tab:estrategias} que aplica:
+
+\begin{itemize}
+  \item \textbf{Botón sin objeto:} obliga a explorar para saber qué ofrece.
+    Decisión: mostrar «Vuelos», «Hoteles» y «Autos», con ícono y texto
+    (metáforas visuales).
+  \item \textbf{Código de aeropuerto:} exige recordar. Decisión: aceptar el
+    nombre de la ciudad, sugerir coincidencias y listar búsquedas recientes
+    (claves visuales).
+  \item \textbf{Fechas ocultas:} el usuario debe retenerlas para comparar.
+    Decisión: mantener visible un resumen de la búsqueda, con opción de
+    editarlo (no exigir memorización).
+  \item \textbf{Formulario único:} aumenta la carga. Decisión: dividirlo en
+    pasajero, equipaje y pago, con un indicador de progreso (revelado
+    progresivo).
+  \item \textbf{Campos vaciados:} hay que reconstruir lo ya escrito. Decisión:
+    conservar los datos y señalar solo el campo erróneo, con la forma de
+    corregirlo (no exigir memorización).
+  \item \textbf{Confirmación vaga:} no dice qué se aprueba. Decisión: mostrar
+    vuelo, fecha, pasajero y total, con los botones «Pagar» y «Volver»
+    (no exigir memorización).
+\end{itemize}
+
+Para comprobar la propuesta habría que pedir a usuarios que reserven un vuelo y
+observar dónde dudan, qué vuelven a consultar y qué errores cometen. El
+ejemplo no anticipa resultados.
+
+
+\section{Criterios y buenas prácticas}
+
+Reducir la carga de memoria obliga a equilibrar necesidades que a veces se
+oponen (Tabla~\ref{tab:criterios}).
+
+\begin{table}[H]
+\small
+\caption{Tensiones de diseño y criterio de decisión}\label{tab:criterios}
+\begin{tabulary}{\linewidth}{@{}P E E@{}}
+\toprule
+Tensión & Riesgo & Criterio \\
+\midrule
+Visibilidad y sencillez
+  & Mostrar todo satura; ocultar demasiado obliga a recordar.
+  & Dejar visible lo que la tarea actual necesita. \\
+Guía y eficiencia
+  & Las instrucciones repetidas estorban a quien ya sabe.
+  & Dar ayuda breve en contexto y atajos opcionales. \\
+Valores por defecto y control
+  & El usuario puede aceptar un valor que no quería.
+  & Usarlos cuando sean probables, visibles y fáciles de cambiar. \\
+Sugerencias y privacidad
+  & El historial puede exponer datos en un equipo compartido.
+  & Permitir borrarlo o desactivarlo. \\
+Pasos y visión del conjunto
+  & Dividir en exceso oculta datos de pasos anteriores.
+  & Indicar el progreso y resumir lo ya elegido. \\
+\bottomrule
+\end{tabulary}
+\end{table}
+
+Una limitación a tener en cuenta es que cifras como $7 \pm 2$ provienen de
+tareas de laboratorio y no fijan cuántas opciones debe tener un menú. La carga
+depende además de la experiencia, la atención y la situación de uso
+\cite{wickens2015}, por lo que las decisiones deben probarse con usuarios.
+
+Errores comunes que conviene evitar:
+
+\begin{itemize}
+  \item Pedir un dato que el sistema ya conoce.
+  \item Usar íconos sin texto cuando su significado no es evidente.
+  \item Ofrecer atajos como única vía para una acción.
+  \item Cambiar la posición o el nombre de un mismo control entre pantallas.
+  \item Vaciar un formulario después de un error.
+  \item Impedir que el usuario retroceda o corrija.
+\end{itemize}
+
+% Bibliografía
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt}
+\small
+
+\bibitem{atkinson1968}
+Atkinson, R. C. y Shiffrin, R. M. (1968). Human memory: A proposed system and
+its control processes. En K. W. Spence y J. T. Spence (Eds.), \textit{The
+Psychology of Learning and Motivation} (Vol. 2, pp. 89--195). Academic Press.
+
+\bibitem{baddeley1974}
+Baddeley, A. D. y Hitch, G. (1974). Working memory. En G. H. Bower (Ed.),
+\textit{The Psychology of Learning and Motivation} (Vol. 8, pp. 47--89).
+Academic Press.
+
+\bibitem{cowan2001}
+Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration
+of mental storage capacity. \textit{Behavioral and Brain Sciences}, 24(1),
+87--114.
+
+\bibitem{flores}
+Flores Villarroel, C. J. (2026). \textit{Factores humanos: memoria} [Material
+de cátedra]. Universidad Mayor de San Simón.
+
+\bibitem{halarewich2016}
+Halarewich, D. (2016). \textit{Reducing Cognitive Overload for a Better User
+Experience}. Smashing Magazine.
+\url{https://www.smashingmagazine.com/2016/09/reducing-cognitive-overload-for-a-better-user-experience/}
+
+\bibitem{krug2014}
+Krug, S. (2014). \textit{Don't Make Me Think, Revisited: A Common Sense
+Approach to Web Usability} (3.ª ed.). New Riders.
+
+\bibitem{miller1956}
+Miller, G. A. (1956). The magical number seven, plus or minus two: Some limits
+on our capacity for processing information. \textit{Psychological Review},
+63(2), 81--97.
+
+\bibitem{nielsen1994}
+Nielsen, J. (1994). Heuristic evaluation. En J. Nielsen y R. L. Mack (Eds.),
+\textit{Usability Inspection Methods} (pp. 25--62). John Wiley \& Sons.
+
+\bibitem{nielsen2009}
+Nielsen, J. (2009). \textit{Short-Term Memory and Web Usability}. Nielsen
+Norman Group.
+\url{https://www.nngroup.com/articles/short-term-memory-and-web-usability/}
+
+\bibitem{papalia1988}
+Papalia, D. E. y Wendkos Olds, S. (1988). \textit{Psicología}. McGraw-Hill.
+
+\bibitem{peterson1959}
+Peterson, L. R. y Peterson, M. J. (1959). Short-term retention of individual
+verbal items. \textit{Journal of Experimental Psychology}, 58(3), 193--198.
+
+\bibitem{ruizvargas2010}
+Ruiz-Vargas, J. M. (2010). La memoria a corto plazo. En \textit{Manual de
+psicología de la memoria} (pp. 147--179). Síntesis.
+
+\bibitem{sweller1988}
+Sweller, J. (1988). Cognitive load during problem solving: Effects on
+learning. \textit{Cognitive Science}, 12(2), 257--285.
+
+\bibitem{wickens2015}
+Wickens, C. D., Hollands, J. G., Banbury, S. y Parasuraman, R. (2015).
+\textit{Engineering Psychology and Human Performance}. Psychology Press.
+
+\end{thebibliography}
+
+\end{document}
