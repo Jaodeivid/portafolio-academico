@@ -6,8 +6,8 @@ San Simón (UMSS), elaboradas por **Juan David Gutiérrez Lucero**.
 Cada tema parte del material de cátedra y se contrasta con la
 bibliografía citada al final de cada documento.
 
-Los temas van de lo humano (percepción, memoria, cognición) a lo
-técnico (usabilidad, evaluación) y cierran con el proceso de diseño
+Los temas abarcan desde lo humano (percepción, memoria, cognición)
+hasta lo técnico (usabilidad, evaluación) y el proceso de diseño
 (Design Thinking).
 
 ## Índice de temas
