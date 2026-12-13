@@ -1,0 +1,553 @@
+% Tema 1: Fundamentos y criterios de diseño
+
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+
+% Paquetes
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs, tabularx, array, enumitem, multicol, ragged2e, caption}
+\usepackage{float}
+
+
+% Datos
+\newcommand{\autor}{Juan David Gutiérrez Lucero}
+\newcommand{\githuburl}{https://github.com/Jaodeivid}
+\newcommand{\fecha}{2026}
+
+
+% Colores
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{0F2C59}
+
+
+% Enlaces
+\usepackage[colorlinks=true, urlcolor=ink, linkcolor=ink, citecolor=ink,
+  pdftitle={Interacción Humano-Computadora (IHC): fundamentos y criterios
+  de diseño},
+  pdfauthor={\autor}]{hyperref}
+\urlstyle{same}
+
+
+% Formato
+\linespread{1.08}
+\AtBeginDocument{\color{ink}\RaggedRight\arrayrulecolor{accent}}
+
+\setkomafont{section}{\color{accent}\sffamily\bfseries\Large}
+\setkomafont{subsection}{\color{accent}\sffamily\bfseries\large}
+
+\captionsetup{font={small,sf}, labelfont=bf, labelsep=period,
+  justification=raggedright, singlelinecheck=false, skip=6pt, position=above}
+
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{16pt plus 2pt minus 4pt}
+\setlength{\columnsep}{1cm}
+
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{topsep=3pt}
+\setlist[enumerate]{topsep=3pt}
+
+
+% Tablas
+\setlength{\heavyrulewidth}{0.5pt}
+\setlength{\lightrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+
+% Columnas (los \hsize de cada tabla suman el número de columnas X)
+\newcolumntype{S}{>{\hsize=.7\hsize\bfseries\raggedright\arraybackslash}X}
+\newcolumntype{M}{>{\hsize=1.15\hsize\raggedright\arraybackslash}X}
+\newcolumntype{V}{>{\hsize=1.3\hsize\raggedright\arraybackslash}X}
+\newcolumntype{P}{>{\bfseries\raggedright\arraybackslash}p{2.2cm}}
+\newcolumntype{A}{>{\hsize=.85\hsize\raggedright\arraybackslash}X}
+\newcolumntype{B}{>{\hsize=1.15\hsize\raggedright\arraybackslash}X}
+
+
+\begin{document}
+
+% Encabezado
+\begin{flushleft}
+  {\sffamily\bfseries\LARGE Interacción Humano-Computadora (IHC)\par}
+  \vspace{3pt}
+  {\sffamily\large Fundamentos y criterios de diseño de sistemas
+    interactivos\par}
+  \vspace{8pt}
+  {\small\textbf{\autor} \quad\textperiodcentered\quad \fecha
+    \quad\textperiodcentered\quad
+    \href{\githuburl}{\nolinkurl{github.com/Jaodeivid}}\par}
+  \vspace{2pt}
+  {\small\itshape Síntesis académica de la materia de IHC (UMSS)\par}
+  \vspace{4pt}
+  {\color{accent}\rule{\linewidth}{0.4pt}}
+\end{flushleft}
+
+
+\section*{Resumen}
+
+Este documento sintetiza los fundamentos de la Interacción Humano-Computadora
+(IHC): usabilidad, experiencia de usuario (UX), accesibilidad, ciclo de
+interacción y contexto de uso. Para cada concepto se indica qué decisión de
+diseño o de desarrollo implica. Se basa en el material de cátedra de IHC de la
+Universidad Mayor de San Simón (UMSS) \cite{flores} y en la bibliografía
+citada al final. Los casos de la sección~\ref{sec:caso} son ejemplos
+hipotéticos de elaboración propia.
+
+
+\section{Contexto y problema}
+
+El software dejó de ser una herramienta de cálculo para especialistas. Hoy se
+usa para comunicarse, trabajar y aprender, y lo emplean personas con
+capacidades, hábitos y conocimientos técnicos muy distintos.
+
+Todo ese intercambio pasa por la interfaz, la parte del sistema con la que la
+persona interactúa: pantalla, botones, voz o gestos. Una interfaz mal diseñada
+provoca errores, frustración, abandono o uso incorrecto, aunque el código sea
+correcto. Por eso el diseño empieza con dos preguntas previas a la tecnología:
+quién usará el sistema y en qué situación.
+
+La relación entre las personas y las máquinas se invirtió en cinco etapas
+(Tabla~\ref{tab:historia}). Al principio el humano aprendía el lenguaje de la
+máquina \cite{pew2002}; hoy se busca que la máquina interprete el lenguaje
+natural del humano.
+
+Integrar la IHC durante todo el desarrollo, y no solo al final, tiene tres
+efectos prácticos:
+
+\begin{itemize}
+  \item \textbf{La usabilidad pasa a ser parte de la funcionalidad.} Un sistema
+    que no se puede usar con eficacia, eficiencia y satisfacción no cumple su
+    función, por más completo que sea.
+  \item \textbf{Se reduce el retrabajo.} Detectar fallas de interacción con
+    prototipos o evaluaciones tempranas suele costar menos que corregirlas en
+    código ya desplegado \cite{shneiderman2016}.
+  \item \textbf{Se favorece la inclusión y la adopción.} La accesibilidad
+    permite el uso a personas con capacidades diversas, y la experiencia de
+    usuario influye en que quieran seguir usando el sistema.
+\end{itemize}
+
+\begin{table}[H]
+\small
+\caption{Evolución del rol del usuario}\label{tab:historia}
+\begin{tabularx}{\linewidth}{@{}P A B@{}}
+\toprule
+Período & Hito tecnológico & Rol del usuario y rasgos de la interacción \\
+\midrule
+1940--1960
+  & Mainframes, ENIAC, tarjetas perforadas, línea de comandos (CLI)
+  & Operario técnico o científico especializado. El humano aprende lenguajes
+    de máquina y un error de sintaxis puede costar horas de trabajo. \\
+1970--1980
+  & Xerox Alto, Apple Macintosh (1984), Windows
+  & Oficinista o profesional no técnico. Interfaz gráfica (GUI) y paradigma
+    WIMP (ventanas, íconos, menús, puntero); metáfora del escritorio y uso del
+    ratón. \\
+1990--1999
+  & World Wide Web; Netscape, Internet Explorer
+  & Público general. Interacción distribuida, hipertextual y multimedia;
+    navegación, búsqueda y primeros pasos del comercio electrónico. \\
+2000--2015
+  & iPhone (2007), teléfonos inteligentes, tabletas, redes inalámbricas
+  & Ciudadano digital en movimiento. Computación ubicua, interacción
+    multitáctil y gestos, geolocalización; UX emocional y diseño
+    responsivo. \\
+Actualidad
+  & Modelos de lenguaje (LLM), asistentes de voz (Alexa, Siri), computación
+    espacial (Apple Vision Pro), Internet de las cosas (IoT)
+  & Usuario asistido por un sistema proactivo. Interfaces naturales (NUI):
+    lenguaje natural, sensores y dispositivos vestibles. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Fundamentos técnicos}
+
+\subsection{Definición y fases}
+
+SIGCHI, el grupo de interés en interacción humano-computadora de la
+Association for Computing Machinery (ACM), define la IHC como la disciplina
+que se ocupa del diseño, la evaluación y la implementación de sistemas
+informáticos interactivos para uso humano, junto con el estudio de los
+principales fenómenos que los rodean \cite{hewett1992}. Esas tres actividades
+son las fases del trabajo, en este orden:
+
+\begin{enumerate}
+  \item \textbf{Diseño.} Se conceptualiza la interfaz a partir de las
+    necesidades del usuario: flujos, bocetos y prototipos iniciales, aplicando
+    principios de usabilidad.
+  \item \textbf{Evaluación.} Se prueba el diseño de forma continua con usuarios
+    reales o expertos para detectar fallos de amigabilidad, flexibilidad y
+    naturalidad antes de escribir el código definitivo.
+  \item \textbf{Implementación.} El diseño validado se traduce en un producto
+    funcional, conservando la usabilidad planificada.
+\end{enumerate}
+
+Los usuarios participan en tres momentos del ciclo, no solo como sujetos de
+prueba al final: en el análisis (expresan sus necesidades), en el diseño
+(comentan bocetos y prototipos) y en la evaluación (muestran dónde se traban
+o se confunden).
+
+\subsection{Objetivos: funcional y cognitivo}
+
+El objetivo de la IHC no es estético sino funcional y cognitivo: maximizar la
+usabilidad y la experiencia de usuario. La parte cognitiva responde a un límite
+biológico: la memoria de trabajo procesa una cantidad acotada de información a
+la vez. La carga cognitiva es el esfuerzo mental que el sistema exige para
+comprender, recordar, decidir y completar una tarea.
+
+\begin{table}[H]
+\small
+\caption{Criterios funcionales y cognitivos}\label{tab:criterios}
+\begin{tabularx}{\linewidth}{@{}S M M@{}}
+\toprule
+Criterio & Definición & Ejemplo \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Funcional: maximizar la usabilidad}} \\
+Eficacia
+  & El usuario completa la tarea con éxito y sin errores.
+  & Enviar un correo sin pérdida de información. \\
+Eficiencia
+  & El objetivo se logra con la menor cantidad de pasos y de tiempo.
+  & Pagar con un clic en lugar de rellenar el formulario completo. \\
+Flexibilidad
+  & El sistema se adapta al nivel de experiencia y ofrece atajos a los
+    expertos.
+  & Atajos de teclado como Ctrl+C. \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Cognitivo: reducir la carga mental}} \\
+Naturalidad
+  & Usa conceptos, íconos y lenguaje que el usuario ya conoce del mundo real.
+  & Ícono de sobre para el correo. \\
+Predecibilidad
+  & El usuario sabe qué ocurrirá antes de actuar.
+  & Un botón «Eliminar» no guarda el archivo. \\
+Carga cognitiva mínima
+  & Evita pantallas saturadas; el usuario no debe memorizar datos ni descifrar
+    el sistema.
+  & Formularios con una decisión por paso. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Usabilidad, UX, accesibilidad e interfaz de usuario}
+
+Estos cuatro conceptos se confunden con frecuencia. Cada uno responde a una
+pregunta distinta (Tabla~\ref{tab:conceptos}).
+
+\begin{table}[H]
+\small
+\caption{Conceptos fundamentales}\label{tab:conceptos}
+\begin{tabularx}{\linewidth}{@{}S M M@{}}
+\toprule
+Concepto & Definición & Pregunta que responde \\
+\midrule
+Usabilidad
+  & Grado en que determinadas personas alcanzan objetivos concretos con
+    eficacia, eficiencia y satisfacción \cite{iso9241-11}.
+  & ¿Funciona bien? \\
+Experiencia de usuario (UX)
+  & Percepciones y respuestas de la persona antes, durante y después del uso:
+    confianza, satisfacción, frustración, sensación de seguridad y valor
+    atribuido al sistema \cite{iso9241-210}.
+  & ¿Cómo se sintió el usuario? \\
+Accesibilidad
+  & Posibilidad de uso por personas con capacidades visuales, auditivas,
+    motoras o cognitivas diversas.
+  & ¿Puede usarlo cualquier persona? \\
+Interfaz de usuario (UI)
+  & Dimensión visible y operable: organización de la información, controles,
+    colores, tipografía, íconos y navegación.
+  & ¿Cómo se presenta y se opera? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La UI es una parte de la IHC, no su equivalente: la IHC estudia la interacción
+completa y la UI es uno de los medios por los que esa interacción ocurre. Del
+mismo modo, usabilidad no significa «verse bonito»; una interfaz atractiva
+puede ser confusa, lenta o difícil de usar \cite{preece2019}.
+
+Un sistema usable es:
+
+\begin{multicols}{2}
+\begin{itemize}
+  \item fácil de aprender;
+  \item fácil de recordar;
+  \item eficiente en el uso cotidiano;
+  \item tolerante ante errores;
+  \item claro y coherente;
+  \item satisfactorio para el usuario.
+\end{itemize}
+\end{multicols}
+
+La accesibilidad se diseña desde las primeras etapas y no se agrega al final.
+Algunas medidas básicas:
+
+\begin{multicols}{2}
+\begin{itemize}
+  \item contraste suficiente entre texto y fondo;
+  \item navegación completa por teclado;
+  \item textos alternativos en las imágenes;
+  \item subtítulos en el contenido audiovisual;
+  \item no depender solo del color;
+  \item lenguaje claro;
+  \item mensajes de error comprensibles.
+\end{itemize}
+\end{multicols}
+
+\subsection{Naturaleza multidisciplinaria e interdisciplinaria}
+
+La IHC es multidisciplinaria en su origen: reúne campos independientes como las
+ciencias de la computación, la psicología, el diseño, la ergonomía, la
+antropología, la comunicación y la sociología. Es interdisciplinaria en su
+práctica: al aplicarlos juntos surgen métodos propios, como las evaluaciones
+heurísticas \cite{nielsen1993}, las pruebas de usabilidad y la arquitectura de
+información, que no pertenecen a una sola disciplina.
+
+\begin{table}[H]
+\small
+\caption{Disciplinas que componen la IHC}\label{tab:disciplinas}
+\begin{tabularx}{\linewidth}{@{}S M M@{}}
+\toprule
+Disciplina & Aporte & Consecuencia de ignorarla \\
+\midrule
+Ciencias de la computación e ingeniería de software
+  & Arquitecturas, lenguajes, técnicas de inteligencia artificial y hardware
+    para construir la interfaz y procesar la entrada y salida de datos en
+    tiempo real.
+  & Una interfaz que no responde o no escala. \\
+Psicología cognitiva y factores humanos
+  & Percepción, memoria de trabajo y de largo plazo, atención y toma de
+    decisiones.
+  & Carga cognitiva excesiva y abandono del sistema. \\
+Ergonomía y diseño industrial
+  & Capacidades y límites físicos del cuerpo: ubicación de los botones en una
+    pantalla táctil, diseño de dispositivos médicos y de visores de realidad
+    aumentada.
+  & Fatiga del pulgar y errores de pulsación. \\
+Sociología y antropología
+  & Interacción de los grupos con la tecnología: dinámicas sociales y
+    estructuras de poder en herramientas como Slack, Teams o GitHub.
+  & Herramientas colaborativas que no encajan en la organización. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Elementos y ciclo de interacción}
+
+Toda interacción involucra tres componentes: el \textbf{usuario}, con sus
+conocimientos, objetivos y capacidades; el \textbf{sistema}, que es el
+dispositivo, software o plataforma que procesa la información; y la
+\textbf{interfaz}, el medio por el cual el usuario se comunica con el sistema.
+La comunicación sigue un ciclo:
+
+\begin{enumerate}
+  \item El usuario establece un objetivo.
+  \item El sistema ofrece opciones o información.
+  \item El usuario realiza una acción.
+  \item El sistema procesa la acción.
+  \item El sistema devuelve una respuesta o retroalimentación.
+  \item El usuario interpreta el resultado y decide qué hacer después.
+\end{enumerate}
+
+Si el paso 5 es ambiguo o no existe, el usuario no sabe si su acción tuvo
+efecto. Es un punto donde la usabilidad falla con frecuencia.
+
+\subsection{Contexto de uso}
+
+Un sistema sin errores de programación puede fracasar si se ignora el
+contexto, es decir, las condiciones que rodean al usuario mientras interactúa.
+El contexto condiciona decisiones técnicas concretas: la paleta de colores, el
+tamaño de los elementos interactivos, los canales de retroalimentación y la
+complejidad de los flujos (Tabla~\ref{tab:contexto}).
+
+\begin{table}[H]
+\small
+\caption{Dimensiones del contexto de uso}\label{tab:contexto}
+\begin{tabularx}{\linewidth}{@{}S M M@{}}
+\toprule
+Dimensión & Factores clave & Impacto en el desarrollo \\
+\midrule
+Entorno físico
+  & Iluminación, ruido, temperatura, vibración y espacio disponible.
+  & Paletas de alto contraste en exteriores, tamaño de los controles y alertas
+    por vibración o sonido cuando la vista está ocupada. \\
+Entorno social y cultural
+  & Privacidad, trabajo colaborativo y barreras idiomáticas o culturales (un
+    mismo ícono puede significar cosas distintas según el país).
+  & Flujos colaborativos, internacionalización (i18n) y protección visual de
+    los datos en pantallas públicas. \\
+Entorno organizacional
+  & Presión de tiempo, capacitación y soporte, y políticas de seguridad
+    (contraseñas, cierre de sesión por inactividad, auditoría obligatoria).
+  & Complejidad de los flujos: bajo presión de tiempo pesan más los atajos y
+    el autocompletado que las animaciones. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Casos ilustrativos}\label{sec:caso}
+
+Los dos ejemplos siguientes son hipotéticos. Muestran cómo los criterios de la
+sección anterior se traducen en métricas y decisiones de diseño; no provienen
+de un proyecto real ni de datos medidos.
+
+\subsection{Rediseño de la pantalla de transferencias de una app bancaria}
+
+Varios criterios de la Tabla~\ref{tab:criterios}, junto con la
+retroalimentación y la accesibilidad vistas antes, se pueden convertir en una
+métrica verificable y una decisión de diseño cada uno
+(Tabla~\ref{tab:banco}).
+
+\begin{table}[H]
+\small
+\caption{Criterios aplicados a una pantalla de transferencias}\label{tab:banco}
+\begin{tabularx}{\linewidth}{@{}S M M@{}}
+\toprule
+Criterio & Métrica de evaluación & Decisión de diseño \\
+\midrule
+Eficacia
+  & Porcentaje de transferencias completadas sin error en la prueba.
+  & Validación en línea del número de cuenta y mensajes de error que indican
+    cómo corregir. \\
+Eficiencia
+  & Pasos y segundos hasta la confirmación.
+  & Destinatarios frecuentes guardados y autocompletado. \\
+Flexibilidad
+  & Tiempo de tarea de usuarios nuevos frente a frecuentes.
+  & Flujo guiado para novatos y acceso directo a «repetir transferencia». \\
+Predecibilidad
+  & Errores por acciones inesperadas.
+  & Botón de confirmación nombrado según su efecto y resumen de monto y
+    destinatario antes de confirmar. \\
+Retroalimentación
+  & Usuarios que dudan de que la operación se ejecutó.
+  & Pantalla de confirmación con comprobante. \\
+Accesibilidad
+  & Cumplimiento de las medidas básicas.
+  & Contraste suficiente, etiquetas legibles por lector de pantalla y estados
+    de error que no dependen solo del color. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El proceso seguiría las tres fases: bocetos en papel y prototipo (diseño);
+prueba con usuarios representativos, observando dónde se traban (evaluación);
+y corrección de los hallazgos antes de programar la versión final
+(implementación). Omitir la segunda fase es una causa habitual de aplicaciones
+técnicamente correctas pero difíciles de usar.
+
+\subsection{Análisis de contexto: app de reparto}
+
+Una app usada por repartidores en moto al mediodía combina las tres dimensiones
+del contexto. En lo físico exige alto contraste, botones grandes y alertas por
+vibración o sonido. En lo social, los datos del cliente no deben quedar
+expuestos en pantalla. En lo organizacional, la presión de tiempo obliga a
+reducir al mínimo los pasos por pedido.
+
+
+\section{Criterios y buenas prácticas}
+
+Las decisiones de IHC rara vez son absolutas; casi todas implican una tensión
+entre dos objetivos (Tabla~\ref{tab:tensiones}).
+
+\begin{table}[H]
+\small
+\caption{Tensiones de diseño y criterio de decisión}\label{tab:tensiones}
+\begin{tabularx}{\linewidth}{@{}S V@{}}
+\toprule
+Tensión & Criterio de decisión \\
+\midrule
+Eficiencia frente a seguridad
+  & En el punto de venta de un supermercado se prioriza la eficiencia (atajos,
+    autocompletado). En un sistema hospitalario se conservan los pasos de
+    verificación aunque sean más lentos, porque pesa la seguridad del
+    paciente. \\
+Flexibilidad frente a carga cognitiva
+  & Los atajos para expertos no deben ser requisito: la ruta básica sigue
+    visible y guiada. \\
+Apariencia frente a rendimiento
+  & Bajo presión de tiempo, el estilo visual y las animaciones no justifican
+    retrasos en la interfaz. \\
+Privacidad frente a colaboración
+  & Las pantallas públicas ocultan datos sensibles; los documentos
+    colaborativos muestran quién edita qué en tiempo real. \\
+Costo inicial frente a retrabajo
+  & Prototipar y evaluar al inicio suele costar menos que corregir código en
+    producción. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Una limitación a tener en cuenta es que usabilidad y UX miden cosas distintas.
+Un sistema puede completar tareas con eficacia y aun así generar frustración o
+desconfianza, por lo que conviene medir ambas por separado.
+
+Errores comunes que conviene evitar:
+
+\begin{itemize}
+  \item Tratar la usabilidad como un añadido estético al final del proyecto.
+  \item Involucrar a los usuarios solo como sujetos de prueba al cierre, en
+    lugar de hacerlo desde el análisis.
+  \item Saltarse la evaluación y entregar interfaces que funcionan pero son
+    difíciles de usar.
+  \item Equiparar la UI con la IHC.
+  \item Incorporar la accesibilidad al final en lugar de diseñarla desde el
+    inicio.
+  \item Comunicar estados solo con color o dejar acciones sin retroalimentación
+    clara.
+  \item Asumir que un ícono o una metáfora se interpreta igual en todas las
+    culturas.
+\end{itemize}
+
+
+% Bibliografía
+\begin{thebibliography}{9}
+\setlength{\itemsep}{6pt}
+\small
+
+\bibitem{flores}
+Flores Villarroel, C. J. (2026). \textit{Interacción Humano-Computadora}
+[Material de cátedra]. Universidad Mayor de San Simón.
+
+\bibitem{hewett1992}
+Hewett, T. T., Baecker, R., Card, S., Carey, T., Gasen, J., Mantei, M.,
+Perlman, G., Strong, G., y Verplank, W. (1992). \textit{ACM SIGCHI Curricula
+for Human-Computer Interaction}. ACM.
+
+\bibitem{iso9241-11}
+ISO 9241-11:2018. \textit{Ergonomics of human-system interaction. Part 11:
+Usability: Definitions and concepts}. International Organization for
+Standardization.
+
+\bibitem{iso9241-210}
+ISO 9241-210:2019. \textit{Ergonomics of human-system interaction. Part 210:
+Human-centred design for interactive systems}. International Organization for
+Standardization.
+
+\bibitem{nielsen1993}
+Nielsen, J. (1993). \textit{Usability Engineering}. Academic Press.
+
+\bibitem{pew2002}
+Pew, R. W. (2002). Evolution of human-computer interaction: from Memex to
+Bluetooth and beyond. En J. A. Jacko y A. Sears (Eds.), \textit{The
+Human-Computer Interaction Handbook}. Lawrence Erlbaum Associates.
+
+\bibitem{preece2019}
+Preece, J., Rogers, Y., y Sharp, H. (2019). \textit{Interaction Design: Beyond
+Human-Computer Interaction} (5.ª ed.). Wiley.
+
+\bibitem{shneiderman2016}
+Shneiderman, B., Plaisant, C., Cohen, M., Jacobs, S., Elmqvist, N., y
+Diakopoulos, N. (2016). \textit{Designing the User Interface: Strategies for
+Effective Human-Computer Interaction} (6.ª ed.). Pearson.
+
+\end{thebibliography}
+
+\end{document}
